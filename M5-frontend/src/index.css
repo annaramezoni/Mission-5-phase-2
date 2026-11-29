@@ -5,7 +5,7 @@
 }
 
 :root {
-  --navy: #eae9f1;
+  --navy: #1e196a;
   --orange: #f26522;
   --lavender: #eae9f1;
   --text-color: #1e1e1e;
@@ -17,6 +17,7 @@
   --cheapest-green-color: #00872f;
   --location-blue-color: #4285f4;
   --icon-grey-color: #353535;
+  --text-grey-color: #353535;
   --shadow-card-and-chips-color: Y 4, blur 4, black 25%;
   --shadow-map-item-color: Y 2, blur 6, black 22%;
   --shadow-directions-btn-color: Y 3, blur 8, black 20%;

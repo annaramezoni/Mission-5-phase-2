@@ -10,6 +10,7 @@ export default function NavbarBottom() {
         {({ isActive }) => (
           <>
             <img
+              alt="House-shaped home icon"
               src={
                 isActive
                   ? "/icons/nav-home-blue.png"
@@ -26,6 +27,7 @@ export default function NavbarBottom() {
         {({ isActive }) => (
           <>
             <img
+              alt="Folded map icon"
               src={
                 isActive ? "/icons/nav-map-blue.png" : "/icons/nav-map-grey.png"
               }
@@ -40,6 +42,7 @@ export default function NavbarBottom() {
         {({ isActive }) => (
           <>
             <img
+              alt="Four-tile services icon"
               src={
                 isActive
                   ? "/icons/nav-services-blue.png"
@@ -56,6 +59,7 @@ export default function NavbarBottom() {
         {({ isActive }) => (
           <>
             <img
+              alt="Dollar coin price icon"
               src={
                 isActive
                   ? "/icons/nav-price-blue.png"
