@@ -23,7 +23,7 @@ export default function NavbarBottom() {
       </NavLink>
       <NavLink
         className={({ isActive }) => (isActive ? styles.active : "")}
-        to="/journey-hub/compare">
+        to="/journey-hub/stations">
         {({ isActive }) => (
           <>
             <img
@@ -38,7 +38,7 @@ export default function NavbarBottom() {
       </NavLink>
       <NavLink
         className={({ isActive }) => (isActive ? styles.active : "")}
-        to="/journey-hub/stations">
+        to="/journey-hub/station-details">
         {({ isActive }) => (
           <>
             <img
@@ -55,7 +55,7 @@ export default function NavbarBottom() {
       </NavLink>
       <NavLink
         className={({ isActive }) => (isActive ? styles.active : "")}
-        to="/journey-hub/station-details">
+        to="/journey-hub/compare">
         {({ isActive }) => (
           <>
             <img
