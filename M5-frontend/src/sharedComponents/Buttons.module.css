@@ -1,0 +1,195 @@
+/*Base Shared Button Styles */
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  cursor: pointer;
+
+  font-size: 14px;
+  font-weight: 600;
+
+  white-space: nowrap;
+
+  transition: 0.2s ease;
+}
+
+.button:hover {
+  opacity: 0.9;
+}
+
+/*
+   Search 25 km Button
+   UI Kit: Primary Button
+ */
+
+.primary {
+  min-height: 42px;
+  padding: 11px 14px;
+
+  background: #1e196a;
+  color: white;
+
+  border: none;
+  border-radius: 24px;
+}
+
+/* 
+   Clear Filters Button
+   UI Kit: Secondary Button
+ */
+
+.secondary {
+  min-height: 42px;
+  padding: 11px 16px;
+
+  background: white;
+  color: #1e196a;
+
+  border: 1.5px solid #8a8a8a;
+  border-radius: 24px;
+}
+
+/*
+   Use My Location Instead
+   UI Kit: Outline Button
+ */
+
+.outline {
+  min-height: 42px;
+  padding: 11px 20px;
+
+  background: white;
+  color: #1e196a;
+
+  border: 1.5px solid #1e196a;
+  border-radius: 24px;
+}
+
+/* 
+   Directions Button
+   UI Kit: Directions Button
+*/
+
+.directions {
+  min-height: 35px;
+  padding: 8px 14px;
+
+  background: #1e196a;
+  color: white;
+
+  border: none;
+  border-radius: 24px;
+}
+
+/* 
+   Use My Location Button
+   UI Kit: Use My Location
+ */
+
+.location {
+  min-height: 56px;
+  padding: 16px 20px;
+
+  background: #1e196a;
+  color: white;
+
+  border: none;
+  border-radius: 28px;
+}
+
+/* 
+   Find Your Closest Z
+   UI Kit: Arrow Button
+ */
+
+.arrow {
+  min-height: 48px;
+  padding: 6px 24px;
+
+  background: #1e196a;
+  color: white;
+
+  border: none;
+  border-radius: 999px;
+
+  box-shadow: 0px 4px 4px rgba(0, 0, 0, 0.25);
+}
+
+/*
+   Fuel Chip
+   UI Kit: ZX Premium / Diesel
+ */
+
+.fuelChip {
+  min-height: 36px;
+  padding: 8px 14px;
+
+  background: white;
+  color: #1e196a;
+
+  border: 1.5px solid #8a8a8a;
+  border-radius: 20px;
+}
+
+.fuelChipActive {
+  background: #1e196a;
+  color: white;
+
+  border: 1.5px solid #1e196a;
+}
+
+/*
+   Distance Chip
+   UI Kit: 5km / 10km / 25km / 50km
+ */
+
+.distanceChip {
+  min-height: 31px;
+  padding: 6px 12px;
+
+  background: white;
+  color: #1e196a;
+
+  border: 1.5px solid #8a8a8a;
+  border-radius: 20px;
+}
+
+.distanceChipActive {
+  background: #1e196a;
+  color: white;
+
+  border: 1.5px solid #1e196a;
+}
+
+/* 
+   Filters Button
+   UI Kit: Filters (1)
+ */
+
+.filterChip {
+  min-height: 36px;
+  padding: 8px 14px;
+
+  background: white;
+  color: #1e196a;
+
+  border: 1.5px solid #8a8a8a;
+  border-radius: 20px;
+}
+
+/* 
+   Car Wash Active Filter
+ */
+
+.activeFilterChip {
+  min-height: 36px;
+  padding: 8px 14px;
+
+  background: #1e196a;
+  color: white;
+
+  border: 1.5px solid #1e196a;
+  border-radius: 20px;
+}
