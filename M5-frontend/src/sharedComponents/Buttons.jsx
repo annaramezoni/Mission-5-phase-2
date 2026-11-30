@@ -10,7 +10,7 @@ directions          -> Directions Button
 location            -> Use My Location Button
 arrow               -> Find Your Closest Z Button
 
-fuelChip            -> ZX Premium / Diesel / Z91
+fuelChip            -> ZX Premium / Diesel
 distanceChip        -> 5km / 10km / 25km / 50km
 filterChip          -> Filters (1)
 activeFilterChip    -> Car Wash Filter
@@ -23,15 +23,17 @@ function Buttons({
   onClick,
   type = "button",
   disabled = false,
+  className = "",
 }) {
-  const activeClass = active ? styles[`${variant}Active`] : "";
+  const activeClass = active ? styles[`${variant}Active`] || "" : "";
 
   return (
     <button
       type={type}
       onClick={onClick}
       disabled={disabled}
-      className={`${styles.button} ${styles[variant]} ${activeClass}`}
+      aria-pressed={active}
+      className={`${styles.button} ${styles[variant] || ""} ${activeClass} ${className}`}
     >
       {children}
     </button>
