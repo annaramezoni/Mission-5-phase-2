@@ -1,3 +1,120 @@
+import Buttons from "../../sharedComponents/Buttons";
+import styles from "./StationResults.module.css";
+import { useState } from "react";
+
 export default function StationResults() {
-  return <div>StationResults</div>;
+  const [selectedFuel, setSelectedFuel] = useState("");
+  const [activeFilters, setActiveFilters] = useState([]);
+  const [selectedDistance, setSelectedDistance] = useState("");
+
+  function toggleFilter(filter) {
+    setActiveFilters((prev) => {
+      return prev.includes(filter)
+        ? prev.filter((item) => item !== filter)
+        : [...prev, filter];
+    });
+  }
+
+  return (
+    <main>
+      <div className={styles.searchInput}>
+        <input type="search" placeholder="Enter your location" />
+        <button className={styles.searchIcon}>
+          <img src="/icons/search.png" alt="search" />
+        </button>
+        <button className={styles.closeIcon}>
+          <img src="/icons/close.png" alt="clear search" />
+        </button>
+      </div>
+      {/*
+Available Variants
+
+primary             -> Search 25 km Button
+secondary           -> Clear Filters Button
+outline             -> Use My Location Instead Button
+directions          -> Directions Button
+location            -> Use My Location Button
+arrow               -> Find Your Closest Z Button
+
+fuelChip            -> ZX Premium / Diesel
+distanceChip        -> 5km / 10km / 25km / 50km
+filterChip          -> Filters (1)
+activeFilterChip    -> Car Wash Filter
+ */}{" "}
+      <div className={styles.buttons}>
+        <div className={styles.radioButtons}>
+          <Buttons
+            variant={selectedFuel === "Z91" ? "activeFilterChip" : "fuelChip"}
+            onClick={() => setSelectedFuel("Z91")}>
+            Z91
+          </Buttons>
+          <Buttons
+            variant={
+              selectedFuel === "premium" ? "activeFilterChip" : "fuelChip"
+            }
+            onClick={() => setSelectedFuel("premium")}>
+            ZX Premium
+          </Buttons>
+          <Buttons
+            variant={
+              selectedFuel === "diesel" ? "activeFilterChip" : "fuelChip"
+            }
+            onClick={() => setSelectedFuel("diesel")}>
+            Diesel
+          </Buttons>
+        </div>
+        <div className={styles.filters}>
+          <div className={styles.filterButtons}>
+            <Buttons className={styles.filterButton} variant="filterChip">
+              <img src="/icons/filter.png" />
+              Filters ({activeFilters.length})
+            </Buttons>
+            <Buttons
+              variant={
+                activeFilters.includes("carwash")
+                  ? "activeFilterChip"
+                  : "fuelChip"
+              }
+              onClick={() => toggleFilter("carwash")}>
+              {activeFilters.includes("carwash") ? "Car wash x" : "+ Car wash"}
+            </Buttons>
+          </div>
+          <button
+            className={styles.clearButton}
+            onClick={() => setActiveFilters([])}>
+            Clear all
+          </button>
+        </div>
+        <div className={styles.distanceButtons}>
+          <p>Within</p>
+          <Buttons
+            variant={selectedFuel === "5" ? "activeFilterChip" : "distanceChip"}
+            onClick={() => setSelectedDistance("5")}>
+            5 km
+          </Buttons>
+          <Buttons
+            variant={
+              selectedFuel === "10" ? "activeFilterChip" : "distanceChip"
+            }
+            onClick={() => setSelectedDistance("10")}>
+            10 km
+          </Buttons>
+          <Buttons
+            variant={
+              selectedFuel === "25" ? "activeFilterChip" : "distanceChip"
+            }
+            onClick={() => setSelectedDistance("25")}>
+            25 km
+          </Buttons>
+          <Buttons
+            variant={
+              selectedFuel === "50" ? "activeFilterChip" : "distanceChip"
+            }
+            onClick={() => setSelectedDistance("50")}>
+            50 km
+          </Buttons>
+        </div>
+      </div>
+    </main>
+  );
 }
