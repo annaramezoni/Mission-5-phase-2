@@ -1,0 +1,223 @@
+/* Mobile 1 – Home page.
+   Colours come from Anna's variables in index.css (:root). */
+
+.page {
+  /* Anna's --navy in index.css is #eae9f1 (same as --lavender, a light grey).
+     The design needs a dark navy, so we override it here for this page only.
+     TODO: delete this line once --navy in index.css has the real Figma value. */
+  --navy: #2a1f5c;
+
+  /* Figma frame is 390px wide. The page stretches to fill smaller phones,
+     and stops at 390px on bigger screens so it keeps the Figma layout. */
+  width: 100%;
+  max-width: 390px;
+  margin: 0 auto;
+  color: var(--text-color);
+  background-color: #fff;
+  padding-bottom: 32px;
+}
+
+/* ---------- 1. Top bar ---------- */
+
+.topBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 20px;
+}
+
+.logo {
+  font-size: 40px;
+  font-weight: 800;
+  font-style: italic;
+  color: var(--orange);
+  line-height: 1;
+}
+
+.topBarIcons {
+  display: flex;
+  gap: 8px;
+}
+
+.iconButton {
+  background: none;
+  border: none;
+  padding: 6px;
+  cursor: pointer;
+  border-radius: 8px;
+}
+
+.iconButton img {
+  display: block;
+  width: 22px;
+  height: 22px;
+}
+
+/* ---------- 2. Hero ---------- */
+
+.hero {
+  /* Placeholder colour until the station photo is added */
+  background-color: var(--icon-grey-color);
+  background-size: cover;
+  background-position: center;
+  min-height: 260px;
+  padding: 20px 0 20px 16px;
+}
+
+.heroBox {
+  background-color: var(--orange);
+  color: #fff;
+  width: 60%;
+  min-width: 190px; /* stops the text box getting too thin on small phones */
+  padding: 14px;
+}
+
+.heroTitle {
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.25;
+  margin-bottom: 8px;
+}
+
+.heroText {
+  font-size: 16px;
+  line-height: 1.3;
+  margin-bottom: 12px;
+}
+
+.scrollButton {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: none;
+  background-color: var(--navy);
+  color: #fff;
+  font-size: 12px;
+  line-height: 20px;
+  cursor: pointer;
+}
+
+/* ---------- 3. Orange "Find a Z Station" card ---------- */
+
+.findCard {
+  margin: 20px 16px;
+  padding: 24px 16px;
+  border-radius: 12px;
+  background: linear-gradient(90deg, var(--orange), #ffb81c);
+  color: #fff;
+  text-align: center;
+  /* Anna's shadow note: Y 4, blur 4, black 25% */
+  box-shadow: 0 4px 4px rgba(0, 0, 0, 0.25);
+}
+
+.findTitle {
+  font-size: 24px;
+  font-weight: 700;
+  margin-bottom: 16px;
+}
+
+.findButton {
+  display: inline-flex;
+  align-items: center;
+  gap: 16px;
+  padding: 8px 8px 8px 24px;
+  border-radius: 999px;
+  background-color: var(--navy);
+  color: #fff;
+  font-weight: 600;
+  text-decoration: none;
+  /* Anna's shadow note: Y 3, blur 8, black 20% */
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.2);
+}
+
+.findArrow {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background-color: #fff;
+  color: var(--navy);
+  font-size: 18px;
+}
+
+.findText {
+  margin-top: 16px;
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+/* ---------- 4. "At the station" chips ---------- */
+
+.services {
+  padding: 0 16px;
+}
+
+.sectionTitle {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--navy);
+  margin-bottom: 12px;
+}
+
+.chipGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.chip {
+  min-width: 0; /* lets the chip shrink inside its grid column */
+  text-align: left;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border: 2px solid var(--navy);
+  border-radius: 999px;
+  background-color: var(--lavender);
+  color: var(--navy);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  /* Anna's shadow note: Y 4, blur 4, black 25% */
+  box-shadow: 0 4px 4px rgba(0, 0, 0, 0.25);
+}
+
+.chipIcon {
+  flex-shrink: 0; /* icon keeps its size, the text wraps instead */
+  width: 22px;
+  height: 22px;
+  padding: 3px;
+  border-radius: 50%;
+  background-color: #fff;
+}
+
+/* ---------- Small phones (iPhone SE and narrower) ---------- */
+
+@media (max-width: 360px) {
+  .findTitle {
+    font-size: 21px;
+  }
+
+  .chipGrid {
+    gap: 8px;
+  }
+
+  .chip {
+    gap: 6px;
+    padding: 8px;
+    font-size: 13px;
+  }
+}
+
+/* ---------- Keyboard focus for everything clickable ---------- */
+
+.iconButton:focus-visible,
+.scrollButton:focus-visible,
+.findButton:focus-visible,
+.chip:focus-visible {
+  outline: 3px solid var(--location-blue-color);
+  outline-offset: 2px;
+}
