@@ -1,0 +1,68 @@
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  padding: 10px 24px;
+  border-bottom: 1px solid #d5d4dc;
+}
+
+.logo {
+  height: 48.3px;
+  width: 48px;
+}
+
+.searchAndMenu {
+  display: flex;
+  gap: 16px;
+}
+.searchAndMenu button {
+  border: none;
+  background: none;
+}
+
+.openMenu {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: #fff;
+  z-index: 9999;
+}
+
+.openMenu h3 {
+  font-size: 0.8rem;
+  color: var(--text-grey-color);
+  padding-top: 20px;
+  padding-left: 24px;
+}
+
+.journeyHubList li,
+.moreFromZList li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 24px;
+  border-bottom: 1px solid #d5d4dc;
+}
+
+.journeyHubList h2 {
+  color: var(--navy);
+  font-size: 1.125rem;
+}
+
+.journeyHubList p {
+  color: var(--text);
+  font-size: 0.8rem;
+  font-weight: 400;
+}
+
+.journeyHubList li a {
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+}
+
+.moreFromZList h2 {
+  color: var(--text-grey-color);
+  font-size: 1.125rem;
+}

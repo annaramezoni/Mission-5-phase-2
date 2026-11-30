@@ -21,16 +21,16 @@ Folder Structure
 src/
 │
 ├── pages/
-│ ├── ComparePrices/
 │ ├── Home/
 │ ├── JourneyHub/
+│ ├── StationResults/
 │ ├── StationDetails/
-│ └── StationResults/
+│ └── ComparePrices/
 │
 ├── sharedComponents/
 │ ├── Buttons.jsx
 │ ├── Footer.jsx
-│ ├── Navbar.jsx
+│ ├── NavbarBottom.jsx
 │ └── NavbarTop.jsx
 │
 ├── App.css
@@ -38,6 +38,38 @@ src/
 ├── index.css
 ├── main.jsx
 └── router.jsx
+
+Shared Components
+
+The sharedComponents folder contains reusable UI components shared across different pages of the application.
+
+NavbarTop
+
+The top navigation bar includes:
+
+Z Energy logo.
+
+Search button.
+
+Menu button that opens a full-screen navigation menu.
+
+Navigation links to the Journey Hub, station map, and fuel comparison pages.
+
+Automatic menu closing when a navigation link is selected.
+
+NavbarBottom
+
+The bottom navigation bar provides quick access to the main sections of the Journey Hub:
+
+Home
+
+Map
+
+Services
+
+Compare
+
+The active navigation link is highlighted with a corresponding icon and text colour.
 
 Technologies
 
