@@ -5,6 +5,8 @@ const Station = require("../models/Station");
 
 const FUELS = ["z91", "zxPremium", "diesel"];
 const CHCH_CENTER = [172.6362, -43.5321]; // [longitude, latitude]
+const RADII_KM = [5, 10, 25, 50]; // the distance chips in Figma
+const DEFAULT_RADIUS_KM = 10; // the chip selected on the Journey Hub design
 
 // Work out where the user is. Defaults to Christchurch centre.
 function getUserLocation(query) {
@@ -13,7 +15,7 @@ function getUserLocation(query) {
   return [lng, lat];
 }
 
-// GET /api/compare/options?fuel=z91
+// GET /api/compare/options?fuel=z91&radius=10
 // The station cards: name, distance and price, nearest first.
 const getCompareOptions = async (req, res) => {
   // 1. Check the fuel
@@ -23,18 +25,26 @@ const getCompareOptions = async (req, res) => {
     return res.status(400).json({ message: "fuel must be z91, zxPremium or diesel" });
   }
 
+  // 2. Check the distance. Only the four Figma chips are allowed.
+  const radius = Number(req.query.radius || DEFAULT_RADIUS_KM);
+
+  if (!RADII_KM.includes(radius)) {
+    return res.status(400).json({ message: "radius must be 5, 10, 25 or 50" });
+  }
+
   try {
-    // 2. Ask MongoDB for every station, nearest first
+    // 3. Ask MongoDB for the stations inside the radius, nearest first
     const location = getUserLocation(req.query);
     const stations = await Station.aggregate([
       {
         $geoNear: {
           near: { type: "Point", coordinates: location },
           distanceField: "distanceM", // distance in metres
+          maxDistance: radius * 1000, // km -> metres
         },
       },
       {
-        // 3. Only send back what the cards need
+        // 4. Only send back what the cards need
         $project: {
           name: 1,
           price: `$prices.${fuel}`,
@@ -43,8 +53,8 @@ const getCompareOptions = async (req, res) => {
       },
     ]);
 
-    // 4. Send them to the page
-    return res.status(200).json({ fuel, location, stations });
+    // 5. Send them to the page. An empty list means "No stations match".
+    return res.status(200).json({ fuel, radius, location, stations });
   } catch (error) {
     return res.status(500).json({ message: "Could not compare fuel prices", error: error.message });
   }
