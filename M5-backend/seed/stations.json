@@ -3,9 +3,36 @@
     "name": "Z Station 1",
     "address": "12 Main Road",
     "city": "Christchurch",
-    "location": { "type": "Point", "coordinates": [172.6362, -43.5321] },
+    "location": { "type": "Point", "coordinates": [172.6511, -43.5321] },
     "hours": { "open24_7": true, "closesAt": null },
-    "prices": { "z91": 2.69, "zxPremium": 2.89, "diesel": 1.99 },
-    "services": ["carwash", "coffee"]
+    "prices": { "z91": 2.79, "zxPremium": 2.99, "diesel": 1.99 },
+    "services": ["carwash", "coffee", "ev"]
+  },
+  {
+    "name": "Z Station 2",
+    "address": "45 Riccarton Road",
+    "city": "Christchurch",
+    "location": { "type": "Point", "coordinates": [172.6015, -43.5321] },
+    "hours": { "open24_7": false, "closesAt": "22:00" },
+    "prices": { "z91": 2.81, "zxPremium": 3.01, "diesel": 2.11 },
+    "services": ["carwash"]
+  },
+  {
+    "name": "Z Station 3",
+    "address": "8 Papanui Road",
+    "city": "Christchurch",
+    "location": { "type": "Point", "coordinates": [172.6362, -43.4953] },
+    "hours": { "open24_7": true, "closesAt": null },
+    "prices": { "z91": 2.85, "zxPremium": null, "diesel": 2.15 },
+    "services": ["ev"]
+  },
+  {
+    "name": "Z Station 4",
+    "address": "120 Main South Road",
+    "city": "Christchurch",
+    "location": { "type": "Point", "coordinates": [172.5581, -43.5321] },
+    "hours": { "open24_7": false, "closesAt": "23:00" },
+    "prices": { "z91": 2.89, "zxPremium": 3.09, "diesel": 2.19 },
+    "services": ["carwash", "lpg"]
   }
 ]
