@@ -1,12 +1,114 @@
 // OWNER: Sarita – Screen 05 Compare prices
-// Placeholders so the server starts. Real queries come later.
 
-const getCompareOptions = (req, res) => {
-  res.status(501).json({ message: "Not built yet" });
+const mongoose = require("mongoose");
+const Station = require("../models/Station");
+
+const FUELS = ["z91", "zxPremium", "diesel"];
+const CHCH_CENTER = [172.6362, -43.5321]; // [longitude, latitude]
+
+// Work out where the user is. Defaults to Christchurch centre.
+function getUserLocation(query) {
+  const lng = Number(query.lng) || CHCH_CENTER[0];
+  const lat = Number(query.lat) || CHCH_CENTER[1];
+  return [lng, lat];
+}
+
+// GET /api/compare/options?fuel=z91
+// The station cards: name, distance and price, nearest first.
+const getCompareOptions = async (req, res) => {
+  // 1. Check the fuel
+  const fuel = req.query.fuel || "z91";
+
+  if (!FUELS.includes(fuel)) {
+    return res.status(400).json({ message: "fuel must be z91, zxPremium or diesel" });
+  }
+
+  try {
+    // 2. Ask MongoDB for every station, nearest first
+    const location = getUserLocation(req.query);
+    const stations = await Station.aggregate([
+      {
+        $geoNear: {
+          near: { type: "Point", coordinates: location },
+          distanceField: "distanceM", // distance in metres
+        },
+      },
+      {
+        // 3. Only send back what the cards need
+        $project: {
+          name: 1,
+          price: `$prices.${fuel}`,
+          distanceKm: { $round: [{ $divide: ["$distanceM", 1000] }, 1] },
+        },
+      },
+    ]);
+
+    // 4. Send them to the page
+    return res.status(200).json({ fuel, location, stations });
+  } catch (error) {
+    return res.status(500).json({ message: "Could not compare fuel prices", error: error.message });
+  }
 };
 
-const compareStations = (req, res) => {
-  res.status(501).json({ message: "Not built yet" });
+// GET /api/compare?ids=a,b&fuel=z91
+// The side by side table for the ticked stations.
+const compareStations = async (req, res) => {
+  // 1. Check the fuel
+  const fuel = req.query.fuel || "z91";
+
+  if (!FUELS.includes(fuel)) {
+    return res.status(400).json({ message: "fuel must be z91, zxPremium or diesel" });
+  }
+
+  // 2. Check the ids: "a,b" becomes ["a", "b"]
+  const ids = (req.query.ids || "").split(",").filter((id) => id !== "");
+
+  if (ids.length < 2 || ids.length > 3) {
+    return res.status(400).json({ message: "Pick 2 or 3 stations to compare" });
+  }
+
+  for (const id of ids) {
+    if (!mongoose.isValidObjectId(id)) {
+      return res.status(400).json({ message: `"${id}" is not a valid station id` });
+    }
+  }
+
+  // aggregate() does NOT turn text into ObjectIds for us, so we do it here
+  const objectIds = ids.map((id) => new mongoose.Types.ObjectId(id));
+
+  try {
+    // 3. Find only the ticked stations, with their distance
+    const location = getUserLocation(req.query);
+    const stations = await Station.aggregate([
+      {
+        $geoNear: {
+          near: { type: "Point", coordinates: location },
+          distanceField: "distanceM",
+          query: { _id: { $in: objectIds } },
+        },
+      },
+      {
+        // 4. Only send back what the table needs
+        $project: {
+          name: 1,
+          hours: 1,
+          price: `$prices.${fuel}`,
+          distanceKm: { $round: [{ $divide: ["$distanceM", 1000] }, 1] },
+          carWash: { $in: ["carwash", "$services"] }, // true or false
+          evCharging: { $in: ["ev", "$services"] }, // true or false
+        },
+      },
+    ]);
+
+    // 5. One of the ids didn't match a station
+    if (stations.length !== ids.length) {
+      return res.status(404).json({ message: "One or more stations not found" });
+    }
+
+    return res.status(200).json({ fuel, location, stations });
+  } catch (error) {
+    return res.status(500).json({ message: "Could not compare fuel prices", error: error.message });
+  }
 };
 
 module.exports = { getCompareOptions, compareStations };
