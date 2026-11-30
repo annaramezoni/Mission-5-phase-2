@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Link } from "react-router";
+import { Link, useOutletContext } from "react-router";
 import styles from "./ComparePrices.module.css";
 import Footer from "../../sharedComponents/Footer";
 
@@ -15,6 +15,11 @@ const fuels = [
 ];
 
 const MAX_STATIONS = 3;
+
+// 10 km is the distance chip selected on the Journey Hub design.
+const DEFAULT_RADIUS_KM = 10;
+// The "Search 25 km" button on the "No stations match" design.
+const WIDER_RADIUS_KM = 25;
 
 // 2.79 -> "$2.79". null -> "Not listed" (the design's wording).
 function formatPrice(price) {
@@ -74,8 +79,15 @@ function getCheapestMessage(compared) {
 }
 
 export default function ComparePrices() {
+  // The user's location, shared by the Journey Hub page through <Outlet context>.
+  // { lat, lng } once they share it, null before that.
+  // "|| {}" stops a crash while the Hub does not send a context yet.
+  const { userLocation } = useOutletContext() || {};
 
   const [fuelKey, setFuelKey] = useState("z91");
+
+  // Search distance in km. The backend accepts 5, 10, 25 or 50 (the Figma chips).
+  const [radius, setRadius] = useState(DEFAULT_RADIUS_KM);
 
   // The _id of each ticked station. Filled in once the stations load.
   const [selectedIds, setSelectedIds] = useState([]);
@@ -89,8 +101,15 @@ export default function ComparePrices() {
   const currentFuel = fuels.find((fuel) => fuel.key === fuelKey);
   const cheapestMessage = getCheapestMessage(compared);
 
-  // A. Load the station cards. Runs when the page opens,
-  //    and again every time a different fuel chip is picked.
+  // "&lat=-38.1368&lng=176.2497" once we know where the user is.
+  // "" before that, so the backend uses Christchurch centre.
+  let locationQuery = "";
+  if (userLocation) {
+    locationQuery = `&lat=${userLocation.lat}&lng=${userLocation.lng}`;
+  }
+
+  // A. Load the station cards. Runs when the page opens, and again
+  //    when the fuel, the distance or the user's location changes.
   useEffect(() => {
     async function loadStations() {
       try {
@@ -98,7 +117,7 @@ export default function ComparePrices() {
         setErrorMessage("");
 
         const response = await fetch(
-          `${API_URL}/api/compare/options?fuel=${fuelKey}`,
+          `${API_URL}/api/compare/options?fuel=${fuelKey}&radius=${radius}${locationQuery}`,
         );
         const data = await response.json();
 
@@ -108,9 +127,13 @@ export default function ComparePrices() {
 
         setStations(data.stations);
 
-        // First load only: tick the 2 nearest stations, like the design.
+        // Keep the ticked stations that are still in the list.
+        // If none are left (first load, or a new area), tick the 2 nearest, like the design.
         setSelectedIds((current) => {
-          if (current.length > 0) return current;
+          const stillInList = current.filter((id) =>
+            data.stations.some((station) => station._id === id),
+          );
+          if (stillInList.length > 0) return stillInList;
           return data.stations.slice(0, 2).map((station) => station._id);
         });
       } catch (error) {
@@ -122,10 +145,10 @@ export default function ComparePrices() {
     }
 
     loadStations();
-  }, [fuelKey]);
+  }, [fuelKey, radius, locationQuery]);
 
   // B. Load the side by side table. Runs every time a station is
-  //    ticked or unticked, or the fuel changes.
+  //    ticked or unticked, or the fuel or location changes.
   useEffect(() => {
     // The backend needs at least 2 stations to compare.
     if (selectedIds.length < 2) {
@@ -135,7 +158,7 @@ export default function ComparePrices() {
     async function loadComparison() {
       try {
         const response = await fetch(
-          `${API_URL}/api/compare?ids=${selectedIds.join(",")}&fuel=${fuelKey}`,
+          `${API_URL}/api/compare?ids=${selectedIds.join(",")}&fuel=${fuelKey}${locationQuery}`,
         );
         const data = await response.json();
 
@@ -151,7 +174,7 @@ export default function ComparePrices() {
     }
 
     loadComparison();
-  }, [selectedIds, fuelKey]);
+  }, [selectedIds, fuelKey, locationQuery]);
 
   // Tick or untick a station.
   function toggleStation(id) {
@@ -164,9 +187,6 @@ export default function ComparePrices() {
 
   return (
     <main className={styles.page}>
-      {/* Anna's NavbarTop (logo, search, menu) goes above this page
-          and her Navbar (bottom tabs) goes below it. */}
-
       {/* 1. Breadcrumb: back to Journey Hub */}
       <nav className={styles.breadcrumb} aria-label="Breadcrumb">
         <Link to="/journey-hub" className={styles.breadcrumbBack}>
@@ -210,6 +230,22 @@ export default function ComparePrices() {
         <p className={styles.errorMessage} role="alert">
           {errorMessage}
         </p>
+      )}
+
+      {/* No station inside the search distance */}
+      {!loading && !errorMessage && stations.length === 0 && (
+        <div className={styles.emptyMessage} role="status">
+          <p>No stations match within {radius} km.</p>
+          {radius < WIDER_RADIUS_KM && (
+            <button
+              type="button"
+              className={`${styles.fuelChip} ${styles.fuelChipActive}`}
+              onClick={() => setRadius(WIDER_RADIUS_KM)}
+            >
+              Search {WIDER_RADIUS_KM} km
+            </button>
+          )}
+        </div>
       )}
 
       {/* Cards and table are wrapped in .columns.
