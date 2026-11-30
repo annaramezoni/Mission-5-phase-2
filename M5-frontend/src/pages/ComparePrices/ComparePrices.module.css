@@ -1,0 +1,263 @@
+/* Compare fuel prices page (mobile first, desktop rules near the end).
+   Colours come from Anna's variables in index.css (:root). */
+
+.page {
+  /* Anna's --navy in index.css is #eae9f1 (a light grey, same as --lavender).
+     The design needs a dark navy, so we override it here.
+     TODO: delete this line once --navy in index.css has the real Figma value. */
+  --navy: #2a1f5c;
+
+  width: 100%;
+  max-width: 390px; /* Figma frame width */
+  margin: 0 auto;
+  padding: 12px 20px 32px;
+  color: var(--text-color);
+}
+
+/* ---------- 1. Breadcrumb ---------- */
+
+.breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  color: var(--secondary-text-color);
+  margin-bottom: 16px;
+}
+
+.breadcrumbBack {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--secondary-text-color);
+  text-decoration: none;
+}
+
+.backArrow {
+  width: 10px;
+  height: 10px;
+  transform: rotate(180deg); /* the icon points right, so flip it to point left */
+}
+
+.breadcrumbCurrent {
+  font-weight: 600;
+  color: var(--navy);
+}
+
+/* ---------- 2. Heading ---------- */
+
+.title {
+  font-size: 26px;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.subtitle {
+  font-size: 14px;
+  color: var(--secondary-text-color);
+  margin-bottom: 12px;
+}
+
+/* ---------- 3. Fuel chips ---------- */
+
+.fuelChips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.fuelChip {
+  padding: 6px 14px;
+  border: 2px solid var(--border-color);
+  border-radius: 999px;
+  background-color: #fff;
+  color: var(--text-color);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.fuelChipActive {
+  border-color: var(--navy);
+  background-color: var(--navy);
+  color: #fff;
+}
+
+/* ---------- 4. Station cards ---------- */
+
+.stationList {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 28px;
+}
+
+.stationCard {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  border: 2px solid var(--border-color);
+  border-radius: 14px;
+  background-color: #fff;
+  cursor: pointer;
+}
+
+.stationCardSelected {
+  border: 3px solid var(--navy);
+  background-color: var(--lavender);
+  /* Anna's shadow note: Y 4, blur 4, black 25% */
+  box-shadow: 0 4px 4px rgba(0, 0, 0, 0.25);
+}
+
+.checkbox {
+  flex-shrink: 0;
+  width: 22px;
+  height: 22px;
+  accent-color: var(--orange); /* orange box with a white tick when checked */
+  cursor: pointer;
+}
+
+.checkbox:disabled {
+  cursor: not-allowed;
+}
+
+.stationInfo {
+  flex: 1; /* takes the free space so the price sits on the right */
+  display: flex;
+  flex-direction: column;
+}
+
+.stationName {
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.stationDistance {
+  font-size: 12px;
+  color: var(--secondary-text-color);
+}
+
+.stationPrice {
+  font-size: 18px;
+  font-weight: 700;
+}
+
+/* ---------- 5. Side by side table ---------- */
+
+.sectionTitle {
+  font-size: 18px;
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+
+.emptyMessage {
+  font-size: 14px;
+  color: var(--secondary-text-color);
+}
+
+.errorMessage {
+  font-size: 14px;
+  color: #b3261e; /* red, 4.5:1+ on white */
+  margin-bottom: 12px;
+}
+
+.tableCard {
+  padding: 8px 12px;
+  border: 2px solid var(--navy);
+  border-radius: 16px;
+  background-color: var(--lavender);
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+  text-align: left;
+}
+
+.table th,
+.table td {
+  padding: 10px 6px;
+  border-bottom: 1px solid var(--divider-color);
+}
+
+/* No line under the last row */
+.table tbody tr:last-child th,
+.table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.table th {
+  font-weight: 600;
+}
+
+/* ---------- 6. Cheapest line ---------- */
+
+.cheapest {
+  margin-top: 12px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--navy);
+}
+
+/* ---------- Desktop: 768px wide and up ---------- */
+/* Phones never run these rules, so the mobile layout above stays the same. */
+
+@media (min-width: 768px) {
+  .page {
+    max-width: 1000px; /* wider page, still centred by margin: 0 auto */
+    padding: 20px 40px 40px;
+  }
+
+  .title {
+    font-size: 34px;
+  }
+
+  /* Cards on the left, table on the right */
+  .columns {
+    display: grid;
+    /* left column 320px wide, right column takes the rest */
+    grid-template-columns: 320px 1fr;
+    gap: 24px;
+    align-items: start; /* each column only as tall as its own content */
+    margin-top: 12px;
+  }
+
+  .stationList {
+    margin-bottom: 0;
+  }
+
+  .table {
+    font-size: 14px;
+  }
+
+  .table th,
+  .table td {
+    padding: 14px 12px;
+  }
+}
+
+/* ---------- Small phones ---------- */
+
+@media (max-width: 360px) {
+  .page {
+    padding-left: 14px;
+    padding-right: 14px;
+  }
+
+  .title {
+    font-size: 23px;
+  }
+}
+
+/* ---------- Keyboard focus ---------- */
+
+.breadcrumbBack:focus-visible,
+.fuelChip:focus-visible,
+.stationCard:has(.checkbox:focus-visible) {
+  outline: 3px solid var(--location-blue-color);
+  outline-offset: 2px;
+}
