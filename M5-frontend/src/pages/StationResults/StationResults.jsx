@@ -57,21 +57,24 @@ activeFilterChip    -> Car Wash Filter
         <div className={styles.radioButtons}>
           <Buttons
             variant={selectedFuel === "Z91" ? "activeFilterChip" : "fuelChip"}
-            onClick={() => setSelectedFuel("Z91")}>
+            onClick={() => setSelectedFuel("Z91")}
+          >
             Z91
           </Buttons>
           <Buttons
             variant={
               selectedFuel === "premium" ? "activeFilterChip" : "fuelChip"
             }
-            onClick={() => setSelectedFuel("premium")}>
+            onClick={() => setSelectedFuel("premium")}
+          >
             ZX Premium
           </Buttons>
           <Buttons
             variant={
               selectedFuel === "diesel" ? "activeFilterChip" : "fuelChip"
             }
-            onClick={() => setSelectedFuel("diesel")}>
+            onClick={() => setSelectedFuel("diesel")}
+          >
             Diesel
           </Buttons>
         </div>
@@ -87,13 +90,15 @@ activeFilterChip    -> Car Wash Filter
                   ? "activeFilterChip"
                   : "fuelChip"
               }
-              onClick={() => toggleFilter("carwash")}>
+              onClick={() => toggleFilter("carwash")}
+            >
               {activeFilters.includes("carwash") ? "Car wash x" : "+ Car wash"}
             </Buttons>
           </div>
           <button
             className={styles.clearButton}
-            onClick={() => setActiveFilters([])}>
+            onClick={() => setActiveFilters([])}
+          >
             Clear all
           </button>
         </div>
@@ -103,28 +108,32 @@ activeFilterChip    -> Car Wash Filter
             variant={
               selectedDistance === "5" ? "activeFilterChip" : "distanceChip"
             }
-            onClick={() => setSelectedDistance("5")}>
+            onClick={() => setSelectedDistance("5")}
+          >
             5 km
           </Buttons>
           <Buttons
             variant={
               selectedDistance === "10" ? "activeFilterChip" : "distanceChip"
             }
-            onClick={() => setSelectedDistance("10")}>
+            onClick={() => setSelectedDistance("10")}
+          >
             10 km
           </Buttons>
           <Buttons
             variant={
               selectedDistance === "25" ? "activeFilterChip" : "distanceChip"
             }
-            onClick={() => setSelectedDistance("25")}>
+            onClick={() => setSelectedDistance("25")}
+          >
             25 km
           </Buttons>
           <Buttons
             variant={
               selectedDistance === "50" ? "activeFilterChip" : "distanceChip"
             }
-            onClick={() => setSelectedDistance("50")}>
+            onClick={() => setSelectedDistance("50")}
+          >
             50 km
           </Buttons>
         </div>

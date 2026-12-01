@@ -1,14 +1,14 @@
-/* =========================
+/* 
    Page Container
-========================= */
+ */
 
 .container {
   width: 100%;
 }
 
-/* =========================
+/* 
    Breadcrumb
-========================= */
+ */
 
 .breadcrumb {
   display: flex;
@@ -39,9 +39,9 @@
   color: #1e196a;
 }
 
-/* =========================
+/* 
    Station Header
-========================= */
+ */
 
 .stationHeader {
   display: flex;
@@ -51,9 +51,9 @@
   padding: 8px 24px;
 }
 
-/* =========================
+/* 
    Back To Results
-========================= */
+ */
 
 .backToResults {
   display: flex;
@@ -74,9 +74,9 @@
   color: #1f1f1f;
 }
 
-/* =========================
+/* 
    Station Title
-========================= */
+ */
 
 .stationTitle {
   margin: 0;
@@ -87,9 +87,9 @@
   color: #1f1f1f;
 }
 
-/* =========================
+/*
    Meta Information
-========================= */
+ */
 
 .stationMeta {
   display: flex;
@@ -107,17 +107,29 @@
   color: #6c6c6c;
 }
 
-/* =========================
+/* 
    Actions
-========================= */
+*/
 
 .actions {
   display: flex;
   gap: 10px;
-
   width: 100%;
 }
 
 .actionButton {
   flex: 1;
+}
+
+.buttonContent {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.buttonIcon {
+  width: 18px;
+  height: 18px;
+  object-fit: contain;
 }
