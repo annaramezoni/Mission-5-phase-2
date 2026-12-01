@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { Link, useOutletContext } from "react-router";
 import styles from "./ComparePrices.module.css";
 import Footer from "../../sharedComponents/Footer";
+import Buttons from "../../sharedComponents/Buttons";
 
 // Where the backend runs (M5-backend, started with "npm run dev").
 const API_URL = "http://localhost:5000";
@@ -217,19 +218,16 @@ export default function ComparePrices() {
       {/* 3. Fuel type chips */}
       <div className={styles.fuelChips} role="group" aria-label="Fuel type">
         {fuels.map((fuel) => (
-          <button
+          // Shared chip from Buttons.jsx. "active" makes it navy and sets aria-pressed.
+          <Buttons
             key={fuel.key}
-            type="button"
-            className={
-              fuel.key === fuelKey
-                ? `${styles.fuelChip} ${styles.fuelChipActive}`
-                : styles.fuelChip
-            }
-            aria-pressed={fuel.key === fuelKey}
+            variant="fuelChip"
+            active={fuel.key === fuelKey}
+            className={styles.sharedButton}
             onClick={() => setFuelKey(fuel.key)}
           >
             {fuel.label}
-          </button>
+          </Buttons>
         ))}
       </div>
 
@@ -246,13 +244,14 @@ export default function ComparePrices() {
         <div className={styles.emptyMessage} role="status">
           <p>No stations match within {radius} km.</p>
           {radius < WIDER_RADIUS_KM && (
-            <button
-              type="button"
-              className={`${styles.fuelChip} ${styles.fuelChipActive}`}
+            // "primary" is the shared "Search 25 km" button in Buttons.jsx.
+            <Buttons
+              variant="primary"
+              className={styles.sharedButton}
               onClick={() => setRadius(WIDER_RADIUS_KM)}
             >
               Search {WIDER_RADIUS_KM} km
-            </button>
+            </Buttons>
           )}
         </div>
       )}

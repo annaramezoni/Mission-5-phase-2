@@ -2,11 +2,6 @@
    Colours come from Anna's variables in index.css (:root). */
 
 .page {
-  /* Anna's --navy in index.css is #eae9f1 (a light grey, same as --lavender).
-     The design needs a dark navy, so we override it here.
-     TODO: delete this line once --navy in index.css has the real Figma value. */
-  --navy: #2a1f5c;
-
   width: 100%;
   max-width: 390px; /* Figma frame width */
   margin: 0 auto;
@@ -82,22 +77,11 @@
   margin-bottom: 20px;
 }
 
-.fuelChip {
-  padding: 6px 14px;
-  border: 2px solid var(--border-color);
-  border-radius: 999px;
-  background-color: #fff;
-  color: var(--text-color);
+/* The chips themselves come from the shared Buttons.jsx (variant "fuelChip").
+   This class only adds what Buttons.module.css does not set:
+   the page font (buttons do not inherit it by default). */
+.sharedButton {
   font-family: inherit;
-  font-size: 14px;
-  font-weight: 600;
-  cursor: pointer;
-}
-
-.fuelChipActive {
-  border-color: var(--navy);
-  background-color: var(--navy);
-  color: #fff;
 }
 
 /* ---------- 4. Station cards ---------- */
@@ -271,7 +255,7 @@
 /* ---------- Keyboard focus ---------- */
 
 .breadcrumbBack:focus-visible,
-.fuelChip:focus-visible,
+.sharedButton:focus-visible,
 .stationCard:has(.checkbox:focus-visible) {
   outline: 3px solid var(--location-blue-color);
   outline-offset: 2px;
