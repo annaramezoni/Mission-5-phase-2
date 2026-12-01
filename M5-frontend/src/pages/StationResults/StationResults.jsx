@@ -1,7 +1,7 @@
 import Buttons from "../../sharedComponents/Buttons";
 import styles from "./StationResults.module.css";
 import { useState } from "react";
-import { useOutletContext } from "react-router";
+import { Link } from "react-router";
 import StationMap from "./StationMap";
 
 const sampleStations = [
@@ -11,11 +11,12 @@ const sampleStations = [
 ];
 
 export default function StationResults() {
-  const { userLocation, setUserLocation } = useOutletContext();
+  const [userLocation, setUserLocation] = useState(null);
   const [selectedFuel, setSelectedFuel] = useState("");
   const [activeFilters, setActiveFilters] = useState([]);
-  const [selectedDistance, setSelectedDistance] = useState("");
+  const [selectedDistance, setSelectedDistance] = useState("10");
   const [selectedView, setSelectedView] = useState("map");
+  const [sortOpen, setSortOpen] = useState(false);
 
   function toggleFilter(filter) {
     setActiveFilters((prev) => {
@@ -27,6 +28,21 @@ export default function StationResults() {
 
   return (
     <main className={styles.main}>
+      {/* ======== BREADCRUMB ======== */}
+      <nav aria-label="Breadcrumb" className={styles.breadcrumb}>
+        <Link to="/journey-hub" className={styles.breadcrumbParent}>
+          <img src="/icons/arrow-left.png" alt="" aria-hidden="true" />
+          Journey Hub
+        </Link>
+
+        <span className={styles.breadcrumbDivider} aria-hidden="true">
+          /
+        </span>
+
+        <span className={styles.breadcrumbCurrent} aria-current="page">
+          Find a Z station
+        </span>
+      </nav>
       {/* ======== SEARCHINPUT ======== */}
       <div className={styles.searchInput}>
         <input type="search" placeholder="Enter your location" />
@@ -37,21 +53,7 @@ export default function StationResults() {
           <img src="/icons/close.png" alt="clear search" />
         </button>
       </div>
-      {/*
-Available Variants
 
-primary             -> Search 25 km Button
-secondary           -> Clear Filters Button
-outline             -> Use My Location Instead Button
-directions          -> Directions Button
-location            -> Use My Location Button
-arrow               -> Find Your Closest Z Button
-
-fuelChip            -> ZX Premium / Diesel
-distanceChip        -> 5km / 10km / 25km / 50km
-filterChip          -> Filters (1)
-activeFilterChip    -> Car Wash Filter
- */}
       {/* ======== FILTER BUTTONS ======== */}
       <div className={styles.buttons}>
         <div className={styles.radioButtons}>
@@ -129,6 +131,88 @@ activeFilterChip    -> Car Wash Filter
           </Buttons>
         </div>
       </div>
+
+      {/* ======== MAP/LIST BUTTONS======== */}
+      <div className={styles.viewToggle} role="group" aria-label="Station view">
+        <button
+          aria-pressed={selectedView === "map"}
+          onClick={() => setSelectedView("map")}>
+          Map
+        </button>
+        <button
+          aria-pressed={selectedView === "list"}
+          onClick={() => setSelectedView("list")}>
+          List
+        </button>
+      </div>
+
+      {/* ======== SORT BY / DIRECTIONS ======== */}
+      <div className={styles.sortDirections}>
+        <div className={styles.sortControl}>
+          <label htmlFor="station-sort">Sorted by:</label>
+          <div className={styles.sortSelect}>
+            <select
+              id="station-sort"
+              defaultValue="cheapest"
+              onMouseDown={() => setSortOpen((o) => !o)}
+              onChange={() => setSortOpen(false)}
+              onBlur={() => setSortOpen(false)}
+              onKeyDown={(e) => {
+                if (e.key === "Escape") setSortOpen(false);
+                if (e.key === "Enter" || e.key === " ") setSortOpen((o) => !o);
+              }}>
+              <option value="cheapest">Cheapest</option>
+              <option value="nearest">Nearest</option>
+            </select>
+            <img
+              src="/icons/arrow-down.png"
+              alt=""
+              aria-hidden="true"
+              className={`${styles.arrow} ${sortOpen ? styles.arrowOpen : ""}`}
+            />
+          </div>
+        </div>
+        <Buttons variant="directions" className={styles.directionsButton}>
+          <img src="/icons/directions.png" alt="directions" />
+          Directions
+        </Buttons>
+      </div>
+
+      {/* ======== SHOW MAP / LIST ======== */}
+      {selectedView === "map" ? (
+        <StationMap
+          userLocation={userLocation}
+          onLocationChange={setUserLocation}
+          distance={selectedDistance}
+        />
+      ) : (
+        <section className={styles.stationList} aria-label="Station results">
+          <ul>
+            {sampleStations.map((station) => (
+              <li key={station.name}>
+                <div>
+                  <h2>{station.name}</h2>
+                  <p>
+                    {station.distance} · {station.hours}
+                  </p>
+                </div>
+                <strong>${station.price.toFixed(2)}</strong>
+              </li>
+            ))}
+          </ul>
+          <p className={styles.priceUpdated}>Prices updated 2h ago</p>
+          <button
+            className={styles.showMap}
+            onClick={() => setSelectedView("map")}>
+            See all on the map
+            <img
+              style={{ width: "18px", height: "18px" }}
+              src="/icons/chevron.png"
+              alt="locate me icon"
+            />
+          </button>
+        </section>
+      )}
     </main>
   );
 }
