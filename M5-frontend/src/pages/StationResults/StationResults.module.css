@@ -1,11 +1,13 @@
-main {
-  padding: 0px 24px;
+.main {
+  padding: 0 24px calc(88px + env(safe-area-inset-bottom));
 }
 /* ===== INPUT ===== */
+
 .searchInput {
   display: flex;
   justify-content: center;
   align-items: center;
+  position: relative;
 }
 
 .searchInput input {
@@ -14,7 +16,6 @@ main {
   border: 1.5px solid var(--text-color);
   background: #fff;
   padding: 12px;
-  position: relative;
 }
 
 .searchInput input::placeholder {
@@ -22,7 +23,7 @@ main {
   font-size: 0.9rem;
   font-weight: 400;
   text-align: left;
-  padding-left: 40px;
+  padding-left: 30px;
 }
 
 .searchIcon,
@@ -33,13 +34,17 @@ main {
 }
 
 .searchIcon {
-  left: 40px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  left: 18px;
   width: 20px;
   height: 20px;
+  top: 25%;
 }
 
 .closeIcon {
-  right: 40px;
+  right: 18px;
   width: 18px;
   height: 18px;
 }
@@ -82,7 +87,7 @@ main {
   background: none;
   border: none;
   text-decoration: underline;
-  font-size: 0.8;
+  font-size: 0.8rem;
   font-weight: 500;
 }
 
@@ -90,7 +95,3 @@ main {
   font-size: 0.8;
   font-weight: 500;
 }
-
-/* ===== MAP ===== */
-
-/* close icon inside input at the far right, search icon to be inside input at the far left, placeholder in the middle, all centered */
