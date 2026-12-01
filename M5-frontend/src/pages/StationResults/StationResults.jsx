@@ -2,7 +2,6 @@ import Buttons from "../../sharedComponents/Buttons";
 import styles from "./StationResults.module.css";
 import { useState } from "react";
 import { useOutletContext } from "react-router";
-import StationMap from "./StationMap";
 
 const sampleStations = [
   { name: "Z Station 5", distance: "8.7 km", hours: "Until 11pm", price: 2.77 },
