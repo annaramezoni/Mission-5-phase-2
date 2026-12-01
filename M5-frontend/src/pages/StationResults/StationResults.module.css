@@ -1,6 +1,47 @@
 .main {
   padding: 0 24px calc(88px + env(safe-area-inset-bottom));
 }
+/* =========================
+   Breadcrumb
+========================= */
+
+.breadcrumb {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 6px;
+  width: 100%;
+  padding: 4px 0 10px;
+}
+
+.breadcrumbParent {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-family: Inter, sans-serif;
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--secondary-text-color);
+  text-decoration: none;
+}
+
+.breadcrumbParent img {
+  width: 16px;
+  height: 16px;
+}
+
+.breadcrumbDivider {
+  font-size: 13px;
+  color: var(--secondary-text-color);
+}
+
+.breadcrumbCurrent {
+  font-family: Inter, sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--navy);
+}
+
 /* ===== INPUT ===== */
 
 .searchInput {

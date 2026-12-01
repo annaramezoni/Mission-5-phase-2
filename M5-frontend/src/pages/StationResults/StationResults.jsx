@@ -1,6 +1,7 @@
 import Buttons from "../../sharedComponents/Buttons";
 import styles from "./StationResults.module.css";
 import { useState } from "react";
+import { Link } from "react-router";
 import StationMap from "./StationMap";
 
 const sampleStations = [
@@ -27,6 +28,21 @@ export default function StationResults() {
 
   return (
     <main className={styles.main}>
+      {/* ======== BREADCRUMB ======== */}
+      <nav aria-label="Breadcrumb" className={styles.breadcrumb}>
+        <Link to="/journey-hub" className={styles.breadcrumbParent}>
+          <img src="/icons/arrow-left.png" alt="" aria-hidden="true" />
+          Journey Hub
+        </Link>
+
+        <span className={styles.breadcrumbDivider} aria-hidden="true">
+          /
+        </span>
+
+        <span className={styles.breadcrumbCurrent} aria-current="page">
+          Find a Z station
+        </span>
+      </nav>
       {/* ======== SEARCHINPUT ======== */}
       <div className={styles.searchInput}>
         <input type="search" placeholder="Enter your location" />
