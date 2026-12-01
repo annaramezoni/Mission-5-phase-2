@@ -115,6 +115,15 @@
   max-width: 180px;
 }
 
+/* OpenStreetMap credit, under the copyright line */
+.dataCredit {
+  margin-top: 4px;
+}
+
+.dataCredit a {
+  text-decoration: underline;
+}
+
 /* ---------- Wide footer: 3 columns ---------- */
 /* This checks how wide the FOOTER is, not how wide the screen is.
    Why: the footer is shared. A page that is still phone-width (like Home)
