@@ -76,9 +76,23 @@ export default function Footer() {
           ))}
         </ul>
 
-        <p className={styles.copyright}>
-          © Z Energy Limited. All trademarks are used under license.
-        </p>
+        {/* Wrapped in one div so both lines share the "copy" grid area on desktop. */}
+        <div className={styles.copyright}>
+          <p>© Z Energy Limited. All trademarks are used under license.</p>
+          {/* Our station locations and addresses come from OpenStreetMap.
+              Its licence (ODbL) says we must credit it like this. */}
+          <p className={styles.dataCredit}>
+            Station locations and addresses ©{" "}
+            <a
+              href="https://www.openstreetmap.org/copyright"
+              target="_blank"
+              rel="noreferrer"
+              className={styles.legalLink}
+            >
+              OpenStreetMap contributors
+            </a>
+          </p>
+        </div>
       </div>
     </footer>
   );
