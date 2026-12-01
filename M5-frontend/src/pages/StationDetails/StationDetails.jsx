@@ -2,6 +2,7 @@ import styles from "./StationDetails.module.css";
 import Buttons from "../../sharedComponents/Buttons";
 import compareIcon from "../../../../design-assets/CTRL-Z-dev-assets/icons/ui/compare-add.svg";
 import directionsIcon from "../../../../design-assets/CTRL-Z-dev-assets/icons/ui/directions.svg";
+
 const fuelPrices = [
   {
     fuel: "Z91",
