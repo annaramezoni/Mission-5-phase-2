@@ -1,0 +1,55 @@
+/* CTRL Z – Z Energy Journey Hub
+   Design tokens taken from our Figma UI Kit (26 Nov 2026).
+   Drop into your main CSS and use the variables, e.g. color: var(--navy); */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+:root {
+  /* Colours */
+  --navy: #1E196A;          /* headings, outlines, selected chips + tabs, primary buttons */
+  --orange: #F26522;        /* Use my location button, Map / List toggle, social circles */
+  --lavender: #EAE9F1;      /* card fills, active desktop tab pill, footer */
+  --text: #1E1E1E;          /* prices, main text, chip text */
+  --grey-text: #6C6C6C;     /* secondary text (passes 4.5:1 on white) */
+  --icon-grey: #353535;     /* header icons, chevrons, small meta text */
+  --nav-grey: #8A8A8A;      /* inactive nav tabs */
+  --border: #8A8A8A;        /* unselected chip + input borders (3:1) */
+  --divider: #D5D5D5;       /* list dividers only */
+  --cheapest-green: #00872F;/* cheapest tag + cheapest pin, always says "Cheapest" */
+  --location-blue: #4285F4; /* You are here dot + locate button */
+  --white: #FFFFFF;
+
+  /* Type */
+  --font: 'Inter', system-ui, sans-serif;
+  --fw-regular: 400;
+  --fw-medium: 500;
+  --fw-semibold: 600;
+  --fw-bold: 700;
+  --fw-extrabold: 800;      /* Z Home hero only */
+
+  /* Sizes we used (px) */
+  --fs-hero-desktop: 48px;
+  --fs-page-title: 40px;
+  --fs-hero-mobile: 28px;
+  --fs-section: 24px;       /* 24–28 desktop, 20 mobile */
+  --fs-price: 18px;
+  --fs-body: 16px;
+  --fs-small: 13px;
+  --fs-tab: 12px;
+
+  /* Shape */
+  --radius-card: 24px;
+  --radius-pill: 999px;
+  --border-width: 1.5px;
+  --tap-min: 44px;          /* pins + map buttons */
+
+  /* Shadows */
+  --shadow-card: 0 4px 4px rgba(0, 0, 0, 0.25);   /* cards, service chips, Use my location */
+  --shadow-map: 0 2px 6px rgba(0, 0, 0, 0.22);    /* map pins, locate button, You are here */
+  --shadow-directions: 0 3px 8px rgba(0, 0, 0, 0.20);
+
+  /* Layout */
+  --desktop-max: 1200px;    /* centred on a 1440 screen */
+  --mobile-padding: 24px;
+  --breakpoint-mobile: 768px;
+}
