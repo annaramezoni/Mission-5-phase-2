@@ -22,56 +22,78 @@ const legalLinks = [
 export default function Footer() {
   return (
     <footer className={styles.footer}>
-      {/* 1. Dropdown menus.
-          <details> opens and closes by itself, no JavaScript needed.
-          TODO: add the links that go inside each menu. */}
-      <nav aria-label="Footer">
-        {menus.map((menu) => (
-          <details key={menu} className={styles.menu}>
-            <summary className={styles.menuTitle}>
-              {menu}
-              <img src="/icons/chevron.png" alt="" className={styles.chevron} />
-            </summary>
-          </details>
-        ))}
-      </nav>
+      {/* .inner holds everything. On a wide footer it turns into 3 columns
+          (see the @container rule at the end of Footer.module.css). */}
+      <div className={styles.inner}>
+        {/* 1. Dropdown menus.
+            <details> opens and closes by itself, no JavaScript needed.
+            TODO: add the links that go inside each menu. */}
+        <nav aria-label="Footer">
+          {menus.map((menu) => (
+            <details key={menu} className={styles.menu}>
+              <summary className={styles.menuTitle}>
+                {menu}
+                <img src="/icons/chevron.png" alt="" className={styles.chevron} />
+              </summary>
+            </details>
+          ))}
+        </nav>
 
-      <hr className={styles.divider} />
+        <hr className={styles.divider} />
 
-      {/* 2. Social media icons. TODO: add the real page links */}
-      <div className={styles.socials}>
-        {socials.map((social) => (
-          <a key={social.name} href="#" aria-label={social.name}>
-            <img src={social.icon} alt="" className={styles.socialIcon} />
-          </a>
-        ))}
-      </div>
+        {/* Socials, app title and badges are wrapped in one div,
+            so on desktop they sit together in the right-hand column. */}
+        <div className={styles.appColumn}>
+          {/* 2. Social media icons. TODO: add the real page links */}
+          <div className={styles.socials}>
+            {socials.map((social) => (
+              <a key={social.name} href="#" aria-label={social.name}>
+                <img src={social.icon} alt="" className={styles.socialIcon} />
+              </a>
+            ))}
+          </div>
 
-      {/* 3. App store badges */}
-      <h2 className={styles.appTitle}>Get the Z App</h2>
-      <div className={styles.appBadges}>
-        <a href="#">
-          <img src="/icons/Google-Play.png" alt="Get it on Google Play" className={styles.badge} />
-        </a>
-        <a href="#">
-          <img src="/icons/App-Store.png" alt="Download on the App Store" className={styles.badge} />
-        </a>
-      </div>
-
-      {/* 4. Legal links and copyright */}
-      <ul className={styles.legalList}>
-        {legalLinks.map((link) => (
-          <li key={link}>
-            <a href="#" className={styles.legalLink}>
-              {link}
+          {/* 3. App store badges */}
+          <h2 className={styles.appTitle}>Get the Z App</h2>
+          <div className={styles.appBadges}>
+            <a href="#">
+              <img src="/icons/Google-Play.png" alt="Get it on Google Play" className={styles.badge} />
             </a>
-          </li>
-        ))}
-      </ul>
+            <a href="#">
+              <img src="/icons/App-Store.png" alt="Download on the App Store" className={styles.badge} />
+            </a>
+          </div>
+        </div>
 
-      <p className={styles.copyright}>
-        © Z Energy Limited. All trademarks are used under license.
-      </p>
+        {/* 4. Legal links and copyright */}
+        <ul className={styles.legalList}>
+          {legalLinks.map((link) => (
+            <li key={link}>
+              <a href="#" className={styles.legalLink}>
+                {link}
+              </a>
+            </li>
+          ))}
+        </ul>
+
+        {/* Wrapped in one div so both lines share the "copy" grid area on desktop. */}
+        <div className={styles.copyright}>
+          <p>© Z Energy Limited. All trademarks are used under license.</p>
+          {/* Our station locations and addresses come from OpenStreetMap.
+              Its licence (ODbL) says we must credit it like this. */}
+          <p className={styles.dataCredit}>
+            Station locations and addresses ©{" "}
+            <a
+              href="https://www.openstreetmap.org/copyright"
+              target="_blank"
+              rel="noreferrer"
+              className={styles.legalLink}
+            >
+              OpenStreetMap contributors
+            </a>
+          </p>
+        </div>
+      </div>
     </footer>
   );
 }

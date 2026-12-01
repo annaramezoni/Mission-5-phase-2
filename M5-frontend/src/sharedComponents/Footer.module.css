@@ -1,11 +1,6 @@
 /* Shared footer. Colours come from Anna's variables in index.css (:root). */
 
 .footer {
-  /* Anna's --navy in index.css is #eae9f1 (a light grey, same as --lavender).
-     The design needs a dark navy, so we override it here.
-     TODO: delete this line once --navy in index.css has the real Figma value. */
-  --navy: #2a1f5c;
-
   margin: 24px 16px 16px;
   padding: 20px 16px 24px;
   border-radius: 16px;
@@ -113,6 +108,64 @@
   font-size: 12px;
   line-height: 1.4;
   max-width: 180px;
+}
+
+/* OpenStreetMap credit, under the copyright line */
+.dataCredit {
+  margin-top: 4px;
+}
+
+.dataCredit a {
+  text-decoration: underline;
+}
+
+/* ---------- Wide footer: 3 columns ---------- */
+/* This checks how wide the FOOTER is, not how wide the screen is.
+   Why: the footer is shared. A page that is still phone-width (like Home)
+   keeps the mobile footer even on a desktop screen. A full-width desktop
+   page (like Compare will be) gets the 3 columns. */
+
+.footer {
+  container-type: inline-size; /* lets @container below measure the footer */
+}
+
+@container (min-width: 700px) {
+  .inner {
+    display: grid;
+    /* 3 equal columns */
+    grid-template-columns: 1fr 1fr 1fr;
+    /* Row 1 = 3 columns, row 2 = line, row 3 = copyright */
+    grid-template-areas:
+      "menus legal app"
+      "line  line  line"
+      "copy  copy  copy";
+    column-gap: 32px;
+    padding: 12px 24px 0;
+  }
+
+  /* Put each part in its named area */
+  .inner nav {
+    grid-area: menus;
+  }
+
+  .legalList {
+    grid-area: legal;
+  }
+
+  .appColumn {
+    grid-area: app;
+  }
+
+  /* On mobile the line sits under the menus.
+     On desktop it moves down to row 2, above the copyright. */
+  .divider {
+    grid-area: line;
+  }
+
+  .copyright {
+    grid-area: copy;
+    max-width: none;
+  }
 }
 
 /* ---------- Keyboard focus ---------- */

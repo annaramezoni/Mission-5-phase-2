@@ -1,3 +1,374 @@
+import { useEffect, useState } from "react";
+import { Link, useOutletContext } from "react-router";
+import styles from "./ComparePrices.module.css";
+import Footer from "../../sharedComponents/Footer";
+import Buttons from "../../sharedComponents/Buttons";
+
+// Where the backend runs (M5-backend, started with "npm run dev").
+const API_URL = "http://localhost:5000";
+
+// The three fuel types. "key" matches the price names in the backend
+// Station model (prices.z91, prices.zxPremium, prices.diesel).
+const fuels = [
+  { key: "z91", label: "Z91" },
+  { key: "zxPremium", label: "ZX Premium" },
+  { key: "diesel", label: "Diesel" },
+];
+
+const MAX_STATIONS = 3;
+
+// 10 km is the distance chip selected on the Journey Hub design.
+const DEFAULT_RADIUS_KM = 10;
+// The "Search 25 km" button on the "No stations match" design.
+const WIDER_RADIUS_KM = 25;
+
+// 2.79 -> "$2.79". null -> "Not listed" (the design's wording).
+function formatPrice(price) {
+  if (price === null) {
+    return "Not listed";
+  }
+  return "$" + price.toFixed(2);
+}
+
+// "22:00" -> "10pm", "09:00" -> "9am"
+function formatTime(time) {
+  const hour = Number(time.split(":")[0]);
+  if (hour === 0) return "12am";
+  if (hour === 12) return "12pm";
+  if (hour > 12) return hour - 12 + "pm";
+  return hour + "am";
+}
+
+function formatOpenHours(hours) {
+  if (hours.open24_7) {
+    return "24/7";
+  }
+  return "Until " + formatTime(hours.closesAt);
+}
+
+// Builds the line under the table, e.g.
+// "Station 1 is the cheapest: 6c less per litre than Station 3".
+// Returns "" when there is nothing useful to say.
+function getCheapestMessage(compared) {
+  // 1. Find the cheapest and the dearest station. Skip "Not listed" (null).
+  let cheapest = null;
+  let dearest = null;
+
+  for (let i = 0; i < compared.length; i++) {
+    const price = compared[i].price;
+    if (price === null) continue;
+
+    if (cheapest === null || price < compared[cheapest].price) cheapest = i;
+    if (dearest === null || price > compared[dearest].price) dearest = i;
+  }
+
+  // 2. Fewer than 2 prices, or all the same price: no winner.
+  if (cheapest === null || cheapest === dearest) {
+    return "";
+  }
+
+  // 3. Difference in cents. Math.round fixes tiny decimal errors (2.85 - 2.79).
+  const cents = Math.round(
+    (compared[dearest].price - compared[cheapest].price) * 100,
+  );
+  if (cents === 0) {
+    return "";
+  }
+
+  // The table calls them Station 1, 2, 3, so we use the same numbers.
+  return `Station ${cheapest + 1} is the cheapest: ${cents}c less per litre than Station ${dearest + 1}`;
+}
+
 export default function ComparePrices() {
-  return <div>ComparePrices</div>;
+  // The user's location, shared by the Journey Hub page through <Outlet context>.
+  // { lat, lng } once they share it, null before that.
+  // "|| {}" stops a crash while the Hub does not send a context yet.
+  const { userLocation } = useOutletContext() || {};
+
+  const [fuelKey, setFuelKey] = useState("z91");
+
+  // Search distance in km. The backend accepts 5, 10, 25 or 50 (the Figma chips).
+  const [radius, setRadius] = useState(DEFAULT_RADIUS_KM);
+
+  // The _id of each ticked station. Filled in once the stations load.
+  const [selectedIds, setSelectedIds] = useState([]);
+
+  // Data from the backend.
+  const [stations, setStations] = useState([]); // the cards
+  const [compared, setCompared] = useState([]); // the side by side table
+  const [loading, setLoading] = useState(true);
+  const [errorMessage, setErrorMessage] = useState("");
+
+  const currentFuel = fuels.find((fuel) => fuel.key === fuelKey);
+  const cheapestMessage = getCheapestMessage(compared);
+
+  // "&lat=-38.1368&lng=176.2497" once we know where the user is.
+  // "" before that, so the backend uses Christchurch centre.
+  let locationQuery = "";
+  if (userLocation) {
+    locationQuery = `&lat=${userLocation.lat}&lng=${userLocation.lng}`;
+  }
+
+  // A. Load the station cards. Runs when the page opens, and again
+  //    when the fuel, the distance or the user's location changes.
+  useEffect(() => {
+    async function loadStations() {
+      try {
+        setLoading(true);
+        setErrorMessage("");
+
+        const response = await fetch(
+          `${API_URL}/api/compare/options?fuel=${fuelKey}&radius=${radius}${locationQuery}`,
+        );
+        const data = await response.json();
+
+        if (!response.ok) {
+          throw new Error(data.message);
+        }
+
+        setStations(data.stations);
+
+        // Keep the ticked stations that are still in the list.
+        // If none are left (first load, or a new area), tick the 2 nearest, like the design.
+        setSelectedIds((current) => {
+          const stillInList = current.filter((id) =>
+            data.stations.some((station) => station._id === id),
+          );
+          if (stillInList.length > 0) return stillInList;
+          return data.stations.slice(0, 2).map((station) => station._id);
+        });
+      } catch (error) {
+        setErrorMessage("Could not load stations. Is the backend running?");
+        console.error(error);
+      } finally {
+        setLoading(false);
+      }
+    }
+
+    loadStations();
+  }, [fuelKey, radius, locationQuery]);
+
+  // B. Load the side by side table. Runs every time a station is
+  //    ticked or unticked, or the fuel or location changes.
+  useEffect(() => {
+    // The backend needs at least 2 stations to compare.
+    if (selectedIds.length < 2) {
+      return;
+    }
+
+    async function loadComparison() {
+      try {
+        const response = await fetch(
+          `${API_URL}/api/compare?ids=${selectedIds.join(",")}&fuel=${fuelKey}${locationQuery}`,
+        );
+        const data = await response.json();
+
+        if (!response.ok) {
+          throw new Error(data.message);
+        }
+
+        setCompared(data.stations);
+      } catch (error) {
+        setErrorMessage("Could not load the comparison.");
+        console.error(error);
+      }
+    }
+
+    loadComparison();
+  }, [selectedIds, fuelKey, locationQuery]);
+
+  // Tick or untick a station.
+  function toggleStation(id) {
+    if (selectedIds.includes(id)) {
+      setSelectedIds(selectedIds.filter((selectedId) => selectedId !== id));
+    } else if (selectedIds.length < MAX_STATIONS) {
+      setSelectedIds([...selectedIds, id]);
+    }
+  }
+
+  return (
+    <main className={styles.page}>
+      {/* 1. Breadcrumb: back to Journey Hub */}
+      <nav className={styles.breadcrumb} aria-label="Breadcrumb">
+        <Link to="/journey-hub" className={styles.breadcrumbBack}>
+          <img src="/icons/chevron.png" alt="" className={styles.backArrow} />
+          Journey Hub
+        </Link>
+        <span aria-hidden="true">/</span>
+        <span className={styles.breadcrumbCurrent} aria-current="page">
+          Compare fuel prices
+        </span>
+      </nav>
+
+      {/* 2. Heading */}
+      <h1 className={styles.title}>Compare fuel prices</h1>
+      <p className={styles.subtitle}>
+        Pick up to {MAX_STATIONS} stations to compare.
+      </p>
+
+      {/* No location shared yet: say which area the stations are from */}
+      {!userLocation && (
+        <p className={styles.locationNote} role="status">
+          Showing stations near Christchurch centre.{" "}
+          <Link to="/journey-hub">Share your location</Link> on the Journey
+          Hub to see stations near you.
+        </p>
+      )}
+
+      {/* 3. Fuel type chips */}
+      <div className={styles.fuelChips} role="group" aria-label="Fuel type">
+        {fuels.map((fuel) => (
+          // Shared chip from Buttons.jsx. "active" makes it navy and sets aria-pressed.
+          <Buttons
+            key={fuel.key}
+            variant="fuelChip"
+            active={fuel.key === fuelKey}
+            className={styles.sharedButton}
+            onClick={() => setFuelKey(fuel.key)}
+          >
+            {fuel.label}
+          </Buttons>
+        ))}
+      </div>
+
+      {/* Loading and error messages */}
+      {loading && <p className={styles.emptyMessage}>Loading stations…</p>}
+      {errorMessage && (
+        <p className={styles.errorMessage} role="alert">
+          {errorMessage}
+        </p>
+      )}
+
+      {/* No station inside the search distance */}
+      {!loading && !errorMessage && stations.length === 0 && (
+        <div className={styles.emptyMessage} role="status">
+          <p>No stations match within {radius} km.</p>
+          {radius < WIDER_RADIUS_KM && (
+            // "primary" is the shared "Search 25 km" button in Buttons.jsx.
+            <Buttons
+              variant="primary"
+              className={styles.sharedButton}
+              onClick={() => setRadius(WIDER_RADIUS_KM)}
+            >
+              Search {WIDER_RADIUS_KM} km
+            </Buttons>
+          )}
+        </div>
+      )}
+
+      {/* Cards and table are wrapped in .columns.
+          Phone: one under the other. Desktop: side by side. */}
+      <div className={styles.columns}>
+        {/* 4. Station cards. The whole card is a <label>,
+            so tapping anywhere on it ticks the checkbox. */}
+        <div className={styles.stationList}>
+          {stations.map((station) => {
+            const isSelected = selectedIds.includes(station._id);
+            const isFull = !isSelected && selectedIds.length >= MAX_STATIONS;
+
+            return (
+              <label
+                key={station._id}
+                className={
+                  isSelected
+                    ? `${styles.stationCard} ${styles.stationCardSelected}`
+                    : styles.stationCard
+                }
+              >
+                <input
+                  type="checkbox"
+                  className={styles.checkbox}
+                  checked={isSelected}
+                  disabled={isFull}
+                  onChange={() => toggleStation(station._id)}
+                />
+                <span className={styles.stationInfo}>
+                  <span className={styles.stationName}>{station.name}</span>
+                  <span className={styles.stationDistance}>
+                    {station.distanceKm} km
+                  </span>
+                </span>
+                <span className={styles.stationPrice}>
+                  {formatPrice(station.price)}
+                </span>
+              </label>
+            );
+          })}
+        </div>
+
+        {/* 5. Side by side table of the ticked stations */}
+        <section className={styles.comparePanel}>
+          <h2 className={styles.sectionTitle}>Side by side</h2>
+
+          {selectedIds.length < 2 ? (
+            <p className={styles.emptyMessage}>
+              Tick at least 2 stations to see them side by side.
+            </p>
+          ) : (
+            <div className={styles.tableCard}>
+              <table className={styles.table}>
+                <thead>
+                  <tr>
+                    <td></td>
+                    {compared.map((station, index) => (
+                      <th key={station._id} scope="col">
+                        Station {index + 1}
+                      </th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th scope="row">{currentFuel.label}</th>
+                    {compared.map((station) => (
+                      <td key={station._id}>
+                        {formatPrice(station.price)}
+                      </td>
+                    ))}
+                  </tr>
+                  <tr>
+                    <th scope="row">Distance</th>
+                    {compared.map((station) => (
+                      <td key={station._id}>{station.distanceKm} km</td>
+                    ))}
+                  </tr>
+                  <tr>
+                    <th scope="row">Open</th>
+                    {compared.map((station) => (
+                      <td key={station._id}>{formatOpenHours(station.hours)}</td>
+                    ))}
+                  </tr>
+                  <tr>
+                    <th scope="row">Car wash</th>
+                    {compared.map((station) => (
+                      <td key={station._id}>
+                        {station.carWash ? "Yes" : "No"}
+                      </td>
+                    ))}
+                  </tr>
+                  <tr>
+                    <th scope="row">EV charging</th>
+                    {compared.map((station) => (
+                      <td key={station._id}>
+                        {station.evCharging ? "Yes" : "No"}
+                      </td>
+                    ))}
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          )}
+
+          {/* 6. Which station is cheapest */}
+          {selectedIds.length >= 2 && cheapestMessage && (
+            <p className={styles.cheapest}>
+              <span aria-hidden="true">✓</span> {cheapestMessage}
+            </p>
+          )}
+        </section>
+      </div>
+
+      <Footer />
+    </main>
+  );
 }

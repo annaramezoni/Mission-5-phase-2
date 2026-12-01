@@ -215,10 +215,6 @@ npm run cli price 1 z91 2.69      # change a price (use null for Not listed)
 
 Handy for testing: change a price with the CLI, refresh the app, and the new price shows up.
 
-The CLI working against the Atlas database:
-
-![npm run cli show 1 – Z Station 1 details from Atlas](docs/cli-show.png)
-
 ## Folder structure
 
 ```text
@@ -228,7 +224,6 @@ server/
 ├── controllers/          # logic – one file per screen
 ├── routes/               # URLs – one file per screen
 ├── seed/                 # stations.json (station data) + seed.js (loads it)
-├── docs/                 # screenshots for this README
 ├── cli.js                # team CLI
 └── server.js             # starts the app, mounts the routes
 ```
