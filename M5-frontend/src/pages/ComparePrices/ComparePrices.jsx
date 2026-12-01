@@ -205,6 +205,15 @@ export default function ComparePrices() {
         Pick up to {MAX_STATIONS} stations to compare.
       </p>
 
+      {/* No location shared yet: say which area the stations are from */}
+      {!userLocation && (
+        <p className={styles.locationNote} role="status">
+          Showing stations near Christchurch centre.{" "}
+          <Link to="/journey-hub">Share your location</Link> on the Journey
+          Hub to see stations near you.
+        </p>
+      )}
+
       {/* 3. Fuel type chips */}
       <div className={styles.fuelChips} role="group" aria-label="Fuel type">
         {fuels.map((fuel) => (

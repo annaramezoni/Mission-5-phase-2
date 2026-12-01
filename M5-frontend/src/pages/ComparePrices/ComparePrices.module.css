@@ -60,6 +60,19 @@
   margin-bottom: 12px;
 }
 
+/* Shown until the user shares their location */
+.locationNote {
+  font-size: 14px;
+  color: var(--secondary-text-color);
+  margin-bottom: 12px;
+}
+
+.locationNote a {
+  color: inherit;
+  font-weight: 600;
+  text-decoration: underline;
+}
+
 /* ---------- 3. Fuel chips ---------- */
 
 .fuelChips {
