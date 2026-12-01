@@ -3,7 +3,7 @@ import App from "./App";
 import Home from "./pages/Home/Home";
 import JourneyHub from "./pages/JourneyHub/JourneyHub";
 import ComparePrices from "./pages/ComparePrices/ComparePrices";
-import StationDetais from "./pages/StationDetails/StationDetais";
+import StationDetails from "./pages/StationDetails/StationDetails";
 import StationResults from "./pages/StationResults/StationResults";
 
 const router = createBrowserRouter([
@@ -18,20 +18,18 @@ const router = createBrowserRouter([
       {
         path: "journey-hub",
         Component: JourneyHub,
-        children: [
-          {
-            path: "compare",
-            Component: ComparePrices,
-          },
-          {
-            path: "station-details",
-            Component: StationDetais,
-          },
-          {
-            path: "stations",
-            Component: StationResults,
-          },
-        ],
+      },
+      {
+        path: "journey-hub/compare",
+        Component: ComparePrices,
+      },
+      {
+        path: "journey-hub/station-details",
+        Component: StationDetails,
+      },
+      {
+        path: "journey-hub/stations",
+        Component: StationResults,
       },
     ],
   },
