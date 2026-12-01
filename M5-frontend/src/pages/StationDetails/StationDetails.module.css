@@ -1,0 +1,123 @@
+/* =========================
+   Page Container
+========================= */
+
+.container {
+  width: 100%;
+}
+
+/* =========================
+   Breadcrumb
+========================= */
+
+.breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+
+  padding: 4px 24px 10px 24px;
+}
+
+.breadcrumbParent {
+  font-family: Inter, sans-serif;
+  font-size: 13px;
+  font-weight: 400;
+  color: #6c6c6c;
+}
+
+.breadcrumbDivider {
+  font-family: Inter, sans-serif;
+  font-size: 13px;
+  font-weight: 400;
+  color: #6c6c6c;
+}
+
+.breadcrumbCurrent {
+  font-family: Inter, sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  color: #1e196a;
+}
+
+/* =========================
+   Station Header
+========================= */
+
+.stationHeader {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+
+  padding: 8px 24px;
+}
+
+/* =========================
+   Back To Results
+========================= */
+
+.backToResults {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.backArrow {
+  font-size: 15px;
+  font-weight: 600;
+  color: #1f1f1f;
+}
+
+.backText {
+  font-family: Inter, sans-serif;
+  font-size: 15px;
+  font-weight: 600;
+  color: #1f1f1f;
+}
+
+/* =========================
+   Station Title
+========================= */
+
+.stationTitle {
+  margin: 0;
+
+  font-family: Inter, sans-serif;
+  font-size: 18px;
+  font-weight: 700;
+  color: #1f1f1f;
+}
+
+/* =========================
+   Meta Information
+========================= */
+
+.stationMeta {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+
+  font-family: Inter, sans-serif;
+  font-size: 13px;
+  font-weight: 400;
+
+  color: #6c6c6c;
+}
+
+.metaDot {
+  color: #6c6c6c;
+}
+
+/* =========================
+   Actions
+========================= */
+
+.actions {
+  display: flex;
+  gap: 10px;
+
+  width: 100%;
+}
+
+.actionButton {
+  flex: 1;
+}
