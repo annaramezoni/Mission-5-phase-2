@@ -8,12 +8,36 @@ const CHCH_CENTER = [172.6362, -43.5321]; // [longitude, latitude]
 const RADII_KM = [5, 10, 25, 50]; // the distance chips in Figma
 const DEFAULT_RADIUS_KM = 10; // the chip selected on the Journey Hub design
 
-// Work out where the user is. Defaults to Christchurch centre.
+// Work out where the user is.
+// Gives back [lng, lat], or null when the coordinates are not valid.
 function getUserLocation(query) {
-  const lng = Number(query.lng) || CHCH_CENTER[0];
-  const lat = Number(query.lat) || CHCH_CENTER[1];
+  // 1. No location sent at all: use Christchurch centre
+  if (query.lat === undefined && query.lng === undefined) {
+    return CHCH_CENTER;
+  }
+
+  // 2. Only one of them sent, or one is empty: not valid
+  if (!query.lat || !query.lng) {
+    return null;
+  }
+
+  // 3. Turn the text into numbers. "abc" becomes NaN.
+  const lng = Number(query.lng);
+  const lat = Number(query.lat);
+
+  if (Number.isNaN(lng) || Number.isNaN(lat)) {
+    return null;
+  }
+
+  // 4. Must be a real place on the map
+  if (lng < -180 || lng > 180 || lat < -90 || lat > 90) {
+    return null;
+  }
+
   return [lng, lat];
 }
+
+const LOCATION_ERROR = "lat and lng must be valid coordinates (lat -90 to 90, lng -180 to 180)";
 
 // GET /api/compare/options?fuel=z91&radius=10
 // The station cards: name, distance and price, nearest first.
@@ -32,9 +56,15 @@ const getCompareOptions = async (req, res) => {
     return res.status(400).json({ message: "radius must be 5, 10, 25 or 50" });
   }
 
+  // 3. Check the location
+  const location = getUserLocation(req.query);
+
+  if (location === null) {
+    return res.status(400).json({ message: LOCATION_ERROR });
+  }
+
   try {
-    // 3. Ask MongoDB for the stations inside the radius, nearest first
-    const location = getUserLocation(req.query);
+    // 4. Ask MongoDB for the stations inside the radius, nearest first
     const stations = await Station.aggregate([
       {
         $geoNear: {
@@ -44,7 +74,7 @@ const getCompareOptions = async (req, res) => {
         },
       },
       {
-        // 4. Only send back what the cards need
+        // 5. Only send back what the cards need
         $project: {
           name: 1,
           price: `$prices.${fuel}`,
@@ -53,7 +83,7 @@ const getCompareOptions = async (req, res) => {
       },
     ]);
 
-    // 5. Send them to the page. An empty list means "No stations match".
+    // 6. Send them to the page. An empty list means "No stations match".
     return res.status(200).json({ fuel, radius, location, stations });
   } catch (error) {
     return res.status(500).json({ message: "Could not compare fuel prices", error: error.message });
@@ -86,9 +116,15 @@ const compareStations = async (req, res) => {
   // aggregate() does NOT turn text into ObjectIds for us, so we do it here
   const objectIds = ids.map((id) => new mongoose.Types.ObjectId(id));
 
+  // 3. Check the location
+  const location = getUserLocation(req.query);
+
+  if (location === null) {
+    return res.status(400).json({ message: LOCATION_ERROR });
+  }
+
   try {
-    // 3. Find only the ticked stations, with their distance
-    const location = getUserLocation(req.query);
+    // 4. Find only the ticked stations, with their distance
     const stations = await Station.aggregate([
       {
         $geoNear: {
@@ -98,7 +134,7 @@ const compareStations = async (req, res) => {
         },
       },
       {
-        // 4. Only send back what the table needs
+        // 5. Only send back what the table needs
         $project: {
           name: 1,
           hours: 1,
@@ -110,7 +146,7 @@ const compareStations = async (req, res) => {
       },
     ]);
 
-    // 5. One of the ids didn't match a station
+    // 6. One of the ids didn't match a station
     if (stations.length !== ids.length) {
       return res.status(404).json({ message: "One or more stations not found" });
     }
