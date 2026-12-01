@@ -2,12 +2,27 @@ import styles from "./StationDetails.module.css";
 import Buttons from "../../sharedComponents/Buttons";
 import compareIcon from "../../../../design-assets/CTRL-Z-dev-assets/icons/ui/compare-add.svg";
 import directionsIcon from "../../../../design-assets/CTRL-Z-dev-assets/icons/ui/directions.svg";
+const fuelPrices = [
+  {
+    fuel: "Z91",
+    price: "$2.79",
+  },
+  {
+    fuel: "ZX Premium",
+    price: "$2.99",
+  },
+  {
+    fuel: "Diesel",
+    price: "$2.09",
+  },
+];
+
 export default function StationDetails() {
   return (
     <div className={styles.container}>
-      {/* 
+      {/* =========================
           Breadcrumb
-      */}
+      ========================= */}
 
       <div className={styles.breadcrumb}>
         <span className={styles.breadcrumbParent}>Journey Hub</span>
@@ -17,9 +32,9 @@ export default function StationDetails() {
         <span className={styles.breadcrumbCurrent}>Z Station 1</span>
       </div>
 
-      {/* 
+      {/* =========================
           Station Header
-       */}
+      ========================= */}
 
       <div className={styles.stationHeader}>
         {/* Back To Results */}
@@ -72,6 +87,30 @@ export default function StationDetails() {
               Directions
             </span>
           </Buttons>
+        </div>
+      </div>
+
+      {/* =========================
+          Fuel Prices
+      ========================= */}
+
+      <div className={styles.fuelPricesSection}>
+        <h2 className={styles.fuelPricesTitle}>Fuel prices</h2>
+
+        <div className={styles.priceCard}>
+          {fuelPrices.map((fuel) => (
+            <div key={fuel.fuel} className={styles.priceRow}>
+              <span className={styles.fuelType}>{fuel.fuel}</span>
+
+              <span className={styles.fuelPrice}>{fuel.price}</span>
+            </div>
+          ))}
+        </div>
+
+        <div className={styles.priceFooter}>
+          <span className={styles.updatedText}>Updated 2h ago •</span>
+
+          <button className={styles.reportButton}>Report wrong price</button>
         </div>
       </div>
     </div>
