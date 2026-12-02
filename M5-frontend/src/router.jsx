@@ -18,20 +18,18 @@ const router = createBrowserRouter([
       {
         path: "journey-hub",
         Component: JourneyHub,
-        children: [
-          {
-            path: "compare",
-            Component: ComparePrices,
-          },
-          {
-            path: "station-details",
-            Component: StationDetails,
-          },
-          {
-            path: "stations",
-            Component: StationResults,
-          },
-        ],
+      },
+      {
+        path: "journey-hub/compare",
+        Component: ComparePrices,
+      },
+      {
+        path: "journey-hub/station-details",
+        Component: StationDetails,
+      },
+      {
+        path: "journey-hub/stations",
+        Component: StationResults,
       },
     ],
   },
