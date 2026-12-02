@@ -59,21 +59,24 @@ export default function StationResults() {
         <div className={styles.radioButtons}>
           <Buttons
             variant={selectedFuel === "Z91" ? "activeFilterChip" : "fuelChip"}
-            onClick={() => setSelectedFuel("Z91")}>
+            onClick={() => setSelectedFuel("Z91")}
+          >
             Z91
           </Buttons>
           <Buttons
             variant={
               selectedFuel === "premium" ? "activeFilterChip" : "fuelChip"
             }
-            onClick={() => setSelectedFuel("premium")}>
+            onClick={() => setSelectedFuel("premium")}
+          >
             ZX Premium
           </Buttons>
           <Buttons
             variant={
               selectedFuel === "diesel" ? "activeFilterChip" : "fuelChip"
             }
-            onClick={() => setSelectedFuel("diesel")}>
+            onClick={() => setSelectedFuel("diesel")}
+          >
             Diesel
           </Buttons>
         </div>
@@ -89,13 +92,15 @@ export default function StationResults() {
                   ? "activeFilterChip"
                   : "fuelChip"
               }
-              onClick={() => toggleFilter("carwash")}>
+              onClick={() => toggleFilter("carwash")}
+            >
               {activeFilters.includes("carwash") ? "Car wash x" : "+ Car wash"}
             </Buttons>
           </div>
           <button
             className={styles.clearButton}
-            onClick={() => setActiveFilters([])}>
+            onClick={() => setActiveFilters([])}
+          >
             Clear all
           </button>
         </div>
@@ -105,28 +110,32 @@ export default function StationResults() {
             variant={
               selectedDistance === "5" ? "activeFilterChip" : "distanceChip"
             }
-            onClick={() => setSelectedDistance("5")}>
+            onClick={() => setSelectedDistance("5")}
+          >
             5 km
           </Buttons>
           <Buttons
             variant={
               selectedDistance === "10" ? "activeFilterChip" : "distanceChip"
             }
-            onClick={() => setSelectedDistance("10")}>
+            onClick={() => setSelectedDistance("10")}
+          >
             10 km
           </Buttons>
           <Buttons
             variant={
               selectedDistance === "25" ? "activeFilterChip" : "distanceChip"
             }
-            onClick={() => setSelectedDistance("25")}>
+            onClick={() => setSelectedDistance("25")}
+          >
             25 km
           </Buttons>
           <Buttons
             variant={
               selectedDistance === "50" ? "activeFilterChip" : "distanceChip"
             }
-            onClick={() => setSelectedDistance("50")}>
+            onClick={() => setSelectedDistance("50")}
+          >
             50 km
           </Buttons>
         </div>
@@ -136,12 +145,14 @@ export default function StationResults() {
       <div className={styles.viewToggle} role="group" aria-label="Station view">
         <button
           aria-pressed={selectedView === "map"}
-          onClick={() => setSelectedView("map")}>
+          onClick={() => setSelectedView("map")}
+        >
           Map
         </button>
         <button
           aria-pressed={selectedView === "list"}
-          onClick={() => setSelectedView("list")}>
+          onClick={() => setSelectedView("list")}
+        >
           List
         </button>
       </div>
@@ -160,7 +171,8 @@ export default function StationResults() {
               onKeyDown={(e) => {
                 if (e.key === "Escape") setSortOpen(false);
                 if (e.key === "Enter" || e.key === " ") setSortOpen((o) => !o);
-              }}>
+              }}
+            >
               <option value="cheapest">Cheapest</option>
               <option value="nearest">Nearest</option>
             </select>
@@ -203,7 +215,8 @@ export default function StationResults() {
           <p className={styles.priceUpdated}>Prices updated 2h ago</p>
           <button
             className={styles.showMap}
-            onClick={() => setSelectedView("map")}>
+            onClick={() => setSelectedView("map")}
+          >
             See all on the map
             <img
               style={{ width: "18px", height: "18px" }}
