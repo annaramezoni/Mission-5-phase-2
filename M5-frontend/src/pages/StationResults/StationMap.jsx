@@ -13,12 +13,7 @@ import styles from "./StationMap.module.css";
 
 const defaultCenter = [-43.5321, 172.6362];
 
-export const demoStations = [
-  { id: 1, price: 2.85, offset: [0.0017, -0.0027] },
-  { id: 2, price: 2.79, offset: [-0.001, 0.0013], cheapest: true },
-  { id: 3, price: 2.81, offset: [-0.002, 0.0026] },
-  { id: 4, price: 2.89, offset: [-0.003, -0.003] },
-];
+const ZOOM_BY_DISTANCE = { 5: 13, 10: 12, 25: 11, 50: 10 };
 
 function createPriceIcon({ price, cheapest }) {
   const markerContent = `
@@ -38,54 +33,59 @@ function createPriceIcon({ price, cheapest }) {
   });
 }
 
-function RecenterMap({ center }) {
+function RecenterMap({ center, zoom }) {
   const map = useMap();
   const [latitude, longitude] = center;
 
   useEffect(() => {
-    map.setView([latitude, longitude], 16, { animate: true });
-  }, [latitude, longitude, map]);
+    map.setView([latitude, longitude], zoom, { animate: true });
+  }, [latitude, longitude, zoom, map]);
 
   return null;
 }
 
 export default function StationMap({
+  stations = [],
   userLocation,
-  onLocationChange,
+  searchCenter,
+  onLocate,
   distance,
 }) {
-  const center =
+  const userPosition =
     userLocation &&
-    Number.isFinite(userLocation.lat) &&
-    Number.isFinite(userLocation.lng)
-      ? [userLocation.lat, userLocation.lng]
-      : defaultCenter;
-  const stations = demoStations.map((station) => ({
-    ...station,
-    position: [center[0] + station.offset[0], center[1] + station.offset[1]],
+    Number.isFinite(userLocation.latitude) &&
+    Number.isFinite(userLocation.longitude)
+      ? [userLocation.latitude, userLocation.longitude]
+      : null;
+
+  const center = searchCenter
+    ? [searchCenter.latitude, searchCenter.longitude]
+    : defaultCenter;
+  const zoom = ZOOM_BY_DISTANCE[distance] ?? 12;
+
+  // Ignore stations with no price for the selected fuel
+  const priced = stations.filter((s) => s.price != null);
+  const cheapestPrice = priced.length
+    ? Math.min(...priced.map((s) => s.price))
+    : null;
+
+  const markers = priced.map((station) => ({
+    id: station._id,
+    price: station.price,
+    cheapest: station.price === cheapestPrice,
+    // GeoJSON is [lng, lat], Leaflet wants [lat, lng]
+    position: [
+      station.location.coordinates[1],
+      station.location.coordinates[0],
+    ],
   }));
-
-  function locateUser() {
-    if (!navigator.geolocation) return;
-
-    navigator.geolocation.getCurrentPosition(
-      ({ coords }) => {
-        onLocationChange({
-          lat: coords.latitude,
-          lng: coords.longitude,
-        });
-      },
-      undefined,
-      { enableHighAccuracy: true, timeout: 10000 },
-    );
-  }
 
   return (
     <section className={styles.mapSection}>
       <div className={styles.mapFrame}>
         <MapContainer
           center={center}
-          zoom={16}
+          zoom={zoom}
           className={styles.map}
           zoomControl={false}
           scrollWheelZoom={false}>
@@ -93,18 +93,18 @@ export default function StationMap({
             attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
             url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
           />
-          <RecenterMap center={center} />
-          {stations.map((station) => (
+          <RecenterMap center={center} zoom={zoom} />
+          {markers.map((marker) => (
             <Marker
-              key={station.id}
-              position={station.position}
-              icon={createPriceIcon(station)}
-              title={`$${station.price.toFixed(2)}${station.cheapest ? ", cheapest" : ""}`}
+              key={marker.id}
+              position={marker.position}
+              icon={createPriceIcon(marker)}
+              title={`$${marker.price.toFixed(2)}${marker.cheapest ? ", cheapest" : ""}`}
             />
           ))}
-          {userLocation && (
+          {userPosition && (
             <CircleMarker
-              center={[userLocation.lat, userLocation.lng]}
+              center={userPosition}
               radius={8}
               pathOptions={{
                 color: "#fff",
@@ -125,12 +125,12 @@ export default function StationMap({
         <button
           className={styles.locateButton}
           aria-label="Show my location"
-          onClick={locateUser}>
+          onClick={onLocate}>
           <img src="/icons/locate-me.png" alt="" />
         </button>
       </div>
       <p className={styles.mapSummary}>
-        {demoStations.length} stations with car wash within {distance} km
+        {markers.length} stations within {distance} km
       </p>
     </section>
   );
