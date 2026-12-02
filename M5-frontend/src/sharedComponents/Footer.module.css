@@ -1,11 +1,6 @@
 /* Shared footer. Colours come from Anna's variables in index.css (:root). */
 
 .footer {
-  /* Anna's --navy in index.css is #eae9f1 (a light grey, same as --lavender).
-     The design needs a dark navy, so we override it here.
-     TODO: delete this line once --navy in index.css has the real Figma value. */
-  --navy: #2a1f5c;
-
   margin: 24px 16px 16px;
   padding: 20px 16px 24px;
   border-radius: 16px;
@@ -113,6 +108,15 @@
   font-size: 12px;
   line-height: 1.4;
   max-width: 180px;
+}
+
+/* OpenStreetMap credit, under the copyright line */
+.dataCredit {
+  margin-top: 4px;
+}
+
+.dataCredit a {
+  text-decoration: underline;
 }
 
 /* ---------- Wide footer: 3 columns ---------- */
