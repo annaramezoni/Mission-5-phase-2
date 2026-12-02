@@ -39,6 +39,20 @@
   color: #1e196a;
 }
 
+.breadcrumbLink {
+  border: none;
+  background: transparent;
+  padding: 0;
+
+  font-family: Inter, sans-serif;
+  font-size: 13px;
+  font-weight: 400;
+
+  color: #6c6c6c;
+
+  cursor: pointer;
+}
+
 /* 
    Station Header
  */
@@ -59,6 +73,12 @@
   display: flex;
   align-items: center;
   gap: 4px;
+
+  border: none;
+  background: transparent;
+  padding: 0;
+
+  cursor: pointer;
 }
 
 .backArrow {
@@ -271,19 +291,10 @@
 }
 
 .servicesGrid {
-  display: flex;
-  flex-direction: column;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
 
-  gap: 12px;
-}
-
-.serviceRow {
-  display: flex;
-
-  gap: 18px;
-
-  width: 342px;
-  min-height: 58px;
+  gap: 12px 18px;
 }
 
 .serviceChip {

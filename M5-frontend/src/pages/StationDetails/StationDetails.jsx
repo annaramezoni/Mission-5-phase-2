@@ -52,14 +52,19 @@ export default function StationDetails() {
   return (
     <>
       <NavbarTop />
-
       <div className={styles.container}>
         {/* =========================
           Breadcrumb
       ========================= */}
 
         <div className={styles.breadcrumb}>
-          <span className={styles.breadcrumbParent}>Journey Hub</span>
+          <button
+            type="button"
+            className={styles.breadcrumbLink}
+            onClick={() => navigate("/journey-hub/stations")}
+          >
+            Journey Hub
+          </button>
 
           <span className={styles.breadcrumbDivider}>/</span>
 
@@ -72,13 +77,15 @@ export default function StationDetails() {
 
         <div className={styles.stationHeader}>
           {/* Back To Results */}
-
-          <div className={styles.backToResults}>
+          <button
+            type="button"
+            className={styles.backToResults}
+            onClick={() => navigate("/journey-hub/stations")}
+          >
             <span className={styles.backArrow}>‹</span>
 
             <span className={styles.backText}>Back to results</span>
-          </div>
-
+          </button>
           {/* Station Name */}
 
           <h1 className={styles.stationTitle}>Z Station 1</h1>
@@ -146,63 +153,43 @@ export default function StationDetails() {
 
             <button className={styles.reportButton}>Report wrong price</button>
           </div>
+        </div>
 
-          {/* =========================
+        {/* =========================
     Services Here
 ========================= */}
 
-          <div className={styles.servicesSection}>
-            <h2 className={styles.servicesTitle}>Services here</h2>
+        {/* =========================
+    Services Here
+========================= */}
 
-            <div className={styles.servicesGrid}>
-              <div className={styles.serviceRow}>
-                {services.slice(0, 2).map((service) => (
-                  <button
-                    key={service.label}
-                    type="button"
-                    className={styles.serviceChip}
-                    onClick={() => navigate("/journey-hub/stations")}
-                  >
-                    <div className={styles.serviceIconWrapper}>
-                      <img
-                        src={service.icon}
-                        alt={service.label}
-                        className={styles.serviceIcon}
-                      />
-                    </div>
+        <div className={styles.servicesSection}>
+          <h2 className={styles.servicesTitle}>Services here</h2>
 
-                    <span className={styles.serviceText}>{service.label}</span>
-                  </button>
-                ))}
-              </div>
+          <div className={styles.servicesGrid}>
+            {services.map((service) => (
+              <button
+                key={service.label}
+                type="button"
+                className={styles.serviceChip}
+                onClick={() => navigate("/journey-hub/stations")}
+              >
+                <div className={styles.serviceIconWrapper}>
+                  <img
+                    src={service.icon}
+                    alt={service.label}
+                    className={styles.serviceIcon}
+                  />
+                </div>
 
-              <div className={styles.serviceRow}>
-                {services.slice(2, 4).map((service) => (
-                  <button
-                    key={service.label}
-                    type="button"
-                    className={styles.serviceChip}
-                    onClick={() => navigate("/journey-hub/stations")}
-                  >
-                    <div className={styles.serviceIconWrapper}>
-                      <img
-                        src={service.icon}
-                        alt={service.label}
-                        className={styles.serviceIcon}
-                      />
-                    </div>
-
-                    <span className={styles.serviceText}>{service.label}</span>
-                  </button>
-                ))}
-              </div>
-            </div>
+                <span className={styles.serviceText}>{service.label}</span>
+              </button>
+            ))}
           </div>
         </div>
-      </div>
-
+      </div>{" "}
+      {/* container */}
       <Footer />
-
       <NavbarBottom />
     </>
   );
