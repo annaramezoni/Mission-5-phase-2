@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Link, useOutletContext } from "react-router";
+import { Link } from "react-router";
 import styles from "./ComparePrices.module.css";
 import Footer from "../../sharedComponents/Footer";
 import Buttons from "../../sharedComponents/Buttons";
@@ -21,6 +21,20 @@ const MAX_STATIONS = 3;
 const DEFAULT_RADIUS_KM = 10;
 // The "Search 25 km" button on the "No stations match" design.
 const WIDER_RADIUS_KM = 25;
+// The widest distance the backend accepts.
+const MAX_RADIUS_KM = 50;
+
+// The next distance to try when no station is found.
+// 10 -> 25, 25 -> 50, 50 -> null (nothing wider to try).
+function getNextRadius(radius) {
+  if (radius < WIDER_RADIUS_KM) {
+    return WIDER_RADIUS_KM;
+  }
+  if (radius < MAX_RADIUS_KM) {
+    return MAX_RADIUS_KM;
+  }
+  return null;
+}
 
 // 2.79 -> "$2.79". null -> "Not listed" (the design's wording).
 function formatPrice(price) {
@@ -80,10 +94,39 @@ function getCheapestMessage(compared) {
 }
 
 export default function ComparePrices() {
-  // The user's location, shared by the Journey Hub page through <Outlet context>.
+  // The user's location, kept on this page only.
   // { lat, lng } once they share it, null before that.
-  // "|| {}" stops a crash while the Hub does not send a context yet.
-  const { userLocation } = useOutletContext() || {};
+  const [userLocation, setUserLocation] = useState(null);
+
+  // Shown when the browser cannot give us a location.
+  const [locationMessage, setLocationMessage] = useState("");
+
+  // Ask the browser where the user is.
+  // The browser shows its own "allow location?" popup first.
+  function askForLocation() {
+    if (!navigator.geolocation) {
+      setLocationMessage("Your browser cannot share a location.");
+      return;
+    }
+
+    setLocationMessage("");
+    navigator.geolocation.getCurrentPosition(
+      // Allowed: save the position. The useEffects below then fetch again.
+      (position) => {
+        setUserLocation({
+          lat: position.coords.latitude,
+          lng: position.coords.longitude,
+        });
+      },
+      // Blocked or failed: keep Christchurch centre.
+      () => {
+        setLocationMessage(
+          "We could not get your location, so we are still showing Christchurch centre.",
+        );
+      },
+      { timeout: 10000 },
+    );
+  }
 
   const [fuelKey, setFuelKey] = useState("z91");
 
@@ -101,6 +144,7 @@ export default function ComparePrices() {
 
   const currentFuel = fuels.find((fuel) => fuel.key === fuelKey);
   const cheapestMessage = getCheapestMessage(compared);
+  const nextRadius = getNextRadius(radius);
 
   // "&lat=-38.1368&lng=176.2497" once we know where the user is.
   // "" before that, so the backend uses Christchurch centre.
@@ -206,13 +250,28 @@ export default function ComparePrices() {
         Pick up to {MAX_STATIONS} stations to compare.
       </p>
 
+      {/* Location shared: say the stations are near the user */}
+      {userLocation && (
+        <p className={styles.locationNote} role="status">
+          Showing stations near you.
+        </p>
+      )}
+
       {/* No location shared yet: say which area the stations are from */}
       {!userLocation && (
-        <p className={styles.locationNote} role="status">
-          Showing stations near Christchurch centre.{" "}
-          <Link to="/journey-hub">Share your location</Link> on the Journey
-          Hub to see stations near you.
-        </p>
+        <div>
+          <p className={styles.locationNote} role="status">
+            Showing stations near Christchurch centre.
+          </p>
+          <Buttons variant="location" onClick={askForLocation}>
+            Use my location
+          </Buttons>
+          {locationMessage && (
+            <p className={styles.locationNote} role="alert">
+              {locationMessage}
+            </p>
+          )}
+        </div>
       )}
 
       {/* 3. Fuel type chips */}
@@ -243,16 +302,17 @@ export default function ComparePrices() {
       {!loading && !errorMessage && stations.length === 0 && (
         <div className={styles.emptyMessage} role="status">
           <p>No stations match within {radius} km.</p>
-          {radius < WIDER_RADIUS_KM && (
+          {nextRadius && (
             // "primary" is the shared "Search 25 km" button in Buttons.jsx.
             <Buttons
               variant="primary"
               className={styles.sharedButton}
-              onClick={() => setRadius(WIDER_RADIUS_KM)}
+              onClick={() => setRadius(nextRadius)}
             >
-              Search {WIDER_RADIUS_KM} km
+              Search {nextRadius} km
             </Buttons>
           )}
+          {!nextRadius && <p>{MAX_RADIUS_KM} km is the widest search.</p>}
         </div>
       )}
 
