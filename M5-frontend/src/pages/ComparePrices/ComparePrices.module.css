@@ -207,7 +207,7 @@
 
 @media (min-width: 768px) {
   .page {
-    max-width: 1000px; /* wider page, still centred by margin: 0 auto */
+    max-width: 1200px; /* --desktop-max in design-tokens.css, centred by margin: 0 auto */
     padding: 20px 40px 112px; /* 40px + about 72px for NavbarBottom */
   }
 
