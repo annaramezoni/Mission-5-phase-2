@@ -245,3 +245,97 @@
   text-decoration: underline;
   cursor: pointer;
 }
+
+/* =========================
+   Services Here
+========================= */
+
+.servicesSection {
+  padding: 16px 24px 8px 24px;
+
+  display: flex;
+  flex-direction: column;
+
+  gap: 12px;
+}
+
+.servicesTitle {
+  margin: 0;
+
+  font-family: Inter, sans-serif;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 100%;
+
+  color: #1e1e1e;
+}
+
+.servicesGrid {
+  display: flex;
+  flex-direction: column;
+
+  gap: 12px;
+}
+
+.serviceRow {
+  display: flex;
+
+  gap: 18px;
+
+  width: 342px;
+  min-height: 58px;
+}
+
+.serviceChip {
+  width: 162px;
+  min-height: 51px;
+
+  display: flex;
+  align-items: center;
+
+  gap: 8px;
+
+  padding: 10px 12px;
+
+  background: #eae9f1;
+
+  border: 1.5px solid #1e196a;
+  border-radius: 24px;
+
+  box-shadow: 0 4px 4px rgba(0, 0, 0, 0.25);
+
+  cursor: pointer;
+
+  text-align: left;
+}
+
+.serviceIconWrapper {
+  width: 28px;
+  height: 28px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: #ffffff;
+
+  border-radius: 20px;
+
+  flex-shrink: 0;
+}
+
+.serviceIcon {
+  width: 16px;
+  height: 16px;
+
+  object-fit: contain;
+}
+
+.serviceText {
+  font-family: Inter, sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 100%;
+
+  color: #1e196a;
+}
