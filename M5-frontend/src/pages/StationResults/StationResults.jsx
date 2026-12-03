@@ -1,7 +1,7 @@
 import Buttons from "../../sharedComponents/Buttons";
 import styles from "./StationResults.module.css";
 import { useState, useEffect } from "react";
-import StationMap from "./StationMap";
+import StationMap from "../../sharedComponents/StationMap";
 import NavbarTop from "../../sharedComponents/NavbarTop";
 import NavbarBottom from "../../sharedComponents/NavbarBottom";
 import { Link, useOutletContext } from "react-router";
