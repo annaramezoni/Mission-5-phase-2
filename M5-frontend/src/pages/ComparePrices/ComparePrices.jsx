@@ -1,8 +1,10 @@
 import { useEffect, useState } from "react";
-import { Link } from "react-router";
+import { Link, useOutletContext } from "react-router";
 import styles from "./ComparePrices.module.css";
 import Footer from "../../sharedComponents/Footer";
 import Buttons from "../../sharedComponents/Buttons";
+import NavbarTop from "../../sharedComponents/NavbarTop";
+import NavbarBottom from "../../sharedComponents/NavbarBottom";
 
 // Where the backend runs (M5-backend, started with "npm run dev").
 const API_URL = "http://localhost:5000";
@@ -94,9 +96,20 @@ function getCheapestMessage(compared) {
 }
 
 export default function ComparePrices() {
-  // The user's location, kept on this page only.
-  // { lat, lng } once they share it, null before that.
-  const [userLocation, setUserLocation] = useState(null);
+  // The user's location: { lat, lng } once they share it, null before that.
+  // App.jsx shares it with every page, so the user only allows location once.
+  const shared = useOutletContext();
+
+  // Backup for when App.jsx does not share it yet.
+  const [ownLocation, setOwnLocation] = useState(null);
+
+  let userLocation = ownLocation;
+  let setUserLocation = setOwnLocation;
+
+  if (shared) {
+    userLocation = shared.userLocation;
+    setUserLocation = shared.setUserLocation;
+  }
 
   // Shown when the browser cannot give us a location.
   const [locationMessage, setLocationMessage] = useState("");
@@ -231,6 +244,10 @@ export default function ComparePrices() {
   }
 
   return (
+    <>
+    {/* Shared navbars: this route is not inside JourneyHub's <Outlet />,
+        so the page adds them itself. */}
+    <NavbarTop />
     <main className={styles.page}>
       {/* 1. Breadcrumb: back to Journey Hub */}
       <nav className={styles.breadcrumb} aria-label="Breadcrumb">
@@ -430,5 +447,7 @@ export default function ComparePrices() {
 
       <Footer />
     </main>
+    <NavbarBottom />
+    </>
   );
 }
