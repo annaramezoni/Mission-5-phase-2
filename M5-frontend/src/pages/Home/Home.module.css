@@ -331,8 +331,7 @@
 
   /* 3. Orange card: title and text on the left, button on the right */
   .findCard,
-  .services,
-  .footerWrap {
+  .services {
     max-width: 1200px;
     width: calc(100% - 80px);
     margin: 48px auto 0;
@@ -401,11 +400,6 @@
     font-size: 13px;
     font-weight: 400;
     color: var(--secondary-text-color);
-  }
-
-  /* Footer: the wrapper sets the width, so drop the footer's own side margins */
-  .footerWrap footer {
-    margin: 0;
   }
 }
 

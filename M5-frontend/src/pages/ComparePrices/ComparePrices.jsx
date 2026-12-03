@@ -1,8 +1,10 @@
 import { useEffect, useState } from "react";
-import { Link } from "react-router";
+import { Link, useOutletContext } from "react-router";
 import styles from "./ComparePrices.module.css";
 import Footer from "../../sharedComponents/Footer";
 import Buttons from "../../sharedComponents/Buttons";
+import NavbarTop from "../../sharedComponents/NavbarTop";
+import NavbarBottom from "../../sharedComponents/NavbarBottom";
 
 // Where the backend runs (M5-backend, started with "npm run dev").
 const API_URL = "http://localhost:5000";
@@ -94,9 +96,21 @@ function getCheapestMessage(compared) {
 }
 
 export default function ComparePrices() {
-  // The user's location, kept on this page only.
-  // { lat, lng } once they share it, null before that.
-  const [userLocation, setUserLocation] = useState(null);
+  // The user's location: { latitude, longitude } once they share it, null before that.
+  // Same shape as Anna's Station Results page, so both pages can read it.
+  // App.jsx shares it with every page, so the user only allows location once.
+  const shared = useOutletContext();
+
+  // Backup for when App.jsx does not share it yet.
+  const [ownLocation, setOwnLocation] = useState(null);
+
+  let userLocation = ownLocation;
+  let setUserLocation = setOwnLocation;
+
+  if (shared) {
+    userLocation = shared.userLocation;
+    setUserLocation = shared.setUserLocation;
+  }
 
   // Shown when the browser cannot give us a location.
   const [locationMessage, setLocationMessage] = useState("");
@@ -114,8 +128,8 @@ export default function ComparePrices() {
       // Allowed: save the position. The useEffects below then fetch again.
       (position) => {
         setUserLocation({
-          lat: position.coords.latitude,
-          lng: position.coords.longitude,
+          latitude: position.coords.latitude,
+          longitude: position.coords.longitude,
         });
       },
       // Blocked or failed: keep Christchurch centre.
@@ -150,7 +164,7 @@ export default function ComparePrices() {
   // "" before that, so the backend uses Christchurch centre.
   let locationQuery = "";
   if (userLocation) {
-    locationQuery = `&lat=${userLocation.lat}&lng=${userLocation.lng}`;
+    locationQuery = `&lat=${userLocation.latitude}&lng=${userLocation.longitude}`;
   }
 
   // A. Load the station cards. Runs when the page opens, and again
@@ -231,6 +245,10 @@ export default function ComparePrices() {
   }
 
   return (
+    <>
+    {/* Shared navbars: this route is not inside JourneyHub's <Outlet />,
+        so the page adds them itself. */}
+    <NavbarTop />
     <main className={styles.page}>
       {/* 1. Breadcrumb: back to Journey Hub */}
       <nav className={styles.breadcrumb} aria-label="Breadcrumb">
@@ -266,6 +284,15 @@ export default function ComparePrices() {
           <Buttons variant="location" onClick={askForLocation}>
             Use my location
           </Buttons>
+          {/* Says what really happens to the location: it goes to our
+              backend only to find stations, nothing saves it, and it is gone
+              when the page closes. Typing a place is on Station Results. */}
+          <p className={styles.locationHelp}>
+            We only use your location to find nearby Z stations. We don't save
+            it, and it's cleared when you close the page. Prefer not to share?{" "}
+            <Link to="/journey-hub/stations">Search a suburb or town</Link>{" "}
+            instead.
+          </p>
           {locationMessage && (
             <p className={styles.locationNote} role="alert">
               {locationMessage}
@@ -427,8 +454,14 @@ export default function ComparePrices() {
           )}
         </section>
       </div>
-
-      <Footer />
     </main>
+    {/* Footer sits outside .page, so the page's side padding does not
+        make it narrower than on other pages. The wrapper leaves room for
+        NavbarBottom, which is fixed to the bottom of the screen. */}
+    <div className={styles.footerArea}>
+      <Footer />
+    </div>
+    <NavbarBottom />
+    </>
   );
 }
