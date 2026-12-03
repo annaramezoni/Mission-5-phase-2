@@ -7,12 +7,45 @@ import searchIcon from "../../../public/icons/search.png"
 export default function JourneyHub() {
   return (
     <div>
-        <div className={styles.heroBanner}>
-          <h1 className={styles.heroHeader}>Find your next fuel stop</h1>
-          <h6 className={styles.heroSubHeader}>Check fuel prices and find the services you need.</h6>
-          <button className={styles.locationButton}>Use my location</button>
-          <input type="search" placeholder="Search town, address or postcode" className={styles.locationSearch}/>
+      <section className={styles.heroBanner}>
+        <h1 className={styles.heroHeader}>Find your next fuel stop</h1>
+        <h6 className={styles.heroSubHeader}>Check fuel prices and find the services you need.</h6>
+        <button className={styles.locationButton}>Use my location</button>
+        <input type="search" placeholder="Search town, address or postcode" className={styles.locationSearch}/>
+      </section>
+
+      <section className={styles.actionSection}>
+        <h1 className={styles.actionHeader}>What do you need?</h1>
+        <button className={`${styles.actionButton} ${styles.findZStation}`}>
+          <h2>Find a Z station</h2>
+          <p>Map and list of stations near you</p>
+          </button>  
+        <button className={`${styles.actionButton} ${styles.comparePrices}`}>
+          <h2>Compare fuel prices</h2>
+          <p>See the cheapest fuel near you</p>
+          </button>  
+      </section>
+
+      <section className={styles.stationServices}>
+        <h1 className={styles.servicesHeader}>Station services</h1>
+        <p>Tap a service to see stations that have it</p>
+        <div className={styles.servicesButtonsTop}>
+          <button className={`${styles.servicesButton} ${styles.carWash}`}>
+            <h2>Car Wash</h2>
+          </button>
+          <button className={`${styles.servicesButton} ${styles.evCharging}`}>
+            <h2>EV Charging</h2>
+          </button>
         </div>
+        <div className={styles.servicesButtonsBottom}>
+          <button className={`${styles.servicesButton} ${styles.lpgSwap}`}>
+            <h2>LPG Swap</h2>
+          </button>
+          <button className={`${styles.servicesButton} ${styles.coffee}`}>
+            <h2>Coffee</h2>
+          </button>
+        </div>
+      </section>
         
       
     <nav>

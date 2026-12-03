@@ -1,3 +1,5 @@
+/* Hero Section */
+
 .heroBanner {
     width: 100%;
     height: 300px;
@@ -36,7 +38,129 @@
 
 .locationSearch {
     height: 40px;
-    padding-left: 20px;
+    padding-left: 50px;
     border-radius: 40px;
     border: solid 2px #8a8a8a;
+    font-size: 14px;
+    background-image: url("../../../public/icons/search.png");
+    background-position: 10px;
+    background-repeat: no-repeat;
+}
+
+/* Action Section - Contains 'Find a Z station' and 'Compare fuel prices' buttons */
+
+.actionSection {
+    width: 100%;
+    padding: 5%;
+    display: flex;
+    flex-direction: column;
+}
+
+.actionHeader {
+    font-size: 24px;
+    margin-bottom: 10px;
+}
+
+.actionButton {
+    height: 80px;
+    margin: 8px 5%;
+    padding: 0 15%;
+    text-decoration: none;
+    border: solid 2px #1E196A;
+    border-radius: 30px;
+    background-color: #EAE9F1;
+    text-align: left;
+}
+
+.actionButton > h2 {
+    font-size: 16px;
+    margin-bottom: 5px;
+}
+
+.actionButton > p {
+    font-size: 14px;
+    color: #8a8a8a;
+}
+
+.findZStation {
+    background-image: url("../../../public/icons/pin.png");
+    background-repeat: no-repeat;
+    background-position: 15px;
+}
+
+.comparePrices {
+    background-image: url("../../../public/icons/price.png");
+    background-repeat: no-repeat;
+    background-position: 15px;
+}
+
+/* Services Section - Contains 'Car Wash', 'EV Charging, 'LPG Swap', and 'Coffee' buttons */
+
+.stationServices {
+    width: 100%;
+    padding: 5%;
+    display: flex;
+    flex-direction: column;
+}
+
+.stationServices p {
+    margin-bottom: 10px;
+    color: #353535;
+}
+
+.servicesHeader {
+    font-size: 24px;
+    color: #1E196A; 
+    margin-bottom: 10px;
+}
+
+.servicesButtonsTop {
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+    margin-bottom: 20px;
+}
+
+.servicesButtonsBottom {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+}
+
+.servicesButton {
+    width: 162px;
+    height: 51px;
+    padding-left: 10px;
+    text-decoration: none;
+    border: solid 2px #1E196A;
+    border-radius: 24px;
+    background-color: #EAE9F1;
+    text-align: center;
+    font-size: 10px;
+    color: #1E196A;
+}
+
+.carWash {
+    background-image: url("../../../public/icons/carwash.png");
+    background-repeat: no-repeat;
+    background-position: 10px;
+}
+
+.evCharging {
+    padding-left: 15px;
+    background-image: url("../../../public/icons/ev.png");
+    background-repeat: no-repeat;
+    background-position: 10px;
+}
+
+.lpgSwap {
+    background-image: url("../../../public/icons/lpg.png");
+    background-repeat: no-repeat;
+    background-position: 10px;
+}
+
+.coffee {
+    background-image: url("../../../public/icons/coffee.png");
+    background-repeat: no-repeat;
+    background-position: 15px;
 }
