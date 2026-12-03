@@ -1,4 +1,4 @@
-import { Link } from "react-router";
+import { Link, NavLink } from "react-router";
 import styles from "./NavbarTop.module.css";
 import { useState } from "react";
 
@@ -19,6 +19,7 @@ export default function NavbarTop() {
         <div className={styles.header}>
           <img src="/Z-mark.png" alt="Z station logo" />
         </div>
+        {/* mobile screen */}
         <div className={styles.searchAndMenu}>
           <button>
             <img src="/icons/search.png" alt="search"></img>
@@ -27,6 +28,78 @@ export default function NavbarTop() {
             <img src="/icons/menu.png" alt="menu"></img>
           </button>
         </div>
+        {/* desktop screen */}
+        <nav className={styles.desktopNavbar}>
+          <NavLink
+            className={({ isActive }) => (isActive ? styles.active : "")}
+            to="/journey-hub"
+            end>
+            {({ isActive }) => (
+              <>
+                <img
+                  alt="House-shaped home icon"
+                  src={
+                    isActive
+                      ? "/icons/nav-home-blue.png"
+                      : "/icons/nav-home-grey.png"
+                  }
+                />
+                Home
+              </>
+            )}
+          </NavLink>
+          <NavLink
+            className={({ isActive }) => (isActive ? styles.active : "")}
+            to="/journey-hub/stations">
+            {({ isActive }) => (
+              <>
+                <img
+                  alt="Folded map icon"
+                  src={
+                    isActive
+                      ? "/icons/nav-map-blue.png"
+                      : "/icons/nav-map-grey.png"
+                  }
+                />
+                Map
+              </>
+            )}
+          </NavLink>
+          <NavLink
+            className={({ isActive }) => (isActive ? styles.active : "")}
+            to="/journey-hub/station-details">
+            {({ isActive }) => (
+              <>
+                <img
+                  alt="Four-tile services icon"
+                  src={
+                    isActive
+                      ? "/icons/nav-services-blue.png"
+                      : "/icons/nav-services-grey.png"
+                  }
+                />
+                Services
+              </>
+            )}
+          </NavLink>
+          <NavLink
+            className={({ isActive }) => (isActive ? styles.active : "")}
+            to="/journey-hub/compare">
+            {({ isActive }) => (
+              <>
+                <img
+                  alt="Dollar coin price icon"
+                  src={
+                    isActive
+                      ? "/icons/nav-price-blue.png"
+                      : "/icons/nav-price-grey.png"
+                  }
+                />
+                Compare
+              </>
+            )}
+          </NavLink>
+        </nav>
       </div>
       {menuOpen && (
         <div className={styles.openMenu}>

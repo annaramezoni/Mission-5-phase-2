@@ -1,24 +1,34 @@
 import Buttons from "../../sharedComponents/Buttons";
 import styles from "./StationResults.module.css";
-import { useState, useEffect } from "react";
 import StationMap from "../../sharedComponents/StationMap";
 import NavbarTop from "../../sharedComponents/NavbarTop";
 import NavbarBottom from "../../sharedComponents/NavbarBottom";
+import { useMediaQuery } from "../../utils/useMediaQuery";
+import { useState, useEffect } from "react";
 import { Link, useOutletContext } from "react-router";
 import { geocode } from "../../utils/geocode";
 
+// Converts a time from 24-hour format into 12-hour format for display.
 function formatClosingTime(time) {
   if (!time) return "";
   const [h, m] = time.split(":").map(Number);
+
+  // Convert the hour into 12-hour format.
+  // The || 12 handles midnight and noon correctly.
   const suffix = h >= 12 ? "pm" : "am";
   const hour12 = h % 12 || 12;
+  // Include minutes only when they are not zero.
   return m
     ? `${hour12}:${String(m).padStart(2, "0")}${suffix}`
     : `${hour12}${suffix}`;
 }
 
+// Converts a timestamp into a relative time description
 function timeAgo(date) {
+  // Calculate how many minutes have passed since the given date.
   const mins = Math.floor((Date.now() - new Date(date)) / 60000);
+
+  // Return the appropriate time format depending on how old the update is.
   if (mins < 1) return "just now";
   if (mins < 60) return `${mins}m ago`;
   const hrs = Math.floor(mins / 60);
@@ -28,9 +38,10 @@ function timeAgo(date) {
 
 export default function StationResults() {
   const [selectedFuel, setSelectedFuel] = useState("z91");
-  const [activeFilters, setActiveFilters] = useState([]);
+  const [activeFilters, setActiveFilters] = useState([]); //["carwash", "atm"].
   const [selectedDistance, setSelectedDistance] = useState("10");
-  const [selectedView, setSelectedView] = useState("map");
+  const [selectedView, setSelectedView] = useState("map"); //Controls whether the map or list view is displayed.
+
   const [sortOpen, setSortOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
   const [searchError, setSearchError] = useState("");
@@ -41,6 +52,35 @@ export default function StationResults() {
   const { searchCenter, setSearchCenter, userLocation, setUserLocation } =
     useOutletContext();
 
+  // Checks whether the screen width matches the desktop breakpoint.
+  const isDesktop = useMediaQuery("(min-width: 1200px)");
+
+  // On desktop, display both the map and station list.
+  // On smaller screens, display only the view selected by the user.
+  const showMap = isDesktop || selectedView === "map";
+  const showList = isDesktop || selectedView === "list";
+
+  // Filter label, change sort by on mobile to a string that shows the filters selected
+  const FILTER_LABELS = {
+    carwash: "car wash",
+  };
+
+  // Creates a readable description of the active filters.
+  // Intl.ListFormat formats multiple items naturally, using "and" where appropriate.
+  const filterNames = activeFilters.map((f) => FILTER_LABELS[f] ?? f);
+  const filterText = filterNames.length
+    ? ` with ${new Intl.ListFormat("en-NZ", {
+        style: "long",
+        type: "conjunction",
+      }).format(filterNames)}`
+    : "";
+
+  const stationCountText = `${stations.length} ${
+    stations.length === 1 ? "station" : "stations"
+  }${filterText} within ${selectedDistance} km`;
+
+  // Adds a filter if it is not already selected.
+  // If the filter is already active, removes it from the array.
   function toggleFilter(filter) {
     setActiveFilters((prev) => {
       return prev.includes(filter)
@@ -49,15 +89,18 @@ export default function StationResults() {
     });
   }
 
+  //// Checks whether the browser supports geolocation before requesting the user's location.
   function handleGetLocation() {
     if (!navigator.geolocation) {
       setSearchError("Your browser doesn't support location access.");
       return;
     }
 
+    // Requests permission to access the device's current coordinates.
     navigator.geolocation.getCurrentPosition(
       (position) => {
         const { latitude, longitude } = position.coords;
+        // Updates the user's location and the centre used for station searches.
         setUserLocation({ latitude, longitude });
         setSearchCenter({ latitude, longitude });
         setSearchError("");
@@ -70,13 +113,15 @@ export default function StationResults() {
       { timeout: 10000 },
     );
   }
-
+  // Handles the location search form submission.
   async function handleSearch(e) {
     e.preventDefault();
+    // Removes unnecessary spaces before searching.
     const query = searchQuery.trim();
     if (!query) return;
 
     try {
+      // Converts the typed location into geographical coordinates.
       const coords = await geocode(query);
 
       if (!coords) {
@@ -99,14 +144,18 @@ export default function StationResults() {
     setSearchError("");
   }
 
+  // Fetches station results whenever the search location or selected options change.
   useEffect(() => {
+    // Prevents an API request from being made before a location is selected.
     if (!searchCenter) return;
 
+    // Creates a controller to cancel ongoing requests when the search changes.
     const controller = new AbortController();
 
     async function fetchStations() {
       setFetchError("");
       try {
+        // Creates URL query parameters using the current search settings.
         const params = new URLSearchParams({
           latitude: searchCenter.latitude,
           longitude: searchCenter.longitude,
@@ -114,15 +163,20 @@ export default function StationResults() {
           fuel: selectedFuel,
           sort: selectedSort,
         });
+        // Adds selected services to the request only when filters are active.
         if (activeFilters.length)
           params.set("services", activeFilters.join(","));
 
+        // Sends the request to the backend API.
         const result = await fetch(`/api/results?${params}`, {
           signal: controller.signal,
         });
+        // Checks whether the HTTP response was successful.
         if (!result.ok) throw new Error(result.statusText);
 
         const data = await result.json();
+
+        // Updates the station state with the API results.
         setStations(data.stations ?? []);
       } catch (err) {
         if (err.name === "AbortError") return;
@@ -133,6 +187,9 @@ export default function StationResults() {
     }
 
     fetchStations();
+
+    // Cleanup function: cancels the previous request when dependencies change
+    // or when the component is removed from the page.
     return () => controller.abort();
   }, [
     searchCenter,
@@ -142,6 +199,7 @@ export default function StationResults() {
     activeFilters,
   ]);
 
+  // Finds the most recent price update across all returned stations.
   const latestUpdate = stations.length
     ? new Date(Math.max(...stations.map((s) => new Date(s.pricesUpdatedAt))))
     : null;
@@ -288,7 +346,9 @@ export default function StationResults() {
         {/* ======== SORT BY / DIRECTIONS ======== */}
         <div className={styles.sortDirections}>
           <div className={styles.sortControl}>
-            <label htmlFor="station-sort">Sorted by:</label>
+            <label htmlFor="station-sort">
+              {isDesktop ? stationCountText : "Sorted by:"}
+            </label>
             <div className={styles.sortSelect}>
               <select
                 id="station-sort"
@@ -322,60 +382,64 @@ export default function StationResults() {
         </div>
 
         {/* ======== SHOW MAP / LIST ======== */}
-        {!searchCenter && (
-          <p className={styles.emptyState}>Search a location to see stations</p>
-        )}
+        <div className={styles.results}>
+          {showList && (
+            <section
+              className={styles.stationList}
+              aria-label="Station results">
+              <ul>
+                {stations.map((station) => (
+                  <li key={station._id}>
+                    <div>
+                      <h2>{station.name}</h2>
+                      <p>
+                        {station.distanceKm} km ·{" "}
+                        {station.hours?.open24_7
+                          ? "Open 24/7"
+                          : station.hours?.closesAt
+                            ? `Until ${formatClosingTime(station.hours.closesAt)}`
+                            : "Hours unavailable"}
+                      </p>
+                    </div>
+                    <strong>
+                      {station.price != null
+                        ? `$${station.price.toFixed(2)}`
+                        : "N/A"}
+                    </strong>
+                  </li>
+                ))}
+              </ul>
+              {latestUpdate && (
+                <p className={styles.priceUpdated}>
+                  Prices updated {timeAgo(latestUpdate)}
+                </p>
+              )}
+              {!isDesktop && (
+                <button
+                  className={styles.showMap}
+                  onClick={() => setSelectedView("map")}>
+                  See all on the map
+                  <img
+                    style={{ width: "18px", height: "18px" }}
+                    src="/icons/chevron.png"
+                    alt=""
+                    aria-hidden="true"
+                  />
+                </button>
+              )}
+            </section>
+          )}
 
-        {selectedView === "map" ? (
-          <StationMap
-            stations={stations}
-            userLocation={userLocation}
-            searchCenter={searchCenter}
-            onLocate={handleGetLocation}
-            distance={selectedDistance}
-          />
-        ) : (
-          <section className={styles.stationList} aria-label="Station results">
-            <ul>
-              {stations.map((station) => (
-                <li key={station._id}>
-                  <div>
-                    <h2>{station.name}</h2>
-                    <p>
-                      {station.distanceKm} km ·{" "}
-                      {station.hours?.open24_7
-                        ? "Open 24/7"
-                        : station.hours?.closesAt
-                          ? `Until ${formatClosingTime(station.hours.closesAt)}`
-                          : "Hours unavailable"}
-                    </p>
-                  </div>
-                  <strong>
-                    {station.price != null
-                      ? `$${station.price.toFixed(2)}`
-                      : "N/A"}
-                  </strong>
-                </li>
-              ))}
-            </ul>
-            {latestUpdate && (
-              <p className={styles.priceUpdated}>
-                Prices updated {timeAgo(latestUpdate)}
-              </p>
-            )}
-            <button
-              className={styles.showMap}
-              onClick={() => setSelectedView("map")}>
-              See all on the map
-              <img
-                style={{ width: "18px", height: "18px" }}
-                src="/icons/chevron.png"
-                alt=""
-                aria-hidden="true"
-              />
-            </button>
-          </section>
-        )}
+          {showMap && (
+            <StationMap
+              stations={stations}
+              userLocation={userLocation}
+              searchCenter={searchCenter}
+              onLocate={handleGetLocation}
+              distance={selectedDistance}
+            />
+          )}
+        </div>
       </main>
       <NavbarBottom />
     </>
