@@ -1,16 +1,22 @@
 import NavbarBottom from "../../sharedComponents/NavbarBottom";
-import Link from "react-router";
+import { Link } from "react-router";
 
-import styles from "./JourneyHub.module.css"
+import styles from "./JourneyHub.module.css";
 
 export default function JourneyHub() {
   return (
     <div>
       <section className={styles.heroBanner}>
         <h1 className={styles.heroHeader}>Find your next fuel stop</h1>
-        <h6 className={styles.heroSubHeader}>Check fuel prices and find the services you need.</h6>
+        <h6 className={styles.heroSubHeader}>
+          Check fuel prices and find the services you need.
+        </h6>
         <button className={styles.locationButton}>Use my location</button>
-        <input type="search" placeholder="Search town, address or postcode" className={styles.locationSearch}/>
+        <input
+          type="search"
+          placeholder="Search town, address or postcode"
+          className={styles.locationSearch}
+        />
       </section>
 
       <section className={styles.actionSection}>
@@ -18,11 +24,11 @@ export default function JourneyHub() {
         <button className={`${styles.actionButton} ${styles.findZStation}`}>
           <h2>Find a Z station</h2>
           <p>Map and list of stations near you</p>
-          </button>  
+        </button>
         <button className={`${styles.actionButton} ${styles.comparePrices}`}>
           <h2>Compare fuel prices</h2>
           <p>See the cheapest fuel near you</p>
-          </button>  
+        </button>
       </section>
 
       <section className={styles.stationServices}>
@@ -45,15 +51,14 @@ export default function JourneyHub() {
           </button>
         </div>
       </section>
-        
-      
-    <nav>
-	      <Link to="/journey-hub/compare">Compare Prices</Link>
+
+      <nav>
+        <Link to="/journey-hub/compare">Compare Prices</Link>
 
         <Link to="/journey-hub/station-details">Station Details</Link>
 
         <Link to="/journey-hub/stations">Station Results</Link>
-    </nav>
+      </nav>
       <NavbarBottom />
     </div>
   );
