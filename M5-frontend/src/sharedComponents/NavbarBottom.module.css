@@ -3,10 +3,13 @@
   justify-content: space-around;
   padding-top: 8px;
   padding-bottom: 20px;
+  border-top: 1px solid #d5d4dc;
   position: fixed;
   bottom: 0;
   left: 0;
   right: 0;
+  z-index: 1101;
+  background-color: #fff;
 }
 
 .navBottom a {
@@ -25,4 +28,13 @@
 
 .navBottom .active {
   color: var(--navbar-active-color);
+}
+
+/* MEDIA QUERIES */
+
+@media screen and (min-width: 1200px) {
+  .navBottom {
+    display: none;
+    padding: 0 120px;
+  }
 }

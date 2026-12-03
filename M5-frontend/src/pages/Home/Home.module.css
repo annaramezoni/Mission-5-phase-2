@@ -1,0 +1,415 @@
+/* Mobile 1 – Home page.
+   Colours come from Anna's variables in index.css (:root). */
+
+.page {
+  /* Figma frame is 390px wide. The page stretches to fill smaller phones,
+     and stops at 390px on bigger screens so it keeps the Figma layout. */
+  width: 100%;
+  max-width: 390px;
+  margin: 0 auto;
+  color: var(--text-color);
+  background-color: #fff;
+  padding-bottom: 32px;
+}
+
+/* ---------- 1. Top bar ---------- */
+
+.topBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 20px;
+}
+
+.logo {
+  display: block;
+  width: 40px;
+  height: auto;
+}
+
+/* Header links only show on desktop (see the 768px section at the end) */
+.headerLinks {
+  display: none;
+}
+
+.topBarIcons {
+  display: flex;
+  gap: 8px;
+}
+
+.iconButton {
+  background: none;
+  border: none;
+  padding: 6px;
+  cursor: pointer;
+  border-radius: 8px;
+}
+
+.iconButton img {
+  display: block;
+  width: 22px;
+  height: 22px;
+}
+
+/* ---------- 2. Hero ---------- */
+
+.hero {
+  position: relative; /* the photo is placed inside this box */
+  overflow: hidden;
+  background-color: var(--icon-grey-color); /* shows while the photo loads */
+  min-height: 260px;
+  padding: 20px 0 20px 16px;
+}
+
+/* Mobile: the photo fills the whole hero, behind the orange box */
+.heroImage {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover; /* crops the photo instead of squashing it */
+}
+
+.heroBox {
+  position: relative; /* sits on top of the photo */
+  z-index: 1;
+  background-color: var(--orange);
+  color: #fff;
+  width: 60%;
+  min-width: 190px; /* stops the text box getting too thin on small phones */
+  padding: 14px;
+}
+
+.heroTitle {
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.25;
+  margin-bottom: 8px;
+}
+
+.heroText {
+  font-size: 16px;
+  line-height: 1.3;
+  margin-bottom: 12px;
+}
+
+.scrollButton {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: none;
+  background-color: var(--navy);
+  color: #fff;
+  font-size: 12px;
+  line-height: 20px;
+  cursor: pointer;
+}
+
+/* ---------- 3. Orange "Find a Z Station" card ---------- */
+
+.findCard {
+  margin: 20px 16px;
+  padding: 24px 16px;
+  border-radius: 12px;
+  background: linear-gradient(90deg, var(--orange), #ffb81c);
+  color: #fff;
+  text-align: center;
+  /* Anna's shadow note: Y 4, blur 4, black 25% */
+  box-shadow: 0 4px 4px rgba(0, 0, 0, 0.25);
+}
+
+.findTitle {
+  font-size: 24px;
+  font-weight: 700;
+  margin-bottom: 16px;
+}
+
+.findButton {
+  display: inline-flex;
+  align-items: center;
+  gap: 16px;
+  padding: 8px 8px 8px 24px;
+  border-radius: 999px;
+  background-color: var(--navy);
+  color: #fff;
+  font-weight: 600;
+  text-decoration: none;
+  /* Anna's shadow note: Y 3, blur 8, black 20% */
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.2);
+}
+
+.findArrow {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background-color: #fff;
+  color: var(--navy);
+  font-size: 18px;
+}
+
+.findText {
+  margin-top: 16px;
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+/* ---------- 4. "At the station" chips ---------- */
+
+.services {
+  padding: 0 16px;
+}
+
+.sectionTitle {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--navy);
+  margin-bottom: 12px;
+}
+
+.chipGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.chip {
+  min-width: 0; /* lets the chip shrink inside its grid column */
+  text-align: left;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border: 2px solid var(--navy);
+  border-radius: 999px;
+  background-color: var(--lavender);
+  color: var(--navy);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  /* Anna's shadow note: Y 4, blur 4, black 25% */
+  box-shadow: 0 4px 4px rgba(0, 0, 0, 0.25);
+}
+
+.chipIcon {
+  flex-shrink: 0; /* icon keeps its size, the text wraps instead */
+  width: 22px;
+  height: 22px;
+  padding: 3px;
+  border-radius: 50%;
+  background-color: #fff;
+}
+
+/* Label and short line stacked on top of each other */
+.chipWords {
+  display: flex;
+  flex-direction: column;
+}
+
+/* The short line ("Fuel and go") only shows on desktop */
+.chipText {
+  display: none;
+}
+
+/* ---------- Small phones (iPhone SE and narrower) ---------- */
+
+@media (max-width: 360px) {
+  .findTitle {
+    font-size: 21px;
+  }
+
+  .chipGrid {
+    gap: 8px;
+  }
+
+  .chip {
+    gap: 6px;
+    padding: 8px;
+    font-size: 13px;
+  }
+}
+
+/* ---------- Desktop: 768px wide and up ---------- */
+/* Matches the Figma frame "Desktop 1 – Entry (Z Home)".
+   768px and 1200px come from the team's design-tokens.css.
+   Phones never run these rules, so the mobile layout above stays the same. */
+
+@media (min-width: 768px) {
+  .page {
+    /* Side space: at least 40px, or more on wide screens so the
+       content stays 1200px wide in the middle. Used by every section. */
+    --side: max(40px, calc((100% - 1200px) / 2));
+
+    max-width: none; /* the orange hero band goes edge to edge */
+    padding-bottom: 48px;
+  }
+
+  /* 1. Header: logo, links, search */
+  .topBar {
+    padding: 16px var(--side);
+    border-bottom: 1px solid var(--divider-color);
+  }
+
+  .headerLinks {
+    display: flex;
+    gap: 28px;
+    margin-left: 40px;
+    margin-right: auto; /* pushes the search icon to the far right */
+  }
+
+  .headerLink {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 0;
+    border: none;
+    background: none;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--navy);
+    text-decoration: none; /* Locations is a real link, so hide the underline */
+    cursor: pointer;
+  }
+
+  .headerChevron {
+    width: 10px;
+    height: auto;
+    transform: rotate(90deg); /* chevron.png points right, Figma shows it pointing down */
+  }
+
+  .menuButton {
+    display: none; /* desktop has the links instead */
+  }
+
+  /* 2. Hero: text on the left, photo on the right */
+  .hero {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr; /* text side a little wider, like Figma */
+    align-items: center;
+    gap: 48px;
+    min-height: 0;
+    padding: 48px var(--side);
+    background: linear-gradient(90deg, var(--orange), #f7941d);
+  }
+
+  .heroBox {
+    width: auto;
+    padding: 0;
+    background: none;
+  }
+
+  .heroTitle {
+    font-size: 48px;
+    font-weight: 800;
+    line-height: 1.1;
+    margin-bottom: 12px;
+  }
+
+  .heroText {
+    font-size: 20px;
+    font-weight: 600; /* bold at 20px counts as large text, so it passes contrast on orange */
+    margin-bottom: 24px;
+  }
+
+  .scrollButton {
+    width: 36px;
+    height: 36px;
+    font-size: 16px;
+    line-height: 36px;
+  }
+
+  .heroImage {
+    position: static; /* back in the grid, no longer behind the text */
+    height: auto;
+    aspect-ratio: 3 / 2;
+    border-radius: 24px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+  }
+
+  /* 3. Orange card: title and text on the left, button on the right */
+  .findCard,
+  .services {
+    max-width: 1200px;
+    width: calc(100% - 80px);
+    margin: 48px auto 0;
+  }
+
+  .findCard {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    grid-template-areas:
+      "title  button"
+      "text   button";
+    align-items: center;
+    column-gap: 32px;
+    padding: 32px 40px;
+    border-radius: 24px;
+    text-align: left;
+  }
+
+  .findTitle {
+    grid-area: title;
+    font-size: 28px;
+    margin-bottom: 6px;
+  }
+
+  .findText {
+    grid-area: text;
+    margin-top: 0;
+    font-size: 16px;
+  }
+
+  .findButton {
+    grid-area: button;
+  }
+
+  /* 4. "At the station": four chips in one row */
+  .services {
+    padding: 0;
+  }
+
+  .sectionTitle {
+    font-size: 24px;
+    margin-bottom: 16px;
+  }
+
+  .chipGrid {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+  }
+
+  .chip {
+    gap: 12px;
+    padding: 14px 16px;
+    border-radius: 16px; /* rounded boxes on desktop, pills on mobile */
+    font-size: 15px;
+  }
+
+  .chipIcon {
+    width: 32px;
+    height: 32px;
+    padding: 5px;
+  }
+
+  .chipText {
+    display: block;
+    margin-top: 2px;
+    font-size: 13px;
+    font-weight: 400;
+    color: var(--secondary-text-color);
+  }
+}
+
+/* ---------- Keyboard focus for everything clickable ---------- */
+
+.headerLink:focus-visible,
+.iconButton:focus-visible,
+.scrollButton:focus-visible,
+.findButton:focus-visible,
+.chip:focus-visible {
+  outline: 3px solid var(--location-blue-color);
+  outline-offset: 2px;
+}

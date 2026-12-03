@@ -1,0 +1,204 @@
+/* Shared footer. Colours come from Anna's variables in index.css (:root). */
+
+/* The footer sets its OWN width, so it is the same size on every page.
+   Pages just drop <Footer /> in, with no padding or wrapper around it.
+   Phone: 16px each side, at most 358px wide (Figma 390px frame - 2 x 16px).
+   Desktop (768px+): 40px each side, at most 1200px wide.
+   max(...) picks the bigger side margin: 16px, or whatever centres a
+   358px footer. Example: on a 600px tablet, (600 - 358) / 2 = 121px. */
+.footer {
+  margin: 24px max(16px, calc((100% - 358px) / 2)) 16px;
+  padding: 20px 16px 24px;
+  border-radius: 16px;
+  background-color: var(--lavender);
+  color: var(--text-color);
+}
+
+/* ---------- 1. Dropdown menus ---------- */
+
+.menu {
+  margin-bottom: 12px;
+}
+
+.menuTitle {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--navy);
+  cursor: pointer;
+  list-style: none; /* hides the default triangle */
+}
+
+/* Safari shows its own triangle unless we hide it here too */
+.menuTitle::-webkit-details-marker {
+  display: none;
+}
+
+.chevron {
+  width: 10px;
+  height: 10px;
+  transform: rotate(90deg); /* the icon points right, so turn it to point down */
+  transition: transform 0.2s;
+}
+
+/* When the menu is open, flip the arrow to point up */
+.menu[open] .chevron {
+  transform: rotate(-90deg);
+}
+
+.divider {
+  border: none;
+  border-top: 1px solid var(--divider-color);
+  margin: 16px 0;
+}
+
+/* ---------- 2. Social icons ---------- */
+
+.socials {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.socialIcon {
+  display: block;
+  width: 24px;
+  height: 24px;
+}
+
+/* ---------- 3. App badges ---------- */
+
+.appTitle {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--navy);
+  margin-bottom: 12px;
+}
+
+.appBadges {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.badge {
+  display: block;
+  height: 36px;
+  width: auto;
+}
+
+/* ---------- 4. Legal links ---------- */
+
+.legalList {
+  list-style: none;
+  margin-bottom: 12px;
+}
+
+.legalList li {
+  margin-bottom: 12px;
+}
+
+.legalLink {
+  font-size: 12px;
+  color: var(--text-color);
+  text-decoration: none;
+}
+
+.legalLink:hover {
+  text-decoration: underline;
+}
+
+.copyright {
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+/* OpenStreetMap credit, under the copyright line */
+.dataCredit {
+  margin-top: 4px;
+}
+
+.dataCredit a {
+  text-decoration: underline;
+}
+
+/* ---------- Wide footer: 3 columns ---------- */
+/* This checks how wide the FOOTER is, not how wide the screen is.
+   Why: the footer is shared. A page that is still phone-width (like Home)
+   keeps the mobile footer even on a desktop screen. A full-width desktop
+   page (like Compare will be) gets the 3 columns. */
+
+.footer {
+  container-type: inline-size; /* lets @container below measure the footer */
+}
+
+/* Desktop screens: same 40px sides and 1200px max as the page content.
+   Example: 1440px screen gives (1440 - 1200) / 2 = 120px each side.
+   Padding, corners and bottom margin from Figma "Footer card". */
+@media (min-width: 768px) {
+  .footer {
+    margin: 48px max(40px, calc((100% - 1200px) / 2)) 40px;
+    padding: 36px 40px 32px;
+    border-radius: 24px;
+  }
+}
+
+@container (min-width: 700px) {
+  .inner {
+    display: grid;
+    /* 3 equal columns */
+    grid-template-columns: 1fr 1fr 1fr;
+    /* Row 1 = 3 columns, row 2 = line, row 3 = copyright */
+    grid-template-areas:
+      "menus legal app"
+      "line  line  line"
+      "copy  copy  copy";
+    column-gap: 32px;
+    row-gap: 28px; /* Figma gap between the 3 rows */
+  }
+
+  /* The gap above does the spacing now, so remove the
+     mobile bottom margins under the last item of each part. */
+  .menu:last-child,
+  .legalList,
+  .legalList li:last-child,
+  .appBadges {
+    margin-bottom: 0;
+  }
+
+  /* Put each part in its named area */
+  .inner nav {
+    grid-area: menus;
+  }
+
+  .legalList {
+    grid-area: legal;
+  }
+
+  .appColumn {
+    grid-area: app;
+  }
+
+  /* On mobile the line sits under the menus.
+     On desktop it moves down to row 2, above the copyright. */
+  .divider {
+    grid-area: line;
+    margin: 0;
+  }
+
+  .copyright {
+    grid-area: copy;
+    max-width: none;
+  }
+}
+
+/* ---------- Keyboard focus ---------- */
+
+.menuTitle:focus-visible,
+.footer a:focus-visible {
+  outline: 3px solid var(--location-blue-color);
+  outline-offset: 2px;
+  border-radius: 4px;
+}

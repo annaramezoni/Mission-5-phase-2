@@ -1,0 +1,127 @@
+.mapSection {
+  margin-top: 8px;
+}
+
+.mapFrame {
+  position: relative;
+  height: 240px;
+  overflow: hidden;
+  border: 1px solid #777;
+  border-radius: 18px;
+}
+
+.map {
+  width: 100%;
+  height: 100%;
+  font-family: inherit;
+}
+
+.map :global(.leaflet-control-attribution) {
+  font-size: 0.45rem;
+}
+
+.priceMarker {
+  border: 0;
+  background: transparent;
+}
+
+.pricePill {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  height: 36px;
+  width: max-content;
+  padding: 0 9px;
+  border-radius: 999px;
+  background: #fff;
+  box-shadow: 0 2px 6px rgb(0 0 0 / 24%);
+  color: var(--navy);
+  font-size: 0.9rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.pricePill img {
+  width: 15px;
+  height: 15px;
+  object-fit: contain;
+  filter: brightness(0) saturate(100%) invert(46%) sepia(88%) saturate(1365%)
+    hue-rotate(346deg) brightness(99%) contrast(93%);
+}
+
+.pricePill small {
+  font-size: 0.7rem;
+  font-weight: 600;
+}
+
+.cheapest {
+  padding: 0 11px;
+  background: var(--cheapest-green-color);
+  color: #fff;
+}
+
+.cheapest img {
+  filter: brightness(0) invert(1);
+}
+
+.locateButton {
+  position: absolute;
+  z-index: 1000;
+  top: 10px;
+  right: 10px;
+  display: grid;
+  width: 44px;
+  height: 44px;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 2px 6px rgb(0 0 0 / 24%);
+  cursor: pointer;
+}
+
+.locateButton img {
+  width: 22px;
+  height: 22px;
+  object-fit: contain;
+}
+
+.locationTooltip:global(.leaflet-tooltip) {
+  padding: 4px 10px;
+  border: 0;
+  border-radius: 999px;
+  background: #fff;
+  box-shadow: 0 2px 6px rgb(0 0 0 / 24%);
+  color: var(--navy);
+  font-size: 0.7rem;
+  font-weight: 600;
+}
+
+.locationTooltip:global(.leaflet-tooltip-bottom)::before {
+  border-bottom-color: #fff;
+}
+
+.locationError {
+  margin-top: 6px;
+  color: #b42318;
+  font-size: 0.75rem;
+}
+
+.mapSummary {
+  margin-top: 8px;
+  font-size: 0.8rem;
+}
+
+@media screen and (min-width: 1200px) {
+  .mapFrame {
+    height: 520px;
+    overflow-y: auto;
+  }
+
+  .directionsButton {
+    position: absolute;
+    z-index: 1000; /* above the map tiles, same as the locate button */
+    right: 12px;
+    bottom: 28px; /* clear of Leaflet's attribution text in the corner */
+  }
+}

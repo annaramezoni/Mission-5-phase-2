@@ -1,0 +1,352 @@
+/* 
+   Page Container
+ */
+
+.container {
+  width: 100%;
+}
+
+/* 
+   Breadcrumb
+ */
+
+.breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+
+  padding: 4px 24px 10px 24px;
+}
+
+.breadcrumbParent {
+  font-family: Inter, sans-serif;
+  font-size: 13px;
+  font-weight: 400;
+  color: #6c6c6c;
+}
+
+.breadcrumbDivider {
+  font-family: Inter, sans-serif;
+  font-size: 13px;
+  font-weight: 400;
+  color: #6c6c6c;
+}
+
+.breadcrumbCurrent {
+  font-family: Inter, sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  color: #1e196a;
+}
+
+.breadcrumbLink {
+  border: none;
+  background: transparent;
+  padding: 0;
+
+  font-family: Inter, sans-serif;
+  font-size: 13px;
+  font-weight: 400;
+
+  color: #6c6c6c;
+
+  cursor: pointer;
+}
+
+/* 
+   Station Header
+ */
+
+.stationHeader {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+
+  padding: 8px 24px;
+}
+
+/* 
+   Back To Results
+ */
+
+.backToResults {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+
+  border: none;
+  background: transparent;
+  padding: 0;
+
+  cursor: pointer;
+}
+
+.backArrow {
+  font-size: 15px;
+  font-weight: 600;
+  color: #1f1f1f;
+}
+
+.backText {
+  font-family: Inter, sans-serif;
+  font-size: 15px;
+  font-weight: 600;
+  color: #1f1f1f;
+}
+
+/* 
+   Station Title
+ */
+
+.stationTitle {
+  margin: 0;
+
+  font-family: Inter, sans-serif;
+  font-size: 18px;
+  font-weight: 700;
+  color: #1f1f1f;
+}
+
+/*
+   Meta Information
+ */
+
+.stationMeta {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+
+  font-family: Inter, sans-serif;
+  font-size: 13px;
+  font-weight: 400;
+
+  color: #6c6c6c;
+}
+
+.metaDot {
+  color: #6c6c6c;
+}
+
+/* 
+   Actions
+*/
+
+.actions {
+  display: flex;
+  gap: 10px;
+  width: 100%;
+}
+
+.actionButton {
+  flex: 1;
+}
+
+.buttonContent {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.buttonIcon {
+  width: 18px;
+  height: 18px;
+  object-fit: contain;
+}
+
+/* =========================
+   Fuel Prices
+========================= */
+
+.fuelPricesSection {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+
+  padding: 16px 24px 8px 24px;
+}
+
+.fuelPricesTitle {
+  margin: 0;
+
+  font-family: Inter, sans-serif;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 100%;
+  letter-spacing: 0;
+
+  color: #1e1e1e;
+}
+
+/* =========================
+   Price Card
+========================= */
+
+.priceCard {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+
+  padding: 16px 18px;
+
+  background: #eae9f1;
+
+  border: 1.5px solid #4f46b5;
+  border-radius: 24px;
+}
+
+.priceRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  padding-top: 6px;
+  padding-bottom: 6px;
+}
+
+/* Fuel Type */
+
+.fuelType {
+  font-family: Inter, sans-serif;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 100%;
+  letter-spacing: 0;
+
+  color: #1e1e1e;
+}
+
+/* Fuel Price */
+
+.fuelPrice {
+  font-family: Inter, sans-serif;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 100%;
+  letter-spacing: 0;
+
+  color: #1e1e1e;
+}
+
+/* =========================
+   Updated + Report
+========================= */
+
+.priceFooter {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.updatedText {
+  font-family: Inter, sans-serif;
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 100%;
+  letter-spacing: 0;
+
+  color: #6c6c6c;
+}
+
+.reportButton {
+  border: none;
+  background: transparent;
+
+  padding: 0;
+
+  font-family: Inter, sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 100%;
+  letter-spacing: 0;
+
+  color: #1e1e1e;
+
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+/* =========================
+   Services Here
+========================= */
+
+.servicesSection {
+  padding: 16px 24px 8px 24px;
+
+  display: flex;
+  flex-direction: column;
+
+  gap: 12px;
+}
+
+.servicesTitle {
+  margin: 0;
+
+  font-family: Inter, sans-serif;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 100%;
+
+  color: #1e1e1e;
+}
+
+.servicesGrid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+
+  gap: 12px 18px;
+}
+
+.serviceChip {
+  width: 162px;
+  min-height: 51px;
+
+  display: flex;
+  align-items: center;
+
+  gap: 8px;
+
+  padding: 10px 12px;
+
+  background: #eae9f1;
+
+  border: 1.5px solid #1e196a;
+  border-radius: 24px;
+
+  box-shadow: 0 4px 4px rgba(0, 0, 0, 0.25);
+
+  cursor: pointer;
+
+  text-align: left;
+}
+
+.serviceIconWrapper {
+  width: 28px;
+  height: 28px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: #ffffff;
+
+  border-radius: 20px;
+
+  flex-shrink: 0;
+}
+
+.serviceIcon {
+  width: 16px;
+  height: 16px;
+
+  object-fit: contain;
+}
+
+.serviceText {
+  font-family: Inter, sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 100%;
+
+  color: #1e196a;
+}
