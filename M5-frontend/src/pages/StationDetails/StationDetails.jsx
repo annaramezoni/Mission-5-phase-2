@@ -9,6 +9,7 @@ import lpgSwapIcon from "../../../../design-assets/CTRL-Z-dev-assets/icons/servi
 import NavbarTop from "../../sharedComponents/NavbarTop";
 import NavbarBottom from "../../sharedComponents/NavbarBottom";
 import Footer from "../../sharedComponents/Footer";
+import StationMap from "../StationResults/StationMap";
 
 import { useNavigate } from "react-router";
 
@@ -159,10 +160,6 @@ export default function StationDetails() {
     Services Here
 ========================= */}
 
-        {/* =========================
-    Services Here
-========================= */}
-
         <div className={styles.servicesSection}>
           <h2 className={styles.servicesTitle}>Services here</h2>
 
@@ -188,7 +185,18 @@ export default function StationDetails() {
           </div>
         </div>
       </div>{" "}
-      {/* container */}
+      {/*  Location container */}
+      <div className={styles.locationSection}>
+        <h2 className={styles.locationTitle}>Location</h2>
+
+        <div className={styles.locationContent}>
+          <StationMap
+            userLocation={null}
+            onLocationChange={() => {}}
+            distance={5}
+          />
+        </div>
+      </div>
       <Footer />
       <NavbarBottom />
     </>
