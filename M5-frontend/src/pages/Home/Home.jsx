@@ -115,10 +115,8 @@ function MobileHome1() {
         </div>
       </section>
 
-      {/* Wrapper so the footer lines up with the cards on desktop */}
-      <div className={styles.footerWrap}>
-        <Footer />
-      </div>
+      {/* The footer sets its own width (see Footer.module.css) */}
+      <Footer />
     </div>
   );
 }

@@ -48,6 +48,25 @@ import { useEffect, useState } from "react";
   },
 ]; */
 
+const services = [
+  {
+    label: "Car wash",
+    icon: carWashIcon,
+  },
+  {
+    label: "EV charging",
+    icon: evChargingIcon,
+  },
+  {
+    label: "LPG swap",
+    icon: lpgSwapIcon,
+  },
+  {
+    label: "Coffee",
+    icon: coffeeIcon,
+  },
+];
+
 export default function StationDetails() {
   const navigate = useNavigate();
 
@@ -221,8 +240,6 @@ export default function StationDetails() {
 
         {/* =========================
     Services Here
-========================= */}
-
         <div className={styles.servicesSection}>
           <h2 className={styles.servicesTitle}>Services here</h2>
 
