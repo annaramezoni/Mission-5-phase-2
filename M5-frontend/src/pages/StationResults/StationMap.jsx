@@ -64,7 +64,9 @@ export default function StationMap({
   const zoom = ZOOM_BY_DISTANCE[distance] ?? 12;
 
   // Ignore stations with no price for the selected fuel
-  const priced = stations.filter((s) => s.price != null);
+  const priced = stations.filter(
+    (s) => s.price != null && Array.isArray(s.location?.coordinates),
+  );
   const cheapestPrice = priced.length
     ? Math.min(...priced.map((s) => s.price))
     : null;
@@ -129,9 +131,11 @@ export default function StationMap({
           <img src="/icons/locate-me.png" alt="" />
         </button>
       </div>
-      <p className={styles.mapSummary}>
-        {markers.length} stations within {distance} km
-      </p>
+      {searchCenter && (
+        <p className={styles.mapSummary}>
+          {markers.length} stations within {distance} km
+        </p>
+      )}
     </section>
   );
 }

@@ -27,13 +27,14 @@ function timeAgo(date) {
 }
 
 export default function StationResults() {
-  const [selectedFuel, setSelectedFuel] = useState("");
+  const [selectedFuel, setSelectedFuel] = useState("z91");
   const [activeFilters, setActiveFilters] = useState([]);
   const [selectedDistance, setSelectedDistance] = useState("10");
   const [selectedView, setSelectedView] = useState("map");
   const [sortOpen, setSortOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
   const [searchError, setSearchError] = useState("");
+  const [fetchError, setFetchError] = useState("");
   const [stations, setStations] = useState([]);
   const [selectedSort, setSelectedSort] = useState("cheapest");
 
@@ -50,7 +51,7 @@ export default function StationResults() {
 
   function handleGetLocation() {
     if (!navigator.geolocation) {
-      console.error("Geolocation is not supported");
+      setSearchError("Your browser doesn't support location access.");
       return;
     }
 
@@ -61,7 +62,12 @@ export default function StationResults() {
         setSearchCenter({ latitude, longitude });
         setSearchError("");
       },
-      (error) => console.error(error.message),
+      () => {
+        setSearchError(
+          "We couldn't access your location. Try entering it above.",
+        );
+      },
+      { timeout: 10000 },
     );
   }
 
@@ -99,12 +105,13 @@ export default function StationResults() {
     const controller = new AbortController();
 
     async function fetchStations() {
+      setFetchError("");
       try {
         const params = new URLSearchParams({
           latitude: searchCenter.latitude,
           longitude: searchCenter.longitude,
           distance: selectedDistance,
-          fuel: selectedFuel || "z91",
+          fuel: selectedFuel,
           sort: selectedSort,
         });
         if (activeFilters.length)
@@ -113,15 +120,15 @@ export default function StationResults() {
         const result = await fetch(`/api/results?${params}`, {
           signal: controller.signal,
         });
-        if (!result.ok) {
-          console.error("Error fetching stations:", result.statusText);
-          return;
-        }
+        if (!result.ok) throw new Error(result.statusText);
+
         const data = await result.json();
-        setStations(data.stations);
+        setStations(data.stations ?? []);
       } catch (err) {
-        if (err.name !== "AbortError")
-          console.error("Failed to fetch stations:", err);
+        if (err.name === "AbortError") return;
+        console.error("Failed to fetch stations:", err);
+        setStations([]);
+        setFetchError("We couldn't load stations. Please try again.");
       }
     }
 
@@ -179,6 +186,7 @@ export default function StationResults() {
           </button>
         </form>
         {searchError && <p role="alert">{searchError}</p>}
+        {fetchError && <p role="alert">{fetchError}</p>}
 
         {/* ======== FILTER BUTTONS ======== */}
         <div className={styles.buttons}>
@@ -314,6 +322,10 @@ export default function StationResults() {
         </div>
 
         {/* ======== SHOW MAP / LIST ======== */}
+        {!searchCenter && (
+          <p className={styles.emptyState}>Search a location to see stations</p>
+        )}
+
         {selectedView === "map" ? (
           <StationMap
             stations={stations}
@@ -331,12 +343,18 @@ export default function StationResults() {
                     <h2>{station.name}</h2>
                     <p>
                       {station.distanceKm} km ·{" "}
-                      {station.hours.open24_7
+                      {station.hours?.open24_7
                         ? "Open 24/7"
-                        : `Until ${formatClosingTime(station.hours.closesAt)}`}
+                        : station.hours?.closesAt
+                          ? `Until ${formatClosingTime(station.hours.closesAt)}`
+                          : "Hours unavailable"}
                     </p>
                   </div>
-                  <strong>${station.price.toFixed(2)}</strong>
+                  <strong>
+                    {station.price != null
+                      ? `$${station.price.toFixed(2)}`
+                      : "N/A"}
+                  </strong>
                 </li>
               ))}
             </ul>
@@ -352,7 +370,8 @@ export default function StationResults() {
               <img
                 style={{ width: "18px", height: "18px" }}
                 src="/icons/chevron.png"
-                alt="locate me icon"
+                alt=""
+                aria-hidden="true"
               />
             </button>
           </section>
