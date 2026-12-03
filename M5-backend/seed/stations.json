@@ -6,7 +6,7 @@
     "location": { "type": "Point", "coordinates": [172.6511, -43.5321] },
     "hours": { "open24_7": true, "closesAt": null },
     "prices": { "z91": 2.79, "zxPremium": 2.99, "diesel": 1.99 },
-    "services": ["carwash", "coffee", "ev"]
+    "services": ["carwash", "coffee", "ev", "lpg"]
   },
   {
     "name": "Z Station 2",
@@ -15,7 +15,7 @@
     "location": { "type": "Point", "coordinates": [172.6015, -43.5321] },
     "hours": { "open24_7": false, "closesAt": "22:00" },
     "prices": { "z91": 2.81, "zxPremium": 3.01, "diesel": 2.11 },
-    "services": ["carwash"]
+    "services": ["carwash", "lpg"]
   },
   {
     "name": "Z Station 3",
@@ -24,7 +24,7 @@
     "location": { "type": "Point", "coordinates": [172.6362, -43.4953] },
     "hours": { "open24_7": true, "closesAt": null },
     "prices": { "z91": 2.85, "zxPremium": null, "diesel": 2.15 },
-    "services": ["ev"]
+    "services": ["carwash", "ev"]
   },
   {
     "name": "Z Station 4",
@@ -33,220 +33,1932 @@
     "location": { "type": "Point", "coordinates": [172.5581, -43.5321] },
     "hours": { "open24_7": false, "closesAt": "23:00" },
     "prices": { "z91": 2.89, "zxPremium": 3.09, "diesel": 2.19 },
+    "services": ["carwash", "lpg", "coffee"]
+  },
+  {
+    "name": "Z Amberley",
+    "address": "41 Carters Road",
+    "city": "Amberley",
+    "location": { "type": "Point", "coordinates": [172.73007, -43.15049] },
+    "hours": { "open24_7": false, "closesAt": "21:00" },
+    "prices": { "z91": 2.91, "zxPremium": 3.11, "diesel": 2.22 },
+    "services": ["carwash", "coffee"]
+  },
+  {
+    "name": "Z Ashburton",
+    "address": "141 West Street",
+    "city": "Ashburton",
+    "location": { "type": "Point", "coordinates": [171.74519, -43.90481] },
+    "hours": { "open24_7": true, "closesAt": null },
+    "prices": { "z91": 2.89, "zxPremium": 3.09, "diesel": 2.21 },
+    "services": ["ev", "coffee"]
+  },
+  {
+    "name": "Z Airport",
+    "address": "Tom Pearce Drive",
+    "city": "Auckland",
+    "location": { "type": "Point", "coordinates": [174.79724, -36.9993] },
+    "hours": { "open24_7": false, "closesAt": "21:00" },
+    "prices": { "z91": 2.86, "zxPremium": 3.06, "diesel": 2.21 },
+    "services": ["lpg", "coffee"]
+  },
+  {
+    "name": "Z Albany",
+    "address": "21 Oteha Valley Road Extension",
+    "city": "Auckland",
+    "location": { "type": "Point", "coordinates": [174.69814, -36.72527] },
+    "hours": { "open24_7": false, "closesAt": "21:00" },
+    "prices": { "z91": 2.78, "zxPremium": 2.98, "diesel": 2.13 },
+    "services": ["carwash", "ev", "coffee"]
+  },
+  {
+    "name": "Z Avondale",
+    "address": "Ash Street",
+    "city": "Auckland",
+    "location": { "type": "Point", "coordinates": [174.68849, -36.89598] },
+    "hours": { "open24_7": false, "closesAt": "23:00" },
+    "prices": { "z91": 2.69, "zxPremium": null, "diesel": 2.03 },
+    "services": ["carwash", "coffee"]
+  },
+  {
+    "name": "Z Bombay",
+    "address": "Mill Road",
+    "city": "Auckland",
+    "location": { "type": "Point", "coordinates": [174.98352, -37.19198] },
+    "hours": { "open24_7": true, "closesAt": null },
+    "prices": { "z91": 2.66, "zxPremium": 2.86, "diesel": 1.99 },
+    "services": ["lpg", "coffee"]
+  },
+  {
+    "name": "Z Burswood (Cryers Road)",
+    "address": "Cryers Road",
+    "city": "Auckland",
+    "location": { "type": "Point", "coordinates": [174.89676, -36.92976] },
+    "hours": { "open24_7": false, "closesAt": "21:00" },
+    "prices": { "z91": 2.69, "zxPremium": 2.89, "diesel": 1.99 },
+    "services": ["carwash"]
+  },
+  {
+    "name": "Z Burswood (Ti Rakau Drive)",
+    "address": "Ti Rakau Drive",
+    "city": "Auckland",
+    "location": { "type": "Point", "coordinates": [174.89515, -36.92621] },
+    "hours": { "open24_7": true, "closesAt": null },
+    "prices": { "z91": 2.68, "zxPremium": 2.88, "diesel": 1.99 },
+    "services": ["carwash"]
+  },
+  {
+    "name": "Z City Centre (Quay Street)",
+    "address": "Quay Street",
+    "city": "Auckland",
+    "location": { "type": "Point", "coordinates": [174.77352, -36.84468] },
+    "hours": { "open24_7": true, "closesAt": null },
+    "prices": { "z91": 2.71, "zxPremium": 2.91, "diesel": 2.04 },
+    "services": ["coffee"]
+  },
+  {
+    "name": "Z City Centre (Ronayne Street)",
+    "address": "1 Ronayne Street",
+    "city": "Auckland",
+    "location": { "type": "Point", "coordinates": [174.77503, -36.84955] },
+    "hours": { "open24_7": true, "closesAt": null },
+    "prices": { "z91": 2.79, "zxPremium": null, "diesel": 2.09 },
+    "services": ["carwash", "coffee"]
+  },
+  {
+    "name": "Z Clevedon Meadows",
+    "address": "Papakura–Clevedon Road",
+    "city": "Auckland",
+    "location": { "type": "Point", "coordinates": [175.03716, -36.9935] },
+    "hours": { "open24_7": true, "closesAt": null },
+    "prices": { "z91": 2.64, "zxPremium": 2.84, "diesel": 1.98 },
+    "services": ["carwash"]
+  },
+  {
+    "name": "Z Clover Park",
+    "address": "Te Irirangi Drive",
+    "city": "Auckland",
+    "location": { "type": "Point", "coordinates": [174.89755, -36.97741] },
+    "hours": { "open24_7": false, "closesAt": "23:00" },
+    "prices": { "z91": 2.69, "zxPremium": 2.89, "diesel": 2.04 },
+    "services": ["ev", "coffee"]
+  },
+  {
+    "name": "Z East Tāmaki",
+    "address": "68 Highbrook Drive",
+    "city": "Auckland",
+    "location": { "type": "Point", "coordinates": [174.87263, -36.93772] },
+    "hours": { "open24_7": false, "closesAt": "22:00" },
+    "prices": { "z91": 2.88, "zxPremium": 3.08, "diesel": 2.23 },
+    "services": ["ev", "lpg", "coffee"]
+  },
+  {
+    "name": "Z Forrest Hill",
+    "address": "33-35 Taharoto Road",
+    "city": "Auckland",
+    "location": { "type": "Point", "coordinates": [174.75694, -36.78547] },
+    "hours": { "open24_7": true, "closesAt": null },
+    "prices": { "z91": 2.69, "zxPremium": 2.89, "diesel": 2.02 },
     "services": ["carwash", "lpg"]
   },
-  {"name": "Z Amberley", "address": "41 Carters Road", "city": "Amberley", "location": {"type": "Point", "coordinates": [172.73007, -43.15049]}, "hours": {"open24_7": false, "closesAt": "21:00"}, "prices": {"z91": 2.91, "zxPremium": 3.11, "diesel": 2.22}, "services": ["carwash", "coffee"]},
-  {"name": "Z Ashburton", "address": "141 West Street", "city": "Ashburton", "location": {"type": "Point", "coordinates": [171.74519, -43.90481]}, "hours": {"open24_7": true, "closesAt": null}, "prices": {"z91": 2.89, "zxPremium": 3.09, "diesel": 2.21}, "services": ["ev", "coffee"]},
-  {"name": "Z Airport", "address": "Tom Pearce Drive", "city": "Auckland", "location": {"type": "Point", "coordinates": [174.79724, -36.9993]}, "hours": {"open24_7": false, "closesAt": "21:00"}, "prices": {"z91": 2.86, "zxPremium": 3.06, "diesel": 2.21}, "services": ["lpg", "coffee"]},
-  {"name": "Z Albany", "address": "21 Oteha Valley Road Extension", "city": "Auckland", "location": {"type": "Point", "coordinates": [174.69814, -36.72527]}, "hours": {"open24_7": false, "closesAt": "21:00"}, "prices": {"z91": 2.78, "zxPremium": 2.98, "diesel": 2.13}, "services": ["carwash", "ev", "coffee"]},
-  {"name": "Z Avondale", "address": "Ash Street", "city": "Auckland", "location": {"type": "Point", "coordinates": [174.68849, -36.89598]}, "hours": {"open24_7": false, "closesAt": "23:00"}, "prices": {"z91": 2.69, "zxPremium": null, "diesel": 2.03}, "services": ["carwash", "coffee"]},
-  {"name": "Z Bombay", "address": "Mill Road", "city": "Auckland", "location": {"type": "Point", "coordinates": [174.98352, -37.19198]}, "hours": {"open24_7": true, "closesAt": null}, "prices": {"z91": 2.66, "zxPremium": 2.86, "diesel": 1.99}, "services": ["lpg", "coffee"]},
-  {"name": "Z Burswood (Cryers Road)", "address": "Cryers Road", "city": "Auckland", "location": {"type": "Point", "coordinates": [174.89676, -36.92976]}, "hours": {"open24_7": false, "closesAt": "21:00"}, "prices": {"z91": 2.69, "zxPremium": 2.89, "diesel": 1.99}, "services": ["carwash"]},
-  {"name": "Z Burswood (Ti Rakau Drive)", "address": "Ti Rakau Drive", "city": "Auckland", "location": {"type": "Point", "coordinates": [174.89515, -36.92621]}, "hours": {"open24_7": true, "closesAt": null}, "prices": {"z91": 2.68, "zxPremium": 2.88, "diesel": 1.99}, "services": ["carwash"]},
-  {"name": "Z City Centre (Quay Street)", "address": "Quay Street", "city": "Auckland", "location": {"type": "Point", "coordinates": [174.77352, -36.84468]}, "hours": {"open24_7": true, "closesAt": null}, "prices": {"z91": 2.71, "zxPremium": 2.91, "diesel": 2.04}, "services": ["coffee"]},
-  {"name": "Z City Centre (Ronayne Street)", "address": "1 Ronayne Street", "city": "Auckland", "location": {"type": "Point", "coordinates": [174.77503, -36.84955]}, "hours": {"open24_7": true, "closesAt": null}, "prices": {"z91": 2.79, "zxPremium": null, "diesel": 2.09}, "services": ["carwash", "coffee"]},
-  {"name": "Z Clevedon Meadows", "address": "Papakura–Clevedon Road", "city": "Auckland", "location": {"type": "Point", "coordinates": [175.03716, -36.9935]}, "hours": {"open24_7": true, "closesAt": null}, "prices": {"z91": 2.64, "zxPremium": 2.84, "diesel": 1.98}, "services": ["carwash"]},
-  {"name": "Z Clover Park", "address": "Te Irirangi Drive", "city": "Auckland", "location": {"type": "Point", "coordinates": [174.89755, -36.97741]}, "hours": {"open24_7": false, "closesAt": "23:00"}, "prices": {"z91": 2.69, "zxPremium": 2.89, "diesel": 2.04}, "services": ["ev", "coffee"]},
-  {"name": "Z East Tāmaki", "address": "68 Highbrook Drive", "city": "Auckland", "location": {"type": "Point", "coordinates": [174.87263, -36.93772]}, "hours": {"open24_7": false, "closesAt": "22:00"}, "prices": {"z91": 2.88, "zxPremium": 3.08, "diesel": 2.23}, "services": ["ev", "lpg", "coffee"]},
-  {"name": "Z Forrest Hill", "address": "33-35 Taharoto Road", "city": "Auckland", "location": {"type": "Point", "coordinates": [174.75694, -36.78547]}, "hours": {"open24_7": true, "closesAt": null}, "prices": {"z91": 2.69, "zxPremium": 2.89, "diesel": 2.02}, "services": ["carwash", "lpg"]},
-  {"name": "Z Freemans Bay", "address": "Williamson Avenue", "city": "Auckland", "location": {"type": "Point", "coordinates": [174.7474, -36.85862]}, "hours": {"open24_7": true, "closesAt": null}, "prices": {"z91": 2.61, "zxPremium": 2.81, "diesel": 1.94}, "services": ["coffee"]},
-  {"name": "Z Glen Eden", "address": "Great North Road", "city": "Auckland", "location": {"type": "Point", "coordinates": [174.65318, -36.90017]}, "hours": {"open24_7": true, "closesAt": null}, "prices": {"z91": 2.6, "zxPremium": 2.8, "diesel": 1.92}, "services": ["carwash", "coffee"]},
-  {"name": "Z Glen Innes", "address": "222-236 Apirana Avenue", "city": "Auckland", "location": {"type": "Point", "coordinates": [174.85462, -36.87703]}, "hours": {"open24_7": true, "closesAt": null}, "prices": {"z91": 2.72, "zxPremium": 2.92, "diesel": 2.08}, "services": ["lpg", "coffee"]},
-  {"name": "Z Glenpark", "address": "Glenfield Road", "city": "Auckland", "location": {"type": "Point", "coordinates": [174.72426, -36.79423]}, "hours": {"open24_7": false, "closesAt": "21:00"}, "prices": {"z91": 2.65, "zxPremium": 2.85, "diesel": 1.96}, "services": ["carwash", "coffee"]},
-  {"name": "Z Golflands", "address": "Te Irirangi Drive", "city": "Auckland", "location": {"type": "Point", "coordinates": [174.91082, -36.931]}, "hours": {"open24_7": true, "closesAt": null}, "prices": {"z91": 2.7, "zxPremium": 2.9, "diesel": 2.06}, "services": ["coffee"]},
-  {"name": "Z Green Bay", "address": "82 Godley Road", "city": "Auckland", "location": {"type": "Point", "coordinates": [174.67748, -36.93125]}, "hours": {"open24_7": true, "closesAt": null}, "prices": {"z91": 2.75, "zxPremium": 2.95, "diesel": 2.1}, "services": ["carwash", "coffee"]},
-  {"name": "Z Greenlane", "address": "Greenlane", "city": "Auckland", "location": {"type": "Point", "coordinates": [174.79577, -36.89004]}, "hours": {"open24_7": true, "closesAt": null}, "prices": {"z91": 2.95, "zxPremium": 3.15, "diesel": 2.26}, "services": ["carwash", "coffee"]},
-  {"name": "Z Karaka", "address": "5 Harbourside Drive", "city": "Auckland", "location": {"type": "Point", "coordinates": [174.9257, -37.0735]}, "hours": {"open24_7": true, "closesAt": null}, "prices": {"z91": 2.69, "zxPremium": 2.89, "diesel": 2.01}, "services": ["ev", "lpg", "coffee"]},
-  {"name": "Z Kingsway", "address": "Clevedon Road", "city": "Auckland", "location": {"type": "Point", "coordinates": [174.94828, -37.06171]}, "hours": {"open24_7": true, "closesAt": null}, "prices": {"z91": 2.8, "zxPremium": 3.0, "diesel": 2.13}, "services": ["ev"]},
-  {"name": "Z Kumeū Central", "address": "Main Road", "city": "Auckland", "location": {"type": "Point", "coordinates": [174.55267, -36.77427]}, "hours": {"open24_7": false, "closesAt": "22:00"}, "prices": {"z91": 2.64, "zxPremium": 2.84, "diesel": 1.95}, "services": ["carwash", "ev", "coffee"]},
-  {"name": "Z Lakewood Court", "address": "742 Great South Road", "city": "Auckland", "location": {"type": "Point", "coordinates": [174.8861, -36.99512]}, "hours": {"open24_7": false, "closesAt": "22:00"}, "prices": {"z91": 2.67, "zxPremium": 2.87, "diesel": 1.98}, "services": ["ev", "coffee"]},
-  {"name": "Z Manurewa", "address": "1 Alfriston Road", "city": "Auckland", "location": {"type": "Point", "coordinates": [174.89964, -37.02366]}, "hours": {"open24_7": false, "closesAt": "22:00"}, "prices": {"z91": 2.78, "zxPremium": 2.98, "diesel": 2.08}, "services": ["ev", "coffee"]},
-  {"name": "Z Massey North", "address": "Asti Lane", "city": "Auckland", "location": {"type": "Point", "coordinates": [174.60877, -36.82141]}, "hours": {"open24_7": true, "closesAt": null}, "prices": {"z91": 2.93, "zxPremium": 3.13, "diesel": 2.27}, "services": ["coffee"]},
-  {"name": "Z Matakatia Bay", "address": "Whangaparaoa Road", "city": "Auckland", "location": {"type": "Point", "coordinates": [174.76349, -36.63192]}, "hours": {"open24_7": true, "closesAt": null}, "prices": {"z91": 2.81, "zxPremium": 3.01, "diesel": 2.15}, "services": ["carwash", "coffee"]},
-  {"name": "Z Meadowbank", "address": "Kepa Road", "city": "Auckland", "location": {"type": "Point", "coordinates": [174.82311, -36.86135]}, "hours": {"open24_7": true, "closesAt": null}, "prices": {"z91": 2.88, "zxPremium": 3.08, "diesel": 2.2}, "services": ["carwash", "ev", "lpg", "coffee"]},
-  {"name": "Z Milford", "address": "East Coast Road", "city": "Auckland", "location": {"type": "Point", "coordinates": [174.75636, -36.76382]}, "hours": {"open24_7": false, "closesAt": "23:00"}, "prices": {"z91": 2.74, "zxPremium": 2.94, "diesel": 2.07}, "services": ["coffee"]},
-  {"name": "Z Mount Albert", "address": "770-774 New North Road", "city": "Auckland", "location": {"type": "Point", "coordinates": [174.72503, -36.8806]}, "hours": {"open24_7": true, "closesAt": null}, "prices": {"z91": 2.69, "zxPremium": 2.89, "diesel": 2.03}, "services": ["carwash", "coffee"]},
-  {"name": "Z Mount Wellington", "address": "Ellerslie-Panmure Highway", "city": "Auckland", "location": {"type": "Point", "coordinates": [174.82451, -36.89821]}, "hours": {"open24_7": true, "closesAt": null}, "prices": {"z91": 2.95, "zxPremium": 3.15, "diesel": 2.25}, "services": ["carwash", "coffee"]},
-  {"name": "Z New Lynn", "address": "Rata Street", "city": "Auckland", "location": {"type": "Point", "coordinates": [174.68136, -36.90277]}, "hours": {"open24_7": true, "closesAt": null}, "prices": {"z91": 2.69, "zxPremium": null, "diesel": 2.03}, "services": ["carwash", "lpg", "coffee"]},
-  {"name": "Z Northcote", "address": "Northcote Road", "city": "Auckland", "location": {"type": "Point", "coordinates": [174.74727, -36.79235]}, "hours": {"open24_7": false, "closesAt": "23:00"}, "prices": {"z91": 2.62, "zxPremium": 2.82, "diesel": 1.93}, "services": ["coffee"]},
-  {"name": "Z One Tree Hill", "address": "574 Great South Road", "city": "Auckland", "location": {"type": "Point", "coordinates": [174.80033, -36.89505]}, "hours": {"open24_7": true, "closesAt": null}, "prices": {"z91": 2.85, "zxPremium": 3.05, "diesel": 2.19}, "services": ["coffee"]},
-  {"name": "Z Pakuranga", "address": "Fortunes Road", "city": "Auckland", "location": {"type": "Point", "coordinates": [174.89945, -36.9001]}, "hours": {"open24_7": false, "closesAt": "21:00"}, "prices": {"z91": 2.82, "zxPremium": 3.02, "diesel": 2.15}, "services": ["coffee"]},
-  {"name": "Z Papakura North", "address": "Tironui Road", "city": "Auckland", "location": {"type": "Point", "coordinates": [174.92997, -37.05065]}, "hours": {"open24_7": true, "closesAt": null}, "prices": {"z91": 2.89, "zxPremium": 3.09, "diesel": 2.22}, "services": ["carwash", "lpg", "coffee"]},
-  {"name": "Z Point Chevalier", "address": "Great North Road", "city": "Auckland", "location": {"type": "Point", "coordinates": [174.71278, -36.86915]}, "hours": {"open24_7": false, "closesAt": "23:00"}, "prices": {"z91": 2.74, "zxPremium": 2.94, "diesel": 2.09}, "services": ["carwash", "lpg", "coffee"]},
-  {"name": "Z Pukekohe", "address": "11 Stadium Drive", "city": "Auckland", "location": {"type": "Point", "coordinates": [174.90846, -37.1999]}, "hours": {"open24_7": true, "closesAt": null}, "prices": {"z91": 2.94, "zxPremium": 3.14, "diesel": 2.26}, "services": ["coffee"]},
-  {"name": "Z Richmond Quarry", "address": "Mount Wellington Highway", "city": "Auckland", "location": {"type": "Point", "coordinates": [174.84194, -36.92492]}, "hours": {"open24_7": false, "closesAt": "22:00"}, "prices": {"z91": 2.87, "zxPremium": 3.07, "diesel": 2.22}, "services": ["coffee"]},
-  {"name": "Z Roscommon Road", "address": "Roscommon Road", "city": "Auckland", "location": {"type": "Point", "coordinates": [174.85336, -37.00364]}, "hours": {"open24_7": true, "closesAt": null}, "prices": {"z91": 2.89, "zxPremium": 3.09, "diesel": 2.21}, "services": []},
-  {"name": "Z Royal Oak", "address": "Mount Albert Road", "city": "Auckland", "location": {"type": "Point", "coordinates": [174.77376, -36.91121]}, "hours": {"open24_7": true, "closesAt": null}, "prices": {"z91": 2.93, "zxPremium": 3.13, "diesel": 2.28}, "services": []},
-  {"name": "Z Sandringham", "address": "Balmoral Road", "city": "Auckland", "location": {"type": "Point", "coordinates": [174.73895, -36.88493]}, "hours": {"open24_7": true, "closesAt": null}, "prices": {"z91": 2.59, "zxPremium": 2.79, "diesel": 1.92}, "services": ["ev", "lpg", "coffee"]},
-  {"name": "Z Silverdale", "address": "2 Alberto Lane", "city": "Auckland", "location": {"type": "Point", "coordinates": [174.66813, -36.62339]}, "hours": {"open24_7": true, "closesAt": null}, "prices": {"z91": 2.78, "zxPremium": 2.98, "diesel": 2.13}, "services": ["ev", "coffee"]},
-  {"name": "Z Stanmore Bay", "address": "Whangaparaoa Road", "city": "Auckland", "location": {"type": "Point", "coordinates": [174.73926, -36.63441]}, "hours": {"open24_7": false, "closesAt": "21:00"}, "prices": {"z91": 2.79, "zxPremium": null, "diesel": 2.14}, "services": ["coffee"]},
-  {"name": "Z Sunnyvale (Bruce McLaren Road)", "address": "Bruce McLaren Road", "city": "Auckland", "location": {"type": "Point", "coordinates": [174.62909, -36.89307]}, "hours": {"open24_7": false, "closesAt": "21:00"}, "prices": {"z91": 2.67, "zxPremium": 2.87, "diesel": 1.99}, "services": ["ev", "lpg", "coffee"]},
-  {"name": "Z Sunnyvale (Henderson Valley Road)", "address": "Henderson Valley Road", "city": "Auckland", "location": {"type": "Point", "coordinates": [174.62299, -36.89173]}, "hours": {"open24_7": false, "closesAt": "21:00"}, "prices": {"z91": 2.79, "zxPremium": 2.99, "diesel": 2.12}, "services": ["coffee"]},
-  {"name": "Z Takanini", "address": "Great South Road", "city": "Auckland", "location": {"type": "Point", "coordinates": [174.92007, -37.0435]}, "hours": {"open24_7": true, "closesAt": null}, "prices": {"z91": 2.72, "zxPremium": 2.92, "diesel": 2.08}, "services": ["coffee"]},
-  {"name": "Z Te Atatū Peninsula", "address": "Te Atatū Road", "city": "Auckland", "location": {"type": "Point", "coordinates": [174.65068, -36.8521]}, "hours": {"open24_7": true, "closesAt": null}, "prices": {"z91": 2.59, "zxPremium": 2.79, "diesel": 1.94}, "services": ["carwash"]},
-  {"name": "Z Truck Stop Penrose", "address": "Sylvia Park Road", "city": "Auckland", "location": {"type": "Point", "coordinates": [174.83628, -36.92386]}, "hours": {"open24_7": true, "closesAt": null}, "prices": {"z91": null, "zxPremium": null, "diesel": 2.04}, "services": []},
-  {"name": "Z Truck Stop Silverdale", "address": "Foundry Road", "city": "Auckland", "location": {"type": "Point", "coordinates": [174.68418, -36.62233]}, "hours": {"open24_7": true, "closesAt": null}, "prices": {"z91": null, "zxPremium": null, "diesel": 2.02}, "services": []},
-  {"name": "Z U-GO Mairangi Bay", "address": "413 Beach Road", "city": "Auckland", "location": {"type": "Point", "coordinates": [174.75377, -36.73897]}, "hours": {"open24_7": true, "closesAt": null}, "prices": {"z91": 2.89, "zxPremium": 3.09, "diesel": 2.21}, "services": ["coffee"]},
-  {"name": "Z U-GO Mount Wellington", "address": "Lunn Avenue", "city": "Auckland", "location": {"type": "Point", "coordinates": [174.84075, -36.89627]}, "hours": {"open24_7": true, "closesAt": null}, "prices": {"z91": 2.67, "zxPremium": null, "diesel": 2.02}, "services": ["carwash", "ev", "coffee"]},
-  {"name": "Z U-GO Onehunga", "address": "Neilson Street", "city": "Auckland", "location": {"type": "Point", "coordinates": [174.79445, -36.92644]}, "hours": {"open24_7": true, "closesAt": null}, "prices": {"z91": 2.88, "zxPremium": 3.08, "diesel": 2.22}, "services": ["ev", "lpg"]},
-  {"name": "Z U-GO Rosedale", "address": "Greville Road", "city": "Auckland", "location": {"type": "Point", "coordinates": [174.72401, -36.73003]}, "hours": {"open24_7": true, "closesAt": null}, "prices": {"z91": 2.93, "zxPremium": 3.13, "diesel": 2.29}, "services": ["lpg"]},
-  {"name": "Z Waiake", "address": "East Coast Road", "city": "Auckland", "location": {"type": "Point", "coordinates": [174.72823, -36.70994]}, "hours": {"open24_7": false, "closesAt": "21:00"}, "prices": {"z91": 2.93, "zxPremium": 3.13, "diesel": 2.25}, "services": ["carwash", "lpg", "coffee"]},
-  {"name": "Z Waiuku", "address": "16 Kitchener Road", "city": "Auckland", "location": {"type": "Point", "coordinates": [174.73258, -37.24891]}, "hours": {"open24_7": true, "closesAt": null}, "prices": {"z91": 2.75, "zxPremium": 2.95, "diesel": 2.05}, "services": ["lpg", "coffee"]},
-  {"name": "Z Warkworth", "address": "1 Hudson Road", "city": "Auckland", "location": {"type": "Point", "coordinates": [174.65117, -36.39257]}, "hours": {"open24_7": true, "closesAt": null}, "prices": {"z91": 2.92, "zxPremium": 3.12, "diesel": 2.23}, "services": ["coffee"]},
-  {"name": "Z Windsor Park", "address": "Constellation Drive", "city": "Auckland", "location": {"type": "Point", "coordinates": [174.73172, -36.7483]}, "hours": {"open24_7": false, "closesAt": "21:00"}, "prices": {"z91": 2.92, "zxPremium": 3.12, "diesel": 2.27}, "services": ["ev", "coffee"]},
-  {"name": "Z Wiri", "address": "Roscommon Road", "city": "Auckland", "location": {"type": "Point", "coordinates": [174.86202, -37.0178]}, "hours": {"open24_7": false, "closesAt": "21:00"}, "prices": {"z91": 2.87, "zxPremium": null, "diesel": 2.21}, "services": ["carwash", "ev", "lpg", "coffee"]},
-  {"name": "Z Wiri Station Road", "address": "83 Wiri Station Road", "city": "Auckland", "location": {"type": "Point", "coordinates": [174.87127, -36.99954]}, "hours": {"open24_7": false, "closesAt": "21:00"}, "prices": {"z91": 2.74, "zxPremium": 2.94, "diesel": 2.08}, "services": ["coffee"]},
-  {"name": "Z Ōtara (East Tāmaki Road)", "address": "East Tāmaki Road", "city": "Auckland", "location": {"type": "Point", "coordinates": [174.86313, -36.96666]}, "hours": {"open24_7": false, "closesAt": "23:00"}, "prices": {"z91": 2.65, "zxPremium": 2.85, "diesel": 1.98}, "services": ["carwash", "ev", "lpg"]},
-  {"name": "Z Ōtara (Ormiston Road)", "address": "Ormiston Road", "city": "Auckland", "location": {"type": "Point", "coordinates": [174.89098, -36.96138]}, "hours": {"open24_7": true, "closesAt": null}, "prices": {"z91": 2.88, "zxPremium": 3.08, "diesel": 2.23}, "services": ["carwash", "lpg", "coffee"]},
-  {"name": "Z Ōtāhuhu", "address": "Princes Street", "city": "Auckland", "location": {"type": "Point", "coordinates": [174.84328, -36.94097]}, "hours": {"open24_7": false, "closesAt": "21:00"}, "prices": {"z91": 2.95, "zxPremium": 3.15, "diesel": 2.3}, "services": ["carwash", "lpg", "coffee"]},
-  {"name": "Z Balclutha", "address": "High Street", "city": "Balclutha", "location": {"type": "Point", "coordinates": [169.73128, -46.24139]}, "hours": {"open24_7": false, "closesAt": "21:00"}, "prices": {"z91": 2.87, "zxPremium": 3.07, "diesel": 2.23}, "services": ["ev", "coffee"]},
-  {"name": "Z Mayfield", "address": "68 Grove Road", "city": "Blenheim", "location": {"type": "Point", "coordinates": [173.96096, -41.50307]}, "hours": {"open24_7": true, "closesAt": null}, "prices": {"z91": 2.76, "zxPremium": 2.96, "diesel": 2.07}, "services": ["lpg", "coffee"]},
-  {"name": "Z Redwoodtown", "address": "225 Scott Street", "city": "Blenheim", "location": {"type": "Point", "coordinates": [173.95833, -41.52975]}, "hours": {"open24_7": false, "closesAt": "21:00"}, "prices": {"z91": 2.67, "zxPremium": 2.87, "diesel": 1.98}, "services": ["lpg"]},
-  {"name": "Z Yelverton", "address": "165 Middle Renwick Road", "city": "Blenheim", "location": {"type": "Point", "coordinates": [173.9302, -41.5096]}, "hours": {"open24_7": true, "closesAt": null}, "prices": {"z91": 2.6, "zxPremium": null, "diesel": 1.96}, "services": ["carwash", "ev"]},
-  {"name": "Z Hautapu", "address": "167 Victoria Road", "city": "Cambridge", "location": {"type": "Point", "coordinates": [175.45675, -37.86698]}, "hours": {"open24_7": true, "closesAt": null}, "prices": {"z91": 2.63, "zxPremium": 2.83, "diesel": 1.94}, "services": ["carwash"]},
-  {"name": "Z Leamington", "address": "81 Victoria Street", "city": "Cambridge", "location": {"type": "Point", "coordinates": [175.46696, -37.89144]}, "hours": {"open24_7": false, "closesAt": "20:00"}, "prices": {"z91": 2.84, "zxPremium": 3.04, "diesel": 2.16}, "services": ["carwash", "ev", "lpg"]},
-  {"name": "Z Addington (Lincoln Road)", "address": "250 Lincoln Road", "city": "Christchurch", "location": {"type": "Point", "coordinates": [172.60858, -43.54582]}, "hours": {"open24_7": true, "closesAt": null}, "prices": {"z91": 2.69, "zxPremium": 2.89, "diesel": 2.01}, "services": ["lpg", "coffee"]},
-  {"name": "Z Addington (Moorhouse Avenue)", "address": "40 Moorhouse Avenue", "city": "Christchurch", "location": {"type": "Point", "coordinates": [172.62215, -43.54041]}, "hours": {"open24_7": true, "closesAt": null}, "prices": {"z91": 2.63, "zxPremium": 2.83, "diesel": 1.94}, "services": ["carwash", "ev"]},
-  {"name": "Z Belfast", "address": "Main North Road", "city": "Christchurch", "location": {"type": "Point", "coordinates": [172.62774, -43.45172]}, "hours": {"open24_7": true, "closesAt": null}, "prices": {"z91": 2.88, "zxPremium": 3.08, "diesel": 2.23}, "services": ["lpg", "coffee"]},
-  {"name": "Z Bishopdale", "address": "210 Harewood Road", "city": "Christchurch", "location": {"type": "Point", "coordinates": [172.59304, -43.48981]}, "hours": {"open24_7": true, "closesAt": null}, "prices": {"z91": 2.8, "zxPremium": 3.0, "diesel": 2.12}, "services": ["carwash", "coffee"]},
-  {"name": "Z Cashmere", "address": "23 Colombo Street", "city": "Christchurch", "location": {"type": "Point", "coordinates": [172.63654, -43.56537]}, "hours": {"open24_7": false, "closesAt": "24:00"}, "prices": {"z91": 2.85, "zxPremium": 3.05, "diesel": 2.2}, "services": ["lpg", "coffee"]},
-  {"name": "Z Curletts Road", "address": "68 Curletts Road", "city": "Christchurch", "location": {"type": "Point", "coordinates": [172.56784, -43.5385]}, "hours": {"open24_7": true, "closesAt": null}, "prices": {"z91": 2.8, "zxPremium": 3.0, "diesel": 2.14}, "services": ["ev", "lpg"]},
-  {"name": "Z Harewood", "address": "Sawyers Arms Road", "city": "Christchurch", "location": {"type": "Point", "coordinates": [172.57029, -43.47104]}, "hours": {"open24_7": true, "closesAt": null}, "prices": {"z91": 2.79, "zxPremium": 2.99, "diesel": 2.14}, "services": ["carwash", "ev", "coffee"]},
-  {"name": "Z Hei Hei", "address": "Carmen Road", "city": "Christchurch", "location": {"type": "Point", "coordinates": [172.52865, -43.53815]}, "hours": {"open24_7": true, "closesAt": null}, "prices": {"z91": 2.62, "zxPremium": 2.82, "diesel": 1.93}, "services": ["lpg", "coffee"]},
-  {"name": "Z Hornby Truck Stop (Carmen Road)", "address": "Carmen Road", "city": "Christchurch", "location": {"type": "Point", "coordinates": [172.52935, -43.53667]}, "hours": {"open24_7": true, "closesAt": null}, "prices": {"z91": null, "zxPremium": null, "diesel": 2.25}, "services": []},
-  {"name": "Z Hornby Truck Stop (Edmonton Road)", "address": "17 Edmonton Road", "city": "Christchurch", "location": {"type": "Point", "coordinates": [172.51754, -43.55477]}, "hours": {"open24_7": true, "closesAt": null}, "prices": {"z91": null, "zxPremium": null, "diesel": 2.24}, "services": []},
-  {"name": "Z Linwood", "address": "Linwood Avenue", "city": "Christchurch", "location": {"type": "Point", "coordinates": [172.67134, -43.53274]}, "hours": {"open24_7": true, "closesAt": null}, "prices": {"z91": 2.72, "zxPremium": 2.92, "diesel": 2.07}, "services": ["carwash"]},
-  {"name": "Z Merivale", "address": "1 Papanui Road", "city": "Christchurch", "location": {"type": "Point", "coordinates": [172.627, -43.52001]}, "hours": {"open24_7": true, "closesAt": null}, "prices": {"z91": 2.71, "zxPremium": 2.91, "diesel": 2.01}, "services": ["carwash", "ev", "lpg", "coffee"]},
-  {"name": "Z Russley", "address": "2 Russley Road", "city": "Christchurch", "location": {"type": "Point", "coordinates": [172.53478, -43.51999]}, "hours": {"open24_7": true, "closesAt": null}, "prices": {"z91": 2.64, "zxPremium": null, "diesel": 1.96}, "services": ["carwash", "coffee"]},
-  {"name": "Z Shirley", "address": "7 Marshland Road", "city": "Christchurch", "location": {"type": "Point", "coordinates": [172.66246, -43.50763]}, "hours": {"open24_7": false, "closesAt": "23:00"}, "prices": {"z91": 2.92, "zxPremium": 3.12, "diesel": 2.23}, "services": ["carwash"]},
-  {"name": "Z Spreydon", "address": "253 Barrington Street", "city": "Christchurch", "location": {"type": "Point", "coordinates": [172.61857, -43.55731]}, "hours": {"open24_7": false, "closesAt": "00:00"}, "prices": {"z91": 2.88, "zxPremium": 3.08, "diesel": 2.21}, "services": ["carwash", "coffee"]},
-  {"name": "Z Strowan", "address": "52 Strowan Road", "city": "Christchurch", "location": {"type": "Point", "coordinates": [172.60763, -43.51054]}, "hours": {"open24_7": false, "closesAt": "23:00"}, "prices": {"z91": 2.78, "zxPremium": 2.98, "diesel": 2.09}, "services": ["coffee"]},
-  {"name": "Z Templeton", "address": "720 Main South Road", "city": "Christchurch", "location": {"type": "Point", "coordinates": [172.48825, -43.5495]}, "hours": {"open24_7": false, "closesAt": "23:00"}, "prices": {"z91": 2.95, "zxPremium": 3.15, "diesel": 2.25}, "services": ["carwash"]},
-  {"name": "Z Waltham", "address": "495 Brougham Street", "city": "Christchurch", "location": {"type": "Point", "coordinates": [172.65724, -43.5482]}, "hours": {"open24_7": true, "closesAt": null}, "prices": {"z91": 2.81, "zxPremium": null, "diesel": 2.16}, "services": ["coffee"]},
-  {"name": "Z Woolston (Ferry Road) 1", "address": "417 Ferry Road", "city": "Christchurch", "location": {"type": "Point", "coordinates": [172.6681, -43.54336]}, "hours": {"open24_7": true, "closesAt": null}, "prices": {"z91": 2.64, "zxPremium": null, "diesel": 1.94}, "services": ["carwash", "lpg", "coffee"]},
-  {"name": "Z Woolston (Ferry Road) 2", "address": "417 Ferry Road", "city": "Christchurch", "location": {"type": "Point", "coordinates": [172.66807, -43.54333]}, "hours": {"open24_7": true, "closesAt": null}, "prices": {"z91": 2.74, "zxPremium": 2.94, "diesel": 2.05}, "services": ["carwash", "lpg", "coffee"]},
-  {"name": "Z Coopers Beach", "address": "State Highway 10", "city": "Coopers Beach", "location": {"type": "Point", "coordinates": [173.46559, -34.99592]}, "hours": {"open24_7": false, "closesAt": "22:00"}, "prices": {"z91": 2.69, "zxPremium": 2.89, "diesel": 2.04}, "services": ["carwash", "coffee"]},
-  {"name": "Z Cromwell Community (McNulty Road)", "address": "McNulty Road", "city": "Cromwell", "location": {"type": "Point", "coordinates": [169.17547, -45.04734]}, "hours": {"open24_7": true, "closesAt": null}, "prices": {"z91": 2.67, "zxPremium": 2.87, "diesel": 1.97}, "services": []},
-  {"name": "Z Cromwell Community (Murray Terrace)", "address": "Murray Terrace", "city": "Cromwell", "location": {"type": "Point", "coordinates": [169.19885, -45.03651]}, "hours": {"open24_7": true, "closesAt": null}, "prices": {"z91": 2.86, "zxPremium": 3.06, "diesel": 2.2}, "services": ["coffee"]},
-  {"name": "Z Aviation - Dargaville", "address": "Hoanga Road", "city": "Dargaville", "location": {"type": "Point", "coordinates": [173.89422, -35.9397]}, "hours": {"open24_7": false, "closesAt": "22:00"}, "prices": {"z91": 2.9, "zxPremium": 3.1, "diesel": 2.24}, "services": ["carwash", "lpg", "coffee"]},
-  {"name": "Z Green Island", "address": "Main South Road", "city": "Dunedin", "location": {"type": "Point", "coordinates": [170.4315, -45.90133]}, "hours": {"open24_7": false, "closesAt": "21:00"}, "prices": {"z91": 2.69, "zxPremium": 2.89, "diesel": 2.02}, "services": ["coffee"]},
-  {"name": "Z Kaikorai Valley", "address": "248 Kaikorai Valley Road", "city": "Dunedin", "location": {"type": "Point", "coordinates": [170.47209, -45.87252]}, "hours": {"open24_7": true, "closesAt": null}, "prices": {"z91": 2.75, "zxPremium": 2.95, "diesel": 2.07}, "services": ["carwash", "lpg", "coffee"]},
-  {"name": "Z South Dunedin", "address": "351 Andersons Bay Road", "city": "Dunedin", "location": {"type": "Point", "coordinates": [170.50314, -45.89282]}, "hours": {"open24_7": false, "closesAt": "23:00"}, "prices": {"z91": 2.66, "zxPremium": 2.86, "diesel": 1.97}, "services": ["carwash", "coffee"]},
-  {"name": "Z Truck Stop Dunedin Central", "address": "61 Cumberland Street", "city": "Dunedin", "location": {"type": "Point", "coordinates": [170.50102, -45.88408]}, "hours": {"open24_7": true, "closesAt": null}, "prices": {"z91": null, "zxPremium": null, "diesel": 2.26}, "services": []},
-  {"name": "Z Edgecumbe", "address": "Bridge Street", "city": "Edgecumbe", "location": {"type": "Point", "coordinates": [176.82725, -37.97583]}, "hours": {"open24_7": true, "closesAt": null}, "prices": {"z91": 2.88, "zxPremium": null, "diesel": 2.21}, "services": []},
-  {"name": "Z Geraldine", "address": "44 Waihi Terrace", "city": "Geraldine", "location": {"type": "Point", "coordinates": [171.24243, -44.09]}, "hours": {"open24_7": false, "closesAt": "22:00"}, "prices": {"z91": 2.81, "zxPremium": 3.01, "diesel": 2.16}, "services": ["carwash", "ev", "coffee"]},
-  {"name": "Z Whataupoko", "address": "Cobden Street", "city": "Gisborne", "location": {"type": "Point", "coordinates": [178.02083, -38.66309]}, "hours": {"open24_7": false, "closesAt": "23:00"}, "prices": {"z91": 2.64, "zxPremium": 2.84, "diesel": 1.96}, "services": ["coffee"]},
-  {"name": "Z Greymouth", "address": "Whall Street", "city": "Greymouth", "location": {"type": "Point", "coordinates": [171.21257, -42.44943]}, "hours": {"open24_7": true, "closesAt": null}, "prices": {"z91": 2.6, "zxPremium": 2.8, "diesel": 1.91}, "services": ["carwash", "coffee"]},
-  {"name": "Z Dinsdale", "address": "Whatawhata Road", "city": "Hamilton", "location": {"type": "Point", "coordinates": [175.2473, -37.79515]}, "hours": {"open24_7": false, "closesAt": "23:00"}, "prices": {"z91": 2.82, "zxPremium": 3.02, "diesel": 2.16}, "services": []},
-  {"name": "Z Eastside", "address": "116 Grey Street", "city": "Hamilton", "location": {"type": "Point", "coordinates": [175.29672, -37.79923]}, "hours": {"open24_7": true, "closesAt": null}, "prices": {"z91": 2.67, "zxPremium": 2.87, "diesel": 1.98}, "services": ["carwash", "lpg", "coffee"]},
-  {"name": "Z Five Cross Roads", "address": "243 Peachgrove Road", "city": "Hamilton", "location": {"type": "Point", "coordinates": [175.29298, -37.77253]}, "hours": {"open24_7": true, "closesAt": null}, "prices": {"z91": 2.64, "zxPremium": 2.84, "diesel": 1.94}, "services": ["lpg", "coffee"]},
-  {"name": "Z Frankton (Lincoln Street)", "address": "Lincoln Street", "city": "Hamilton", "location": {"type": "Point", "coordinates": [175.25573, -37.78625]}, "hours": {"open24_7": true, "closesAt": null}, "prices": {"z91": 2.88, "zxPremium": 3.08, "diesel": 2.18}, "services": ["carwash", "lpg", "coffee"]},
-  {"name": "Z Hamilton truck stop", "address": "33 Lincoln Street", "city": "Hamilton", "location": {"type": "Point", "coordinates": [175.25525, -37.78566]}, "hours": {"open24_7": true, "closesAt": null}, "prices": {"z91": 2.83, "zxPremium": 3.03, "diesel": 2.16}, "services": ["carwash"]},
-  {"name": "Z Pukete", "address": "Te Rapa Road", "city": "Hamilton", "location": {"type": "Point", "coordinates": [175.24104, -37.75232]}, "hours": {"open24_7": true, "closesAt": null}, "prices": {"z91": 2.59, "zxPremium": 2.79, "diesel": 1.93}, "services": ["carwash", "coffee"]},
-  {"name": "Z Rotokauri", "address": "387 Wairere Drive", "city": "Hamilton", "location": {"type": "Point", "coordinates": [175.23068, -37.75411]}, "hours": {"open24_7": false, "closesAt": "22:00"}, "prices": {"z91": 2.93, "zxPremium": 3.13, "diesel": 2.24}, "services": ["coffee"]},
-  {"name": "Z Tuhikaramea", "address": "124-126 Kahikatea Drive", "city": "Hamilton", "location": {"type": "Point", "coordinates": [175.2711, -37.80766]}, "hours": {"open24_7": true, "closesAt": null}, "prices": {"z91": 2.83, "zxPremium": 3.03, "diesel": 2.17}, "services": ["lpg"]},
-  {"name": "Z Whitiora", "address": "Willoughby Street", "city": "Hamilton", "location": {"type": "Point", "coordinates": [175.27106, -37.78053]}, "hours": {"open24_7": false, "closesAt": "23:00"}, "prices": {"z91": 2.86, "zxPremium": 3.06, "diesel": 2.19}, "services": ["ev"]},
-  {"name": "Z Hastings Truckstop", "address": "Francis Hicks Avenue", "city": "Hastings", "location": {"type": "Point", "coordinates": [176.82623, -39.63422]}, "hours": {"open24_7": true, "closesAt": null}, "prices": {"z91": null, "zxPremium": null, "diesel": 2.16}, "services": []},
-  {"name": "Z Mayfair", "address": "Karamu Road North", "city": "Hastings", "location": {"type": "Point", "coordinates": [176.85604, -39.63663]}, "hours": {"open24_7": true, "closesAt": null}, "prices": {"z91": 2.81, "zxPremium": 3.01, "diesel": 2.14}, "services": ["carwash", "ev", "lpg", "coffee"]},
-  {"name": "Z Parkvale", "address": "701 Heretaunga Street East", "city": "Hastings", "location": {"type": "Point", "coordinates": [176.84919, -39.64799]}, "hours": {"open24_7": true, "closesAt": null}, "prices": {"z91": 2.71, "zxPremium": null, "diesel": 2.05}, "services": ["carwash", "coffee"]},
-  {"name": "Z Saint Leonards", "address": "Heretaunga Street West", "city": "Hastings", "location": {"type": "Point", "coordinates": [176.83829, -39.63773]}, "hours": {"open24_7": false, "closesAt": "22:00"}, "prices": {"z91": 2.79, "zxPremium": 2.99, "diesel": 2.11}, "services": ["carwash", "lpg", "coffee"]},
-  {"name": "Z Bull Hill", "address": "Havelock Road", "city": "Havelock North", "location": {"type": "Point", "coordinates": [176.87645, -39.66902]}, "hours": {"open24_7": false, "closesAt": "21:00"}, "prices": {"z91": 2.79, "zxPremium": 2.99, "diesel": 2.12}, "services": ["carwash"]},
-  {"name": "Z Huntly", "address": "Great South Road", "city": "Huntly", "location": {"type": "Point", "coordinates": [175.15836, -37.56752]}, "hours": {"open24_7": false, "closesAt": "21:00"}, "prices": {"z91": 2.7, "zxPremium": 2.9, "diesel": 2.05}, "services": ["lpg", "coffee"]},
-  {"name": "Z Hāwera", "address": "South Road", "city": "Hāwera", "location": {"type": "Point", "coordinates": [174.28156, -39.59385]}, "hours": {"open24_7": false, "closesAt": "23:00"}, "prices": {"z91": 2.79, "zxPremium": 2.99, "diesel": 2.11}, "services": []},
-  {"name": "Z Inglewood", "address": "47 Rata Street", "city": "Inglewood", "location": {"type": "Point", "coordinates": [174.2054, -39.15601]}, "hours": {"open24_7": true, "closesAt": null}, "prices": {"z91": 2.92, "zxPremium": 3.12, "diesel": 2.23}, "services": ["carwash"]},
-  {"name": "Z Dee Street", "address": "Dee Street", "city": "Invercargill", "location": {"type": "Point", "coordinates": [168.34692, -46.40511]}, "hours": {"open24_7": false, "closesAt": "22:00"}, "prices": {"z91": 2.64, "zxPremium": 2.84, "diesel": 1.99}, "services": ["lpg", "coffee"]},
-  {"name": "Z Gladstone", "address": "Lewis Street", "city": "Invercargill", "location": {"type": "Point", "coordinates": [168.34758, -46.39317]}, "hours": {"open24_7": false, "closesAt": "21:00"}, "prices": {"z91": 2.92, "zxPremium": 3.12, "diesel": 2.27}, "services": ["carwash", "lpg", "coffee"]},
-  {"name": "Z Kaikohe", "address": "Broadway", "city": "Kaikohe", "location": {"type": "Point", "coordinates": [173.80355, -35.40603]}, "hours": {"open24_7": true, "closesAt": null}, "prices": {"z91": 2.64, "zxPremium": 2.84, "diesel": 1.97}, "services": ["ev"]},
-  {"name": "Z Kaikōura", "address": "100 Beach Road", "city": "Kaikōura", "location": {"type": "Point", "coordinates": [173.67939, -42.39092]}, "hours": {"open24_7": false, "closesAt": "22:00"}, "prices": {"z91": 2.86, "zxPremium": 3.06, "diesel": 2.17}, "services": ["ev", "coffee"]},
-  {"name": "Z Kaitāia", "address": "Commerce Street", "city": "Kaitāia", "location": {"type": "Point", "coordinates": [173.26248, -35.1126]}, "hours": {"open24_7": false, "closesAt": "23:00"}, "prices": {"z91": 2.93, "zxPremium": 3.13, "diesel": 2.28}, "services": ["coffee"]},
-  {"name": "Z Kawerau", "address": "6 Islington Street", "city": "Kawerau", "location": {"type": "Point", "coordinates": [176.702, -38.08495]}, "hours": {"open24_7": false, "closesAt": "23:00"}, "prices": {"z91": 2.75, "zxPremium": 2.95, "diesel": 2.11}, "services": ["ev"]},
-  {"name": "Z Levin (Coventry Street)", "address": "Coventry Street", "city": "Levin", "location": {"type": "Point", "coordinates": [175.27129, -40.635]}, "hours": {"open24_7": true, "closesAt": null}, "prices": {"z91": 2.62, "zxPremium": 2.82, "diesel": 1.94}, "services": ["carwash"]},
-  {"name": "Z Levin (Oxford Street)", "address": "Oxford Street", "city": "Levin", "location": {"type": "Point", "coordinates": [175.27639, -40.63195]}, "hours": {"open24_7": true, "closesAt": null}, "prices": {"z91": 2.65, "zxPremium": 2.85, "diesel": 1.96}, "services": ["carwash", "lpg"]},
-  {"name": "Z - Petone", "address": "60 Hutt Road", "city": "Lower Hutt", "location": {"type": "Point", "coordinates": [174.86881, -41.22283]}, "hours": {"open24_7": false, "closesAt": "22:00"}, "prices": {"z91": 2.7, "zxPremium": null, "diesel": 2.04}, "services": ["carwash", "coffee"]},
-  {"name": "Z Alicetown", "address": "453 Hutt Road", "city": "Lower Hutt", "location": {"type": "Point", "coordinates": [174.88727, -41.21419]}, "hours": {"open24_7": false, "closesAt": "22:00"}, "prices": {"z91": 2.69, "zxPremium": 2.89, "diesel": 2.03}, "services": ["lpg", "coffee"]},
-  {"name": "Z Gracefield", "address": "Seaview Road", "city": "Lower Hutt", "location": {"type": "Point", "coordinates": [174.90611, -41.23626]}, "hours": {"open24_7": false, "closesAt": "23:00"}, "prices": {"z91": 2.85, "zxPremium": 3.05, "diesel": 2.17}, "services": ["carwash", "lpg", "coffee"]},
-  {"name": "Z High Street", "address": "834 High Street", "city": "Lower Hutt", "location": {"type": "Point", "coordinates": [174.93736, -41.19789]}, "hours": {"open24_7": false, "closesAt": "21:00"}, "prices": {"z91": 2.78, "zxPremium": 2.98, "diesel": 2.13}, "services": []},
-  {"name": "Z Lower Hutt Central", "address": "549 High Street", "city": "Lower Hutt", "location": {"type": "Point", "coordinates": [174.91418, -41.20403]}, "hours": {"open24_7": false, "closesAt": "22:00"}, "prices": {"z91": 2.63, "zxPremium": 2.83, "diesel": 1.99}, "services": ["coffee"]},
-  {"name": "Z Seaview Diesel", "address": "Barnes Street", "city": "Lower Hutt", "location": {"type": "Point", "coordinates": [174.90859, -41.24287]}, "hours": {"open24_7": false, "closesAt": "22:00"}, "prices": {"z91": 2.91, "zxPremium": 3.11, "diesel": 2.26}, "services": ["ev", "lpg", "coffee"]},
-  {"name": "Z Marton", "address": "Broadway", "city": "Marton", "location": {"type": "Point", "coordinates": [175.37899, -40.06526]}, "hours": {"open24_7": true, "closesAt": null}, "prices": {"z91": 2.63, "zxPremium": 2.83, "diesel": 1.97}, "services": ["carwash", "lpg", "coffee"]},
-  {"name": "Z Lansdowne", "address": "Chapel Street", "city": "Masterton", "location": {"type": "Point", "coordinates": [175.65835, -40.95021]}, "hours": {"open24_7": true, "closesAt": null}, "prices": {"z91": 2.85, "zxPremium": 3.05, "diesel": 2.18}, "services": ["ev", "lpg", "coffee"]},
-  {"name": "Z Matamata", "address": "Peria Road", "city": "Matamata", "location": {"type": "Point", "coordinates": [175.77045, -37.80799]}, "hours": {"open24_7": false, "closesAt": "22:00"}, "prices": {"z91": 2.89, "zxPremium": 3.09, "diesel": 2.24}, "services": ["carwash", "coffee"]},
-  {"name": "Z Morrinsville", "address": "Thames Street", "city": "Morrinsville", "location": {"type": "Point", "coordinates": [175.52666, -37.6588]}, "hours": {"open24_7": false, "closesAt": "23:00"}, "prices": {"z91": 2.68, "zxPremium": 2.88, "diesel": 2.03}, "services": ["lpg", "coffee"]},
-  {"name": "Z Mosgiel", "address": "Gladstone Road South", "city": "Mosgiel", "location": {"type": "Point", "coordinates": [170.3541, -45.88619]}, "hours": {"open24_7": true, "closesAt": null}, "prices": {"z91": 2.68, "zxPremium": null, "diesel": 2.0}, "services": ["lpg", "coffee"]},
-  {"name": "Z Central Parade", "address": "500 Maunganui Road", "city": "Mount Maunganui", "location": {"type": "Point", "coordinates": [176.19959, -37.6542]}, "hours": {"open24_7": false, "closesAt": "22:00"}, "prices": {"z91": 2.84, "zxPremium": 3.04, "diesel": 2.2}, "services": ["carwash"]},
-  {"name": "Z Hewletts Road", "address": "81 Hewletts Road", "city": "Mount Maunganui", "location": {"type": "Point", "coordinates": [176.19925, -37.66614]}, "hours": {"open24_7": true, "closesAt": null}, "prices": {"z91": 2.89, "zxPremium": 3.09, "diesel": 2.25}, "services": ["ev", "coffee"]},
-  {"name": "Z Mataruahou", "address": "Tennyson Street", "city": "Napier", "location": {"type": "Point", "coordinates": [176.91148, -39.49366]}, "hours": {"open24_7": true, "closesAt": null}, "prices": {"z91": 2.94, "zxPremium": 3.14, "diesel": 2.27}, "services": ["lpg", "coffee"]},
-  {"name": "Z Napier Truckstop", "address": "Austin Street", "city": "Napier", "location": {"type": "Point", "coordinates": [176.88581, -39.50177]}, "hours": {"open24_7": true, "closesAt": null}, "prices": {"z91": null, "zxPremium": null, "diesel": 2.09}, "services": []},
-  {"name": "Z Tamatea", "address": "6 Durham Avenue", "city": "Napier", "location": {"type": "Point", "coordinates": [176.86858, -39.50946]}, "hours": {"open24_7": false, "closesAt": "23:00"}, "prices": {"z91": 2.93, "zxPremium": 3.13, "diesel": 2.26}, "services": ["carwash", "lpg", "coffee"]},
-  {"name": "Z Te Ihooterei", "address": "Main North Road", "city": "Napier", "location": {"type": "Point", "coordinates": [176.87028, -39.43697]}, "hours": {"open24_7": true, "closesAt": null}, "prices": {"z91": 2.91, "zxPremium": 3.11, "diesel": 2.26}, "services": ["carwash", "ev"]},
-  {"name": "Z Stoke", "address": "Main Road Stoke", "city": "Nelson", "location": {"type": "Point", "coordinates": [173.22506, -41.31905]}, "hours": {"open24_7": true, "closesAt": null}, "prices": {"z91": 2.69, "zxPremium": 2.89, "diesel": 2.01}, "services": ["carwash", "coffee"]},
-  {"name": "Z The Wood", "address": "106 Rutherford Street", "city": "Nelson", "location": {"type": "Point", "coordinates": [173.28055, -41.27469]}, "hours": {"open24_7": true, "closesAt": null}, "prices": {"z91": 2.67, "zxPremium": 2.87, "diesel": 2.0}, "services": ["carwash", "ev", "lpg", "coffee"]},
-  {"name": "Z Washington Valley", "address": "Hay Street", "city": "Nelson", "location": {"type": "Point", "coordinates": [173.27515, -41.26454]}, "hours": {"open24_7": true, "closesAt": null}, "prices": {"z91": 2.81, "zxPremium": 3.01, "diesel": 2.16}, "services": ["ev", "lpg", "coffee"]},
-  {"name": "Z Glen Avon", "address": "State Highway 3", "city": "New Plymouth", "location": {"type": "Point", "coordinates": [174.11039, -39.05112]}, "hours": {"open24_7": false, "closesAt": "21:00"}, "prices": {"z91": 2.89, "zxPremium": 3.09, "diesel": 2.24}, "services": ["carwash", "lpg", "coffee"]},
-  {"name": "Z Huatoki", "address": "Courtenay Street", "city": "New Plymouth", "location": {"type": "Point", "coordinates": [174.07688, -39.05766]}, "hours": {"open24_7": false, "closesAt": "22:00"}, "prices": {"z91": 2.69, "zxPremium": 2.89, "diesel": 2.02}, "services": ["carwash", "ev"]},
-  {"name": "Z Merrilands", "address": "202-204 Mangorei Road", "city": "New Plymouth", "location": {"type": "Point", "coordinates": [174.10287, -39.06689]}, "hours": {"open24_7": false, "closesAt": "22:00"}, "prices": {"z91": 2.83, "zxPremium": 3.03, "diesel": 2.16}, "services": ["carwash", "ev", "lpg"]},
-  {"name": "Z Ngatea", "address": "Orchard West Road", "city": "Ngatea", "location": {"type": "Point", "coordinates": [175.49082, -37.2763]}, "hours": {"open24_7": false, "closesAt": "23:00"}, "prices": {"z91": 2.76, "zxPremium": 2.96, "diesel": 2.08}, "services": []},
-  {"name": "Z Ngāruawāhia", "address": "Martin Street", "city": "Ngāruawāhia", "location": {"type": "Point", "coordinates": [175.14967, -37.66833]}, "hours": {"open24_7": true, "closesAt": null}, "prices": {"z91": 2.81, "zxPremium": 3.01, "diesel": 2.14}, "services": ["coffee"]},
-  {"name": "Z Paeroa", "address": "Belmont Road", "city": "Paeroa", "location": {"type": "Point", "coordinates": [175.66812, -37.37722]}, "hours": {"open24_7": true, "closesAt": null}, "prices": {"z91": 2.75, "zxPremium": 2.95, "diesel": 2.06}, "services": ["ev", "lpg", "coffee"]},
-  {"name": "Z Palmerston", "address": "Ronaldsay Street", "city": "Palmerston", "location": {"type": "Point", "coordinates": [170.71455, -45.48546]}, "hours": {"open24_7": true, "closesAt": null}, "prices": {"z91": 2.94, "zxPremium": 3.14, "diesel": 2.27}, "services": ["lpg", "coffee"]},
-  {"name": "Z Higgins Te Matai", "address": "Te Matai Road", "city": "Palmerston North", "location": {"type": "Point", "coordinates": [175.69906, -40.3301]}, "hours": {"open24_7": false, "closesAt": "23:00"}, "prices": {"z91": 2.61, "zxPremium": 2.81, "diesel": 1.93}, "services": ["carwash"]},
-  {"name": "Z Palmerston North Truck Stop", "address": "Edmunds Way", "city": "Palmerston North", "location": {"type": "Point", "coordinates": [175.62658, -40.32299]}, "hours": {"open24_7": true, "closesAt": null}, "prices": {"z91": null, "zxPremium": null, "diesel": 2.07}, "services": []},
-  {"name": "Z Pioneer Highway", "address": "Pioneer Highway", "city": "Palmerston North", "location": {"type": "Point", "coordinates": [175.5931, -40.3647]}, "hours": {"open24_7": true, "closesAt": null}, "prices": {"z91": 2.68, "zxPremium": 2.88, "diesel": 2.02}, "services": ["ev", "coffee"]},
-  {"name": "Z Terrace End", "address": "Main Street", "city": "Palmerston North", "location": {"type": "Point", "coordinates": [175.62933, -40.34847]}, "hours": {"open24_7": false, "closesAt": "21:00"}, "prices": {"z91": 2.84, "zxPremium": 3.04, "diesel": 2.19}, "services": ["coffee"]},
-  {"name": "Z Raumati Beach", "address": "Kapiti Road", "city": "Paraparaumu", "location": {"type": "Point", "coordinates": [174.99747, -40.90661]}, "hours": {"open24_7": true, "closesAt": null}, "prices": {"z91": 2.69, "zxPremium": null, "diesel": 2.03}, "services": ["carwash", "coffee"]},
-  {"name": "Z Picton", "address": "High Street", "city": "Picton", "location": {"type": "Point", "coordinates": [174.0064, -41.29206]}, "hours": {"open24_7": true, "closesAt": null}, "prices": {"z91": 2.77, "zxPremium": 2.97, "diesel": 2.08}, "services": []},
-  {"name": "Z Paremata", "address": "143 Mana Esplanade", "city": "Porirua", "location": {"type": "Point", "coordinates": [174.86733, -41.09129]}, "hours": {"open24_7": false, "closesAt": "21:00"}, "prices": {"z91": 2.83, "zxPremium": 3.03, "diesel": 2.17}, "services": ["lpg"]},
-  {"name": "Z Rānui", "address": "5 Mungavin Avenue", "city": "Porirua", "location": {"type": "Point", "coordinates": [174.8479, -41.13805]}, "hours": {"open24_7": false, "closesAt": "22:00"}, "prices": {"z91": 2.9, "zxPremium": 3.1, "diesel": 2.21}, "services": ["carwash"]},
-  {"name": "Z Truck Stop Plimmerton", "address": "Plimmerton", "city": "Porirua", "location": {"type": "Point", "coordinates": [174.87308, -41.0765]}, "hours": {"open24_7": true, "closesAt": null}, "prices": {"z91": null, "zxPremium": null, "diesel": 2.15}, "services": []},
-  {"name": "Z Putāruru", "address": "Tīrau Street", "city": "Putāruru", "location": {"type": "Point", "coordinates": [175.78025, -38.04774]}, "hours": {"open24_7": true, "closesAt": null}, "prices": {"z91": 2.92, "zxPremium": null, "diesel": 2.26}, "services": []},
-  {"name": "Z Frankton (Frankton Road)", "address": "846 Frankton Road", "city": "Queenstown", "location": {"type": "Point", "coordinates": [168.71619, -45.01717]}, "hours": {"open24_7": true, "closesAt": null}, "prices": {"z91": 2.79, "zxPremium": 2.99, "diesel": 2.1}, "services": ["carwash"]},
-  {"name": "Z Rangiora", "address": "186 High Street", "city": "Rangiora", "location": {"type": "Point", "coordinates": [172.59011, -43.30384]}, "hours": {"open24_7": false, "closesAt": "00:00"}, "prices": {"z91": 2.6, "zxPremium": 2.8, "diesel": 1.91}, "services": ["carwash", "ev", "lpg", "coffee"]},
-  {"name": "Z Richmond", "address": "Gladstone Road", "city": "Richmond", "location": {"type": "Point", "coordinates": [173.18008, -41.33742]}, "hours": {"open24_7": true, "closesAt": null}, "prices": {"z91": 2.85, "zxPremium": 3.05, "diesel": 2.16}, "services": ["coffee"]},
-  {"name": "Z Rolleston", "address": "Main South Road", "city": "Rolleston", "location": {"type": "Point", "coordinates": [172.37727, -43.5917]}, "hours": {"open24_7": false, "closesAt": "23:00"}, "prices": {"z91": 2.82, "zxPremium": 3.02, "diesel": 2.12}, "services": ["carwash", "lpg", "coffee"]},
-  {"name": "Z - Rotorua Truck Stop", "address": "Sala Street", "city": "Rotorua", "location": {"type": "Point", "coordinates": [176.26366, -38.15455]}, "hours": {"open24_7": true, "closesAt": null}, "prices": {"z91": null, "zxPremium": null, "diesel": 1.97}, "services": []},
-  {"name": "Z Fairy Springs", "address": "Fairy Springs Road", "city": "Rotorua", "location": {"type": "Point", "coordinates": [176.23073, -38.12318]}, "hours": {"open24_7": false, "closesAt": "22:00"}, "prices": {"z91": 2.88, "zxPremium": 3.08, "diesel": 2.2}, "services": ["carwash", "lpg"]},
-  {"name": "Z Rotorua Central", "address": "227-233 Fenton Street", "city": "Rotorua", "location": {"type": "Point", "coordinates": [176.25327, -38.14198]}, "hours": {"open24_7": true, "closesAt": null}, "prices": {"z91": 2.85, "zxPremium": 3.05, "diesel": 2.21}, "services": ["carwash", "coffee"]},
-  {"name": "Z Sanson", "address": "Dundas Road", "city": "Sanson", "location": {"type": "Point", "coordinates": [175.42303, -40.21965]}, "hours": {"open24_7": true, "closesAt": null}, "prices": {"z91": 2.9, "zxPremium": 3.1, "diesel": 2.21}, "services": ["ev", "coffee"]},
-  {"name": "Z Stratford", "address": "Broadway", "city": "Stratford", "location": {"type": "Point", "coordinates": [174.28344, -39.33735]}, "hours": {"open24_7": false, "closesAt": "23:00"}, "prices": {"z91": 2.87, "zxPremium": 3.07, "diesel": 2.2}, "services": ["lpg", "coffee"]},
-  {"name": "Z Taradale", "address": "21 Lee Road", "city": "Taradale", "location": {"type": "Point", "coordinates": [176.84941, -39.53523]}, "hours": {"open24_7": false, "closesAt": "21:00"}, "prices": {"z91": 2.65, "zxPremium": 2.85, "diesel": 1.98}, "services": ["carwash", "ev", "coffee"]},
-  {"name": "Z Tauhara", "address": "Bella George Lane", "city": "Taupō", "location": {"type": "Point", "coordinates": [176.10907, -38.70438]}, "hours": {"open24_7": true, "closesAt": null}, "prices": {"z91": 2.69, "zxPremium": 2.89, "diesel": 2.04}, "services": ["carwash", "coffee"]},
-  {"name": "Z Taupo", "address": "Rangatira Park", "city": "Taupō", "location": {"type": "Point", "coordinates": [176.07403, -38.68929]}, "hours": {"open24_7": false, "closesAt": "21:00"}, "prices": {"z91": 2.93, "zxPremium": 3.13, "diesel": 2.25}, "services": ["carwash", "coffee"]},
-  {"name": "U-GO Fifteenth Avenue", "address": "Tauranga South", "city": "Tauranga", "location": {"type": "Point", "coordinates": [176.16493, -37.7109]}, "hours": {"open24_7": true, "closesAt": null}, "prices": {"z91": 2.88, "zxPremium": 3.08, "diesel": 2.21}, "services": ["ev", "lpg", "coffee"]},
-  {"name": "Z Bethlehem", "address": "253B State Highway 2", "city": "Tauranga", "location": {"type": "Point", "coordinates": [176.10703, -37.69613]}, "hours": {"open24_7": true, "closesAt": null}, "prices": {"z91": 2.71, "zxPremium": 2.91, "diesel": 2.06}, "services": ["lpg", "coffee"]},
-  {"name": "Z Eleventh Avenue", "address": "535 Cameron Road", "city": "Tauranga", "location": {"type": "Point", "coordinates": [176.15901, -37.69789]}, "hours": {"open24_7": true, "closesAt": null}, "prices": {"z91": 2.83, "zxPremium": 3.03, "diesel": 2.14}, "services": []},
-  {"name": "Z Palm Beach", "address": "16 Domain Road", "city": "Tauranga", "location": {"type": "Point", "coordinates": [176.28436, -37.69911]}, "hours": {"open24_7": true, "closesAt": null}, "prices": {"z91": 2.64, "zxPremium": 2.84, "diesel": 1.96}, "services": ["carwash", "ev"]},
-  {"name": "Z Te Awamutu", "address": "Sloane Street", "city": "Te Awamutu", "location": {"type": "Point", "coordinates": [175.32473, -38.01489]}, "hours": {"open24_7": true, "closesAt": null}, "prices": {"z91": 2.69, "zxPremium": null, "diesel": 2.03}, "services": ["carwash", "ev", "coffee"]},
-  {"name": "Z Te Kūiti", "address": "Te Kumi Road", "city": "Te Kūiti", "location": {"type": "Point", "coordinates": [175.15261, -38.32394]}, "hours": {"open24_7": true, "closesAt": null}, "prices": {"z91": 2.86, "zxPremium": 3.06, "diesel": 2.17}, "services": ["carwash", "coffee"]},
-  {"name": "Z Te Puke", "address": "Jellicoe Street", "city": "Te Puke", "location": {"type": "Point", "coordinates": [176.33058, -37.78521]}, "hours": {"open24_7": true, "closesAt": null}, "prices": {"z91": 2.62, "zxPremium": 2.82, "diesel": 1.94}, "services": ["lpg"]},
-  {"name": "Z Seaview", "address": "Theodosia Street", "city": "Timaru", "location": {"type": "Point", "coordinates": [171.24759, -44.39362]}, "hours": {"open24_7": true, "closesAt": null}, "prices": {"z91": 2.65, "zxPremium": 2.85, "diesel": 1.99}, "services": ["carwash", "lpg", "coffee"]},
-  {"name": "Z Stafford Street", "address": "Stafford Street", "city": "Timaru", "location": {"type": "Point", "coordinates": [171.25614, -44.40111]}, "hours": {"open24_7": true, "closesAt": null}, "prices": {"z91": 2.75, "zxPremium": null, "diesel": 2.07}, "services": ["carwash"]},
-  {"name": "Z Energy Truck Stop", "address": "Commercial Street", "city": "Tākaka", "location": {"type": "Point", "coordinates": [172.80726, -40.85651]}, "hours": {"open24_7": true, "closesAt": null}, "prices": {"z91": null, "zxPremium": null, "diesel": 2.18}, "services": []},
-  {"name": "Z Tūrangi (Burger King Drivethrough)", "address": "Burger King Drivethrough", "city": "Tūrangi", "location": {"type": "Point", "coordinates": [175.80989, -38.99068]}, "hours": {"open24_7": true, "closesAt": null}, "prices": {"z91": 2.9, "zxPremium": 3.1, "diesel": 2.26}, "services": ["carwash", "ev", "lpg", "coffee"]},
-  {"name": "Z Tūrangi (Te Rangitukehu Street)", "address": "Te Rangitukehu Street", "city": "Tūrangi", "location": {"type": "Point", "coordinates": [175.80287, -38.99836]}, "hours": {"open24_7": true, "closesAt": null}, "prices": {"z91": null, "zxPremium": null, "diesel": 2.08}, "services": ["carwash", "lpg", "coffee"]},
-  {"name": "Z Brown Owl", "address": "1193 Fergusson Drive", "city": "Upper Hutt", "location": {"type": "Point", "coordinates": [175.09727, -41.10891]}, "hours": {"open24_7": false, "closesAt": "23:00"}, "prices": {"z91": 2.92, "zxPremium": 3.12, "diesel": 2.26}, "services": ["lpg", "coffee"]},
-  {"name": "Z Heretaunga", "address": "430 Fergusson Drive", "city": "Upper Hutt", "location": {"type": "Point", "coordinates": [175.03256, -41.13715]}, "hours": {"open24_7": false, "closesAt": "23:00"}, "prices": {"z91": 2.87, "zxPremium": null, "diesel": 2.22}, "services": ["coffee"]},
-  {"name": "Z Moonshine Road", "address": "Moonshine Road", "city": "Upper Hutt", "location": {"type": "Point", "coordinates": [175.03932, -41.12463]}, "hours": {"open24_7": true, "closesAt": null}, "prices": {"z91": 2.7, "zxPremium": 2.9, "diesel": 2.01}, "services": ["lpg", "coffee"]},
-  {"name": "Z Waikuku", "address": "1413 Main North Road", "city": "Waikuku", "location": {"type": "Point", "coordinates": [172.68403, -43.29513]}, "hours": {"open24_7": true, "closesAt": null}, "prices": {"z91": 2.85, "zxPremium": 3.05, "diesel": 2.2}, "services": ["carwash"]},
-  {"name": "Z Waiouru", "address": "43 State Highway 1", "city": "Waiouru", "location": {"type": "Point", "coordinates": [175.66932, -39.47934]}, "hours": {"open24_7": false, "closesAt": "21:00"}, "prices": {"z91": 2.63, "zxPremium": 2.83, "diesel": 1.95}, "services": ["coffee"]},
-  {"name": "Z Stephenson Transport", "address": "Ruataniwha Street", "city": "Waipawa", "location": {"type": "Point", "coordinates": [176.58479, -39.94555]}, "hours": {"open24_7": true, "closesAt": null}, "prices": {"z91": 2.92, "zxPremium": 3.12, "diesel": 2.23}, "services": ["carwash"]},
-  {"name": "Z Wairoa", "address": "Achilles Street", "city": "Wairoa", "location": {"type": "Point", "coordinates": [177.41798, -39.0357]}, "hours": {"open24_7": true, "closesAt": null}, "prices": {"z91": 2.79, "zxPremium": 2.99, "diesel": 2.15}, "services": ["ev", "coffee"]},
-  {"name": "Z Broadway", "address": "Broadway", "city": "Wellington", "location": {"type": "Point", "coordinates": [174.81069, -41.32567]}, "hours": {"open24_7": false, "closesAt": "21:00"}, "prices": {"z91": 2.73, "zxPremium": 2.93, "diesel": 2.08}, "services": ["coffee"]},
-  {"name": "Z Johnsonville", "address": "Johnsonville Road", "city": "Wellington", "location": {"type": "Point", "coordinates": [174.80672, -41.22622]}, "hours": {"open24_7": true, "closesAt": null}, "prices": {"z91": 2.77, "zxPremium": 2.97, "diesel": 2.08}, "services": ["lpg", "coffee"]},
-  {"name": "Z Kilbirnie", "address": "Coutts Street", "city": "Wellington", "location": {"type": "Point", "coordinates": [174.79441, -41.32005]}, "hours": {"open24_7": false, "closesAt": "22:00"}, "prices": {"z91": 2.92, "zxPremium": 3.12, "diesel": 2.26}, "services": ["carwash"]},
-  {"name": "Z Miramar", "address": "Miramar Avenue", "city": "Wellington", "location": {"type": "Point", "coordinates": [174.81398, -41.31494]}, "hours": {"open24_7": false, "closesAt": "23:00"}, "prices": {"z91": 2.81, "zxPremium": 3.01, "diesel": 2.12}, "services": ["carwash", "lpg", "coffee"]},
-  {"name": "Z Newtown", "address": "41 Constable Street", "city": "Wellington", "location": {"type": "Point", "coordinates": [174.78182, -41.31319]}, "hours": {"open24_7": true, "closesAt": null}, "prices": {"z91": 2.72, "zxPremium": 2.92, "diesel": 2.06}, "services": ["carwash", "coffee"]},
-  {"name": "Z Te Aro (Taranaki Street)", "address": "155 Taranaki Street", "city": "Wellington", "location": {"type": "Point", "coordinates": [174.77659, -41.29712]}, "hours": {"open24_7": true, "closesAt": null}, "prices": {"z91": 2.76, "zxPremium": 2.96, "diesel": null}, "services": ["carwash", "coffee"]},
-  {"name": "Z Te Aro (Vivian Street)", "address": "174 Vivian Street", "city": "Wellington", "location": {"type": "Point", "coordinates": [174.77444, -41.29435]}, "hours": {"open24_7": true, "closesAt": null}, "prices": {"z91": 2.68, "zxPremium": 2.88, "diesel": 2.03}, "services": ["lpg"]},
-  {"name": "Z Allandale", "address": "3 King Street", "city": "Whakatāne", "location": {"type": "Point", "coordinates": [176.98264, -37.95876]}, "hours": {"open24_7": false, "closesAt": "22:00"}, "prices": {"z91": 2.79, "zxPremium": 2.99, "diesel": 2.11}, "services": ["ev", "lpg"]},
-  {"name": "Z Awakeri", "address": "State Highway 30", "city": "Whakatāne", "location": {"type": "Point", "coordinates": [176.89105, -37.99868]}, "hours": {"open24_7": false, "closesAt": "23:00"}, "prices": {"z91": 2.8, "zxPremium": 3.0, "diesel": 2.14}, "services": ["carwash", "lpg", "coffee"]},
-  {"name": "Z London Street", "address": "London Street", "city": "Whanganui", "location": {"type": "Point", "coordinates": [175.03533, -39.92665]}, "hours": {"open24_7": true, "closesAt": null}, "prices": {"z91": 2.75, "zxPremium": 2.95, "diesel": 2.05}, "services": ["lpg", "coffee"]},
-  {"name": "Z Whanganui East", "address": "Dublin Street", "city": "Whanganui", "location": {"type": "Point", "coordinates": [175.04962, -39.92145]}, "hours": {"open24_7": false, "closesAt": "22:00"}, "prices": {"z91": 2.85, "zxPremium": 3.05, "diesel": 2.16}, "services": ["carwash", "coffee"]},
-  {"name": "Z Kensington", "address": "Nixon Street", "city": "Whangārei", "location": {"type": "Point", "coordinates": [174.3219, -35.70847]}, "hours": {"open24_7": true, "closesAt": null}, "prices": {"z91": 2.72, "zxPremium": 2.92, "diesel": 2.02}, "services": ["lpg", "coffee"]},
-  {"name": "Z Te Kamo", "address": "Kamo Road", "city": "Whangārei", "location": {"type": "Point", "coordinates": [174.30158, -35.68424]}, "hours": {"open24_7": false, "closesAt": "21:00"}, "prices": {"z91": 2.84, "zxPremium": 3.04, "diesel": 2.17}, "services": ["carwash", "coffee"]},
-  {"name": "Z Truck Stop Riverside", "address": "Kioreroa Road", "city": "Whangārei", "location": {"type": "Point", "coordinates": [174.33197, -35.74155]}, "hours": {"open24_7": true, "closesAt": null}, "prices": {"z91": null, "zxPremium": null, "diesel": 2.08}, "services": []},
-  {"name": "Z U-GO Vinetown", "address": "47 Porowini Avenue", "city": "Whangārei", "location": {"type": "Point", "coordinates": [174.32238, -35.73227]}, "hours": {"open24_7": true, "closesAt": null}, "prices": {"z91": 2.85, "zxPremium": 3.05, "diesel": 2.16}, "services": ["lpg", "coffee"]},
-  {"name": "Z Whitianga", "address": "85 Albert Street", "city": "Whitianga", "location": {"type": "Point", "coordinates": [175.70386, -36.83617]}, "hours": {"open24_7": false, "closesAt": "22:00"}, "prices": {"z91": 2.77, "zxPremium": 2.97, "diesel": 2.12}, "services": ["carwash", "lpg"]},
-  {"name": "Z South Hill", "address": "Severn Street", "city": "Ōamaru", "location": {"type": "Point", "coordinates": [170.96788, -45.09827]}, "hours": {"open24_7": false, "closesAt": "22:00"}, "prices": {"z91": 2.84, "zxPremium": 3.04, "diesel": 2.15}, "services": ["carwash", "lpg", "coffee"]},
-  {"name": "Z Ōamaru", "address": "Thames Highway", "city": "Ōamaru", "location": {"type": "Point", "coordinates": [170.99687, -45.06531]}, "hours": {"open24_7": true, "closesAt": null}, "prices": {"z91": 2.93, "zxPremium": 3.13, "diesel": 2.25}, "services": ["carwash", "coffee"]},
-  {"name": "Z Aviation", "address": "Gault Road", "city": "Ōpōtiki", "location": {"type": "Point", "coordinates": [177.30239, -38.02332]}, "hours": {"open24_7": false, "closesAt": "21:00"}, "prices": {"z91": 2.82, "zxPremium": 3.02, "diesel": 2.13}, "services": ["carwash", "lpg"]}
+  {
+    "name": "Z Freemans Bay",
+    "address": "Williamson Avenue",
+    "city": "Auckland",
+    "location": { "type": "Point", "coordinates": [174.7474, -36.85862] },
+    "hours": { "open24_7": true, "closesAt": null },
+    "prices": { "z91": 2.61, "zxPremium": 2.81, "diesel": 1.94 },
+    "services": ["coffee"]
+  },
+  {
+    "name": "Z Glen Eden",
+    "address": "Great North Road",
+    "city": "Auckland",
+    "location": { "type": "Point", "coordinates": [174.65318, -36.90017] },
+    "hours": { "open24_7": true, "closesAt": null },
+    "prices": { "z91": 2.6, "zxPremium": 2.8, "diesel": 1.92 },
+    "services": ["carwash", "coffee"]
+  },
+  {
+    "name": "Z Glen Innes",
+    "address": "222-236 Apirana Avenue",
+    "city": "Auckland",
+    "location": { "type": "Point", "coordinates": [174.85462, -36.87703] },
+    "hours": { "open24_7": true, "closesAt": null },
+    "prices": { "z91": 2.72, "zxPremium": 2.92, "diesel": 2.08 },
+    "services": ["lpg", "coffee"]
+  },
+  {
+    "name": "Z Glenpark",
+    "address": "Glenfield Road",
+    "city": "Auckland",
+    "location": { "type": "Point", "coordinates": [174.72426, -36.79423] },
+    "hours": { "open24_7": false, "closesAt": "21:00" },
+    "prices": { "z91": 2.65, "zxPremium": 2.85, "diesel": 1.96 },
+    "services": ["carwash", "coffee"]
+  },
+  {
+    "name": "Z Golflands",
+    "address": "Te Irirangi Drive",
+    "city": "Auckland",
+    "location": { "type": "Point", "coordinates": [174.91082, -36.931] },
+    "hours": { "open24_7": true, "closesAt": null },
+    "prices": { "z91": 2.7, "zxPremium": 2.9, "diesel": 2.06 },
+    "services": ["coffee"]
+  },
+  {
+    "name": "Z Green Bay",
+    "address": "82 Godley Road",
+    "city": "Auckland",
+    "location": { "type": "Point", "coordinates": [174.67748, -36.93125] },
+    "hours": { "open24_7": true, "closesAt": null },
+    "prices": { "z91": 2.75, "zxPremium": 2.95, "diesel": 2.1 },
+    "services": ["carwash", "coffee"]
+  },
+  {
+    "name": "Z Greenlane",
+    "address": "Greenlane",
+    "city": "Auckland",
+    "location": { "type": "Point", "coordinates": [174.79577, -36.89004] },
+    "hours": { "open24_7": true, "closesAt": null },
+    "prices": { "z91": 2.95, "zxPremium": 3.15, "diesel": 2.26 },
+    "services": ["carwash", "coffee"]
+  },
+  {
+    "name": "Z Karaka",
+    "address": "5 Harbourside Drive",
+    "city": "Auckland",
+    "location": { "type": "Point", "coordinates": [174.9257, -37.0735] },
+    "hours": { "open24_7": true, "closesAt": null },
+    "prices": { "z91": 2.69, "zxPremium": 2.89, "diesel": 2.01 },
+    "services": ["ev", "lpg", "coffee"]
+  },
+  {
+    "name": "Z Kingsway",
+    "address": "Clevedon Road",
+    "city": "Auckland",
+    "location": { "type": "Point", "coordinates": [174.94828, -37.06171] },
+    "hours": { "open24_7": true, "closesAt": null },
+    "prices": { "z91": 2.8, "zxPremium": 3.0, "diesel": 2.13 },
+    "services": ["ev"]
+  },
+  {
+    "name": "Z Kumeū Central",
+    "address": "Main Road",
+    "city": "Auckland",
+    "location": { "type": "Point", "coordinates": [174.55267, -36.77427] },
+    "hours": { "open24_7": false, "closesAt": "22:00" },
+    "prices": { "z91": 2.64, "zxPremium": 2.84, "diesel": 1.95 },
+    "services": ["carwash", "ev", "coffee"]
+  },
+  {
+    "name": "Z Lakewood Court",
+    "address": "742 Great South Road",
+    "city": "Auckland",
+    "location": { "type": "Point", "coordinates": [174.8861, -36.99512] },
+    "hours": { "open24_7": false, "closesAt": "22:00" },
+    "prices": { "z91": 2.67, "zxPremium": 2.87, "diesel": 1.98 },
+    "services": ["ev", "coffee"]
+  },
+  {
+    "name": "Z Manurewa",
+    "address": "1 Alfriston Road",
+    "city": "Auckland",
+    "location": { "type": "Point", "coordinates": [174.89964, -37.02366] },
+    "hours": { "open24_7": false, "closesAt": "22:00" },
+    "prices": { "z91": 2.78, "zxPremium": 2.98, "diesel": 2.08 },
+    "services": ["ev", "coffee"]
+  },
+  {
+    "name": "Z Massey North",
+    "address": "Asti Lane",
+    "city": "Auckland",
+    "location": { "type": "Point", "coordinates": [174.60877, -36.82141] },
+    "hours": { "open24_7": true, "closesAt": null },
+    "prices": { "z91": 2.93, "zxPremium": 3.13, "diesel": 2.27 },
+    "services": ["coffee"]
+  },
+  {
+    "name": "Z Matakatia Bay",
+    "address": "Whangaparaoa Road",
+    "city": "Auckland",
+    "location": { "type": "Point", "coordinates": [174.76349, -36.63192] },
+    "hours": { "open24_7": true, "closesAt": null },
+    "prices": { "z91": 2.81, "zxPremium": 3.01, "diesel": 2.15 },
+    "services": ["carwash", "coffee"]
+  },
+  {
+    "name": "Z Meadowbank",
+    "address": "Kepa Road",
+    "city": "Auckland",
+    "location": { "type": "Point", "coordinates": [174.82311, -36.86135] },
+    "hours": { "open24_7": true, "closesAt": null },
+    "prices": { "z91": 2.88, "zxPremium": 3.08, "diesel": 2.2 },
+    "services": ["carwash", "ev", "lpg", "coffee"]
+  },
+  {
+    "name": "Z Milford",
+    "address": "East Coast Road",
+    "city": "Auckland",
+    "location": { "type": "Point", "coordinates": [174.75636, -36.76382] },
+    "hours": { "open24_7": false, "closesAt": "23:00" },
+    "prices": { "z91": 2.74, "zxPremium": 2.94, "diesel": 2.07 },
+    "services": ["coffee"]
+  },
+  {
+    "name": "Z Mount Albert",
+    "address": "770-774 New North Road",
+    "city": "Auckland",
+    "location": { "type": "Point", "coordinates": [174.72503, -36.8806] },
+    "hours": { "open24_7": true, "closesAt": null },
+    "prices": { "z91": 2.69, "zxPremium": 2.89, "diesel": 2.03 },
+    "services": ["carwash", "coffee"]
+  },
+  {
+    "name": "Z Mount Wellington",
+    "address": "Ellerslie-Panmure Highway",
+    "city": "Auckland",
+    "location": { "type": "Point", "coordinates": [174.82451, -36.89821] },
+    "hours": { "open24_7": true, "closesAt": null },
+    "prices": { "z91": 2.95, "zxPremium": 3.15, "diesel": 2.25 },
+    "services": ["carwash", "coffee"]
+  },
+  {
+    "name": "Z New Lynn",
+    "address": "Rata Street",
+    "city": "Auckland",
+    "location": { "type": "Point", "coordinates": [174.68136, -36.90277] },
+    "hours": { "open24_7": true, "closesAt": null },
+    "prices": { "z91": 2.69, "zxPremium": null, "diesel": 2.03 },
+    "services": ["carwash", "lpg", "coffee"]
+  },
+  {
+    "name": "Z Northcote",
+    "address": "Northcote Road",
+    "city": "Auckland",
+    "location": { "type": "Point", "coordinates": [174.74727, -36.79235] },
+    "hours": { "open24_7": false, "closesAt": "23:00" },
+    "prices": { "z91": 2.62, "zxPremium": 2.82, "diesel": 1.93 },
+    "services": ["coffee"]
+  },
+  {
+    "name": "Z One Tree Hill",
+    "address": "574 Great South Road",
+    "city": "Auckland",
+    "location": { "type": "Point", "coordinates": [174.80033, -36.89505] },
+    "hours": { "open24_7": true, "closesAt": null },
+    "prices": { "z91": 2.85, "zxPremium": 3.05, "diesel": 2.19 },
+    "services": ["coffee"]
+  },
+  {
+    "name": "Z Pakuranga",
+    "address": "Fortunes Road",
+    "city": "Auckland",
+    "location": { "type": "Point", "coordinates": [174.89945, -36.9001] },
+    "hours": { "open24_7": false, "closesAt": "21:00" },
+    "prices": { "z91": 2.82, "zxPremium": 3.02, "diesel": 2.15 },
+    "services": ["coffee"]
+  },
+  {
+    "name": "Z Papakura North",
+    "address": "Tironui Road",
+    "city": "Auckland",
+    "location": { "type": "Point", "coordinates": [174.92997, -37.05065] },
+    "hours": { "open24_7": true, "closesAt": null },
+    "prices": { "z91": 2.89, "zxPremium": 3.09, "diesel": 2.22 },
+    "services": ["carwash", "lpg", "coffee"]
+  },
+  {
+    "name": "Z Point Chevalier",
+    "address": "Great North Road",
+    "city": "Auckland",
+    "location": { "type": "Point", "coordinates": [174.71278, -36.86915] },
+    "hours": { "open24_7": false, "closesAt": "23:00" },
+    "prices": { "z91": 2.74, "zxPremium": 2.94, "diesel": 2.09 },
+    "services": ["carwash", "lpg", "coffee"]
+  },
+  {
+    "name": "Z Pukekohe",
+    "address": "11 Stadium Drive",
+    "city": "Auckland",
+    "location": { "type": "Point", "coordinates": [174.90846, -37.1999] },
+    "hours": { "open24_7": true, "closesAt": null },
+    "prices": { "z91": 2.94, "zxPremium": 3.14, "diesel": 2.26 },
+    "services": ["coffee"]
+  },
+  {
+    "name": "Z Richmond Quarry",
+    "address": "Mount Wellington Highway",
+    "city": "Auckland",
+    "location": { "type": "Point", "coordinates": [174.84194, -36.92492] },
+    "hours": { "open24_7": false, "closesAt": "22:00" },
+    "prices": { "z91": 2.87, "zxPremium": 3.07, "diesel": 2.22 },
+    "services": ["coffee"]
+  },
+  {
+    "name": "Z Roscommon Road",
+    "address": "Roscommon Road",
+    "city": "Auckland",
+    "location": { "type": "Point", "coordinates": [174.85336, -37.00364] },
+    "hours": { "open24_7": true, "closesAt": null },
+    "prices": { "z91": 2.89, "zxPremium": 3.09, "diesel": 2.21 },
+    "services": []
+  },
+  {
+    "name": "Z Royal Oak",
+    "address": "Mount Albert Road",
+    "city": "Auckland",
+    "location": { "type": "Point", "coordinates": [174.77376, -36.91121] },
+    "hours": { "open24_7": true, "closesAt": null },
+    "prices": { "z91": 2.93, "zxPremium": 3.13, "diesel": 2.28 },
+    "services": []
+  },
+  {
+    "name": "Z Sandringham",
+    "address": "Balmoral Road",
+    "city": "Auckland",
+    "location": { "type": "Point", "coordinates": [174.73895, -36.88493] },
+    "hours": { "open24_7": true, "closesAt": null },
+    "prices": { "z91": 2.59, "zxPremium": 2.79, "diesel": 1.92 },
+    "services": ["ev", "lpg", "coffee"]
+  },
+  {
+    "name": "Z Silverdale",
+    "address": "2 Alberto Lane",
+    "city": "Auckland",
+    "location": { "type": "Point", "coordinates": [174.66813, -36.62339] },
+    "hours": { "open24_7": true, "closesAt": null },
+    "prices": { "z91": 2.78, "zxPremium": 2.98, "diesel": 2.13 },
+    "services": ["ev", "coffee"]
+  },
+  {
+    "name": "Z Stanmore Bay",
+    "address": "Whangaparaoa Road",
+    "city": "Auckland",
+    "location": { "type": "Point", "coordinates": [174.73926, -36.63441] },
+    "hours": { "open24_7": false, "closesAt": "21:00" },
+    "prices": { "z91": 2.79, "zxPremium": null, "diesel": 2.14 },
+    "services": ["coffee"]
+  },
+  {
+    "name": "Z Sunnyvale (Bruce McLaren Road)",
+    "address": "Bruce McLaren Road",
+    "city": "Auckland",
+    "location": { "type": "Point", "coordinates": [174.62909, -36.89307] },
+    "hours": { "open24_7": false, "closesAt": "21:00" },
+    "prices": { "z91": 2.67, "zxPremium": 2.87, "diesel": 1.99 },
+    "services": ["ev", "lpg", "coffee"]
+  },
+  {
+    "name": "Z Sunnyvale (Henderson Valley Road)",
+    "address": "Henderson Valley Road",
+    "city": "Auckland",
+    "location": { "type": "Point", "coordinates": [174.62299, -36.89173] },
+    "hours": { "open24_7": false, "closesAt": "21:00" },
+    "prices": { "z91": 2.79, "zxPremium": 2.99, "diesel": 2.12 },
+    "services": ["coffee"]
+  },
+  {
+    "name": "Z Takanini",
+    "address": "Great South Road",
+    "city": "Auckland",
+    "location": { "type": "Point", "coordinates": [174.92007, -37.0435] },
+    "hours": { "open24_7": true, "closesAt": null },
+    "prices": { "z91": 2.72, "zxPremium": 2.92, "diesel": 2.08 },
+    "services": ["coffee"]
+  },
+  {
+    "name": "Z Te Atatū Peninsula",
+    "address": "Te Atatū Road",
+    "city": "Auckland",
+    "location": { "type": "Point", "coordinates": [174.65068, -36.8521] },
+    "hours": { "open24_7": true, "closesAt": null },
+    "prices": { "z91": 2.59, "zxPremium": 2.79, "diesel": 1.94 },
+    "services": ["carwash"]
+  },
+  {
+    "name": "Z Truck Stop Penrose",
+    "address": "Sylvia Park Road",
+    "city": "Auckland",
+    "location": { "type": "Point", "coordinates": [174.83628, -36.92386] },
+    "hours": { "open24_7": true, "closesAt": null },
+    "prices": { "z91": null, "zxPremium": null, "diesel": 2.04 },
+    "services": []
+  },
+  {
+    "name": "Z Truck Stop Silverdale",
+    "address": "Foundry Road",
+    "city": "Auckland",
+    "location": { "type": "Point", "coordinates": [174.68418, -36.62233] },
+    "hours": { "open24_7": true, "closesAt": null },
+    "prices": { "z91": null, "zxPremium": null, "diesel": 2.02 },
+    "services": []
+  },
+  {
+    "name": "Z U-GO Mairangi Bay",
+    "address": "413 Beach Road",
+    "city": "Auckland",
+    "location": { "type": "Point", "coordinates": [174.75377, -36.73897] },
+    "hours": { "open24_7": true, "closesAt": null },
+    "prices": { "z91": 2.89, "zxPremium": 3.09, "diesel": 2.21 },
+    "services": ["coffee"]
+  },
+  {
+    "name": "Z U-GO Mount Wellington",
+    "address": "Lunn Avenue",
+    "city": "Auckland",
+    "location": { "type": "Point", "coordinates": [174.84075, -36.89627] },
+    "hours": { "open24_7": true, "closesAt": null },
+    "prices": { "z91": 2.67, "zxPremium": null, "diesel": 2.02 },
+    "services": ["carwash", "ev", "coffee"]
+  },
+  {
+    "name": "Z U-GO Onehunga",
+    "address": "Neilson Street",
+    "city": "Auckland",
+    "location": { "type": "Point", "coordinates": [174.79445, -36.92644] },
+    "hours": { "open24_7": true, "closesAt": null },
+    "prices": { "z91": 2.88, "zxPremium": 3.08, "diesel": 2.22 },
+    "services": ["ev", "lpg"]
+  },
+  {
+    "name": "Z U-GO Rosedale",
+    "address": "Greville Road",
+    "city": "Auckland",
+    "location": { "type": "Point", "coordinates": [174.72401, -36.73003] },
+    "hours": { "open24_7": true, "closesAt": null },
+    "prices": { "z91": 2.93, "zxPremium": 3.13, "diesel": 2.29 },
+    "services": ["lpg"]
+  },
+  {
+    "name": "Z Waiake",
+    "address": "East Coast Road",
+    "city": "Auckland",
+    "location": { "type": "Point", "coordinates": [174.72823, -36.70994] },
+    "hours": { "open24_7": false, "closesAt": "21:00" },
+    "prices": { "z91": 2.93, "zxPremium": 3.13, "diesel": 2.25 },
+    "services": ["carwash", "lpg", "coffee"]
+  },
+  {
+    "name": "Z Waiuku",
+    "address": "16 Kitchener Road",
+    "city": "Auckland",
+    "location": { "type": "Point", "coordinates": [174.73258, -37.24891] },
+    "hours": { "open24_7": true, "closesAt": null },
+    "prices": { "z91": 2.75, "zxPremium": 2.95, "diesel": 2.05 },
+    "services": ["lpg", "coffee"]
+  },
+  {
+    "name": "Z Warkworth",
+    "address": "1 Hudson Road",
+    "city": "Auckland",
+    "location": { "type": "Point", "coordinates": [174.65117, -36.39257] },
+    "hours": { "open24_7": true, "closesAt": null },
+    "prices": { "z91": 2.92, "zxPremium": 3.12, "diesel": 2.23 },
+    "services": ["coffee"]
+  },
+  {
+    "name": "Z Windsor Park",
+    "address": "Constellation Drive",
+    "city": "Auckland",
+    "location": { "type": "Point", "coordinates": [174.73172, -36.7483] },
+    "hours": { "open24_7": false, "closesAt": "21:00" },
+    "prices": { "z91": 2.92, "zxPremium": 3.12, "diesel": 2.27 },
+    "services": ["ev", "coffee"]
+  },
+  {
+    "name": "Z Wiri",
+    "address": "Roscommon Road",
+    "city": "Auckland",
+    "location": { "type": "Point", "coordinates": [174.86202, -37.0178] },
+    "hours": { "open24_7": false, "closesAt": "21:00" },
+    "prices": { "z91": 2.87, "zxPremium": null, "diesel": 2.21 },
+    "services": ["carwash", "ev", "lpg", "coffee"]
+  },
+  {
+    "name": "Z Wiri Station Road",
+    "address": "83 Wiri Station Road",
+    "city": "Auckland",
+    "location": { "type": "Point", "coordinates": [174.87127, -36.99954] },
+    "hours": { "open24_7": false, "closesAt": "21:00" },
+    "prices": { "z91": 2.74, "zxPremium": 2.94, "diesel": 2.08 },
+    "services": ["coffee"]
+  },
+  {
+    "name": "Z Ōtara (East Tāmaki Road)",
+    "address": "East Tāmaki Road",
+    "city": "Auckland",
+    "location": { "type": "Point", "coordinates": [174.86313, -36.96666] },
+    "hours": { "open24_7": false, "closesAt": "23:00" },
+    "prices": { "z91": 2.65, "zxPremium": 2.85, "diesel": 1.98 },
+    "services": ["carwash", "ev", "lpg"]
+  },
+  {
+    "name": "Z Ōtara (Ormiston Road)",
+    "address": "Ormiston Road",
+    "city": "Auckland",
+    "location": { "type": "Point", "coordinates": [174.89098, -36.96138] },
+    "hours": { "open24_7": true, "closesAt": null },
+    "prices": { "z91": 2.88, "zxPremium": 3.08, "diesel": 2.23 },
+    "services": ["carwash", "lpg", "coffee"]
+  },
+  {
+    "name": "Z Ōtāhuhu",
+    "address": "Princes Street",
+    "city": "Auckland",
+    "location": { "type": "Point", "coordinates": [174.84328, -36.94097] },
+    "hours": { "open24_7": false, "closesAt": "21:00" },
+    "prices": { "z91": 2.95, "zxPremium": 3.15, "diesel": 2.3 },
+    "services": ["carwash", "lpg", "coffee"]
+  },
+  {
+    "name": "Z Balclutha",
+    "address": "High Street",
+    "city": "Balclutha",
+    "location": { "type": "Point", "coordinates": [169.73128, -46.24139] },
+    "hours": { "open24_7": false, "closesAt": "21:00" },
+    "prices": { "z91": 2.87, "zxPremium": 3.07, "diesel": 2.23 },
+    "services": ["ev", "coffee"]
+  },
+  {
+    "name": "Z Mayfield",
+    "address": "68 Grove Road",
+    "city": "Blenheim",
+    "location": { "type": "Point", "coordinates": [173.96096, -41.50307] },
+    "hours": { "open24_7": true, "closesAt": null },
+    "prices": { "z91": 2.76, "zxPremium": 2.96, "diesel": 2.07 },
+    "services": ["lpg", "coffee"]
+  },
+  {
+    "name": "Z Redwoodtown",
+    "address": "225 Scott Street",
+    "city": "Blenheim",
+    "location": { "type": "Point", "coordinates": [173.95833, -41.52975] },
+    "hours": { "open24_7": false, "closesAt": "21:00" },
+    "prices": { "z91": 2.67, "zxPremium": 2.87, "diesel": 1.98 },
+    "services": ["lpg"]
+  },
+  {
+    "name": "Z Yelverton",
+    "address": "165 Middle Renwick Road",
+    "city": "Blenheim",
+    "location": { "type": "Point", "coordinates": [173.9302, -41.5096] },
+    "hours": { "open24_7": true, "closesAt": null },
+    "prices": { "z91": 2.6, "zxPremium": null, "diesel": 1.96 },
+    "services": ["carwash", "ev"]
+  },
+  {
+    "name": "Z Hautapu",
+    "address": "167 Victoria Road",
+    "city": "Cambridge",
+    "location": { "type": "Point", "coordinates": [175.45675, -37.86698] },
+    "hours": { "open24_7": true, "closesAt": null },
+    "prices": { "z91": 2.63, "zxPremium": 2.83, "diesel": 1.94 },
+    "services": ["carwash"]
+  },
+  {
+    "name": "Z Leamington",
+    "address": "81 Victoria Street",
+    "city": "Cambridge",
+    "location": { "type": "Point", "coordinates": [175.46696, -37.89144] },
+    "hours": { "open24_7": false, "closesAt": "20:00" },
+    "prices": { "z91": 2.84, "zxPremium": 3.04, "diesel": 2.16 },
+    "services": ["carwash", "ev", "lpg"]
+  },
+  {
+    "name": "Z Addington (Lincoln Road)",
+    "address": "250 Lincoln Road",
+    "city": "Christchurch",
+    "location": { "type": "Point", "coordinates": [172.60858, -43.54582] },
+    "hours": { "open24_7": true, "closesAt": null },
+    "prices": { "z91": 2.69, "zxPremium": 2.89, "diesel": 2.01 },
+    "services": ["lpg", "coffee"]
+  },
+  {
+    "name": "Z Addington (Moorhouse Avenue)",
+    "address": "40 Moorhouse Avenue",
+    "city": "Christchurch",
+    "location": { "type": "Point", "coordinates": [172.62215, -43.54041] },
+    "hours": { "open24_7": true, "closesAt": null },
+    "prices": { "z91": 2.63, "zxPremium": 2.83, "diesel": 1.94 },
+    "services": ["carwash", "ev"]
+  },
+  {
+    "name": "Z Belfast",
+    "address": "Main North Road",
+    "city": "Christchurch",
+    "location": { "type": "Point", "coordinates": [172.62774, -43.45172] },
+    "hours": { "open24_7": true, "closesAt": null },
+    "prices": { "z91": 2.88, "zxPremium": 3.08, "diesel": 2.23 },
+    "services": ["lpg", "coffee"]
+  },
+  {
+    "name": "Z Bishopdale",
+    "address": "210 Harewood Road",
+    "city": "Christchurch",
+    "location": { "type": "Point", "coordinates": [172.59304, -43.48981] },
+    "hours": { "open24_7": true, "closesAt": null },
+    "prices": { "z91": 2.8, "zxPremium": 3.0, "diesel": 2.12 },
+    "services": ["carwash", "coffee"]
+  },
+  {
+    "name": "Z Cashmere",
+    "address": "23 Colombo Street",
+    "city": "Christchurch",
+    "location": { "type": "Point", "coordinates": [172.63654, -43.56537] },
+    "hours": { "open24_7": false, "closesAt": "24:00" },
+    "prices": { "z91": 2.85, "zxPremium": 3.05, "diesel": 2.2 },
+    "services": ["lpg", "coffee"]
+  },
+  {
+    "name": "Z Curletts Road",
+    "address": "68 Curletts Road",
+    "city": "Christchurch",
+    "location": { "type": "Point", "coordinates": [172.56784, -43.5385] },
+    "hours": { "open24_7": true, "closesAt": null },
+    "prices": { "z91": 2.8, "zxPremium": 3.0, "diesel": 2.14 },
+    "services": ["ev", "lpg"]
+  },
+  {
+    "name": "Z Harewood",
+    "address": "Sawyers Arms Road",
+    "city": "Christchurch",
+    "location": { "type": "Point", "coordinates": [172.57029, -43.47104] },
+    "hours": { "open24_7": true, "closesAt": null },
+    "prices": { "z91": 2.79, "zxPremium": 2.99, "diesel": 2.14 },
+    "services": ["carwash", "ev", "coffee"]
+  },
+  {
+    "name": "Z Hei Hei",
+    "address": "Carmen Road",
+    "city": "Christchurch",
+    "location": { "type": "Point", "coordinates": [172.52865, -43.53815] },
+    "hours": { "open24_7": true, "closesAt": null },
+    "prices": { "z91": 2.62, "zxPremium": 2.82, "diesel": 1.93 },
+    "services": ["lpg", "coffee"]
+  },
+  {
+    "name": "Z Hornby Truck Stop (Carmen Road)",
+    "address": "Carmen Road",
+    "city": "Christchurch",
+    "location": { "type": "Point", "coordinates": [172.52935, -43.53667] },
+    "hours": { "open24_7": true, "closesAt": null },
+    "prices": { "z91": null, "zxPremium": null, "diesel": 2.25 },
+    "services": []
+  },
+  {
+    "name": "Z Hornby Truck Stop (Edmonton Road)",
+    "address": "17 Edmonton Road",
+    "city": "Christchurch",
+    "location": { "type": "Point", "coordinates": [172.51754, -43.55477] },
+    "hours": { "open24_7": true, "closesAt": null },
+    "prices": { "z91": null, "zxPremium": null, "diesel": 2.24 },
+    "services": []
+  },
+  {
+    "name": "Z Linwood",
+    "address": "Linwood Avenue",
+    "city": "Christchurch",
+    "location": { "type": "Point", "coordinates": [172.67134, -43.53274] },
+    "hours": { "open24_7": true, "closesAt": null },
+    "prices": { "z91": 2.72, "zxPremium": 2.92, "diesel": 2.07 },
+    "services": ["carwash"]
+  },
+  {
+    "name": "Z Merivale",
+    "address": "1 Papanui Road",
+    "city": "Christchurch",
+    "location": { "type": "Point", "coordinates": [172.627, -43.52001] },
+    "hours": { "open24_7": true, "closesAt": null },
+    "prices": { "z91": 2.71, "zxPremium": 2.91, "diesel": 2.01 },
+    "services": ["carwash", "ev", "lpg", "coffee"]
+  },
+  {
+    "name": "Z Russley",
+    "address": "2 Russley Road",
+    "city": "Christchurch",
+    "location": { "type": "Point", "coordinates": [172.53478, -43.51999] },
+    "hours": { "open24_7": true, "closesAt": null },
+    "prices": { "z91": 2.64, "zxPremium": null, "diesel": 1.96 },
+    "services": ["carwash", "coffee"]
+  },
+  {
+    "name": "Z Shirley",
+    "address": "7 Marshland Road",
+    "city": "Christchurch",
+    "location": { "type": "Point", "coordinates": [172.66246, -43.50763] },
+    "hours": { "open24_7": false, "closesAt": "23:00" },
+    "prices": { "z91": 2.92, "zxPremium": 3.12, "diesel": 2.23 },
+    "services": ["carwash"]
+  },
+  {
+    "name": "Z Spreydon",
+    "address": "253 Barrington Street",
+    "city": "Christchurch",
+    "location": { "type": "Point", "coordinates": [172.61857, -43.55731] },
+    "hours": { "open24_7": false, "closesAt": "00:00" },
+    "prices": { "z91": 2.88, "zxPremium": 3.08, "diesel": 2.21 },
+    "services": ["carwash", "coffee"]
+  },
+  {
+    "name": "Z Strowan",
+    "address": "52 Strowan Road",
+    "city": "Christchurch",
+    "location": { "type": "Point", "coordinates": [172.60763, -43.51054] },
+    "hours": { "open24_7": false, "closesAt": "23:00" },
+    "prices": { "z91": 2.78, "zxPremium": 2.98, "diesel": 2.09 },
+    "services": ["coffee"]
+  },
+  {
+    "name": "Z Templeton",
+    "address": "720 Main South Road",
+    "city": "Christchurch",
+    "location": { "type": "Point", "coordinates": [172.48825, -43.5495] },
+    "hours": { "open24_7": false, "closesAt": "23:00" },
+    "prices": { "z91": 2.95, "zxPremium": 3.15, "diesel": 2.25 },
+    "services": ["carwash"]
+  },
+  {
+    "name": "Z Waltham",
+    "address": "495 Brougham Street",
+    "city": "Christchurch",
+    "location": { "type": "Point", "coordinates": [172.65724, -43.5482] },
+    "hours": { "open24_7": true, "closesAt": null },
+    "prices": { "z91": 2.81, "zxPremium": null, "diesel": 2.16 },
+    "services": ["coffee"]
+  },
+  {
+    "name": "Z Woolston (Ferry Road) 1",
+    "address": "417 Ferry Road",
+    "city": "Christchurch",
+    "location": { "type": "Point", "coordinates": [172.6681, -43.54336] },
+    "hours": { "open24_7": true, "closesAt": null },
+    "prices": { "z91": 2.64, "zxPremium": null, "diesel": 1.94 },
+    "services": ["carwash", "lpg", "coffee"]
+  },
+  {
+    "name": "Z Woolston (Ferry Road) 2",
+    "address": "417 Ferry Road",
+    "city": "Christchurch",
+    "location": { "type": "Point", "coordinates": [172.66807, -43.54333] },
+    "hours": { "open24_7": true, "closesAt": null },
+    "prices": { "z91": 2.74, "zxPremium": 2.94, "diesel": 2.05 },
+    "services": ["carwash", "lpg", "coffee"]
+  },
+  {
+    "name": "Z Coopers Beach",
+    "address": "State Highway 10",
+    "city": "Coopers Beach",
+    "location": { "type": "Point", "coordinates": [173.46559, -34.99592] },
+    "hours": { "open24_7": false, "closesAt": "22:00" },
+    "prices": { "z91": 2.69, "zxPremium": 2.89, "diesel": 2.04 },
+    "services": ["carwash", "coffee"]
+  },
+  {
+    "name": "Z Cromwell Community (McNulty Road)",
+    "address": "McNulty Road",
+    "city": "Cromwell",
+    "location": { "type": "Point", "coordinates": [169.17547, -45.04734] },
+    "hours": { "open24_7": true, "closesAt": null },
+    "prices": { "z91": 2.67, "zxPremium": 2.87, "diesel": 1.97 },
+    "services": []
+  },
+  {
+    "name": "Z Cromwell Community (Murray Terrace)",
+    "address": "Murray Terrace",
+    "city": "Cromwell",
+    "location": { "type": "Point", "coordinates": [169.19885, -45.03651] },
+    "hours": { "open24_7": true, "closesAt": null },
+    "prices": { "z91": 2.86, "zxPremium": 3.06, "diesel": 2.2 },
+    "services": ["coffee"]
+  },
+  {
+    "name": "Z Aviation - Dargaville",
+    "address": "Hoanga Road",
+    "city": "Dargaville",
+    "location": { "type": "Point", "coordinates": [173.89422, -35.9397] },
+    "hours": { "open24_7": false, "closesAt": "22:00" },
+    "prices": { "z91": 2.9, "zxPremium": 3.1, "diesel": 2.24 },
+    "services": ["carwash", "lpg", "coffee"]
+  },
+  {
+    "name": "Z Green Island",
+    "address": "Main South Road",
+    "city": "Dunedin",
+    "location": { "type": "Point", "coordinates": [170.4315, -45.90133] },
+    "hours": { "open24_7": false, "closesAt": "21:00" },
+    "prices": { "z91": 2.69, "zxPremium": 2.89, "diesel": 2.02 },
+    "services": ["coffee"]
+  },
+  {
+    "name": "Z Kaikorai Valley",
+    "address": "248 Kaikorai Valley Road",
+    "city": "Dunedin",
+    "location": { "type": "Point", "coordinates": [170.47209, -45.87252] },
+    "hours": { "open24_7": true, "closesAt": null },
+    "prices": { "z91": 2.75, "zxPremium": 2.95, "diesel": 2.07 },
+    "services": ["carwash", "lpg", "coffee"]
+  },
+  {
+    "name": "Z South Dunedin",
+    "address": "351 Andersons Bay Road",
+    "city": "Dunedin",
+    "location": { "type": "Point", "coordinates": [170.50314, -45.89282] },
+    "hours": { "open24_7": false, "closesAt": "23:00" },
+    "prices": { "z91": 2.66, "zxPremium": 2.86, "diesel": 1.97 },
+    "services": ["carwash", "coffee"]
+  },
+  {
+    "name": "Z Truck Stop Dunedin Central",
+    "address": "61 Cumberland Street",
+    "city": "Dunedin",
+    "location": { "type": "Point", "coordinates": [170.50102, -45.88408] },
+    "hours": { "open24_7": true, "closesAt": null },
+    "prices": { "z91": null, "zxPremium": null, "diesel": 2.26 },
+    "services": []
+  },
+  {
+    "name": "Z Edgecumbe",
+    "address": "Bridge Street",
+    "city": "Edgecumbe",
+    "location": { "type": "Point", "coordinates": [176.82725, -37.97583] },
+    "hours": { "open24_7": true, "closesAt": null },
+    "prices": { "z91": 2.88, "zxPremium": null, "diesel": 2.21 },
+    "services": []
+  },
+  {
+    "name": "Z Geraldine",
+    "address": "44 Waihi Terrace",
+    "city": "Geraldine",
+    "location": { "type": "Point", "coordinates": [171.24243, -44.09] },
+    "hours": { "open24_7": false, "closesAt": "22:00" },
+    "prices": { "z91": 2.81, "zxPremium": 3.01, "diesel": 2.16 },
+    "services": ["carwash", "ev", "coffee"]
+  },
+  {
+    "name": "Z Whataupoko",
+    "address": "Cobden Street",
+    "city": "Gisborne",
+    "location": { "type": "Point", "coordinates": [178.02083, -38.66309] },
+    "hours": { "open24_7": false, "closesAt": "23:00" },
+    "prices": { "z91": 2.64, "zxPremium": 2.84, "diesel": 1.96 },
+    "services": ["coffee"]
+  },
+  {
+    "name": "Z Greymouth",
+    "address": "Whall Street",
+    "city": "Greymouth",
+    "location": { "type": "Point", "coordinates": [171.21257, -42.44943] },
+    "hours": { "open24_7": true, "closesAt": null },
+    "prices": { "z91": 2.6, "zxPremium": 2.8, "diesel": 1.91 },
+    "services": ["carwash", "coffee"]
+  },
+  {
+    "name": "Z Dinsdale",
+    "address": "Whatawhata Road",
+    "city": "Hamilton",
+    "location": { "type": "Point", "coordinates": [175.2473, -37.79515] },
+    "hours": { "open24_7": false, "closesAt": "23:00" },
+    "prices": { "z91": 2.82, "zxPremium": 3.02, "diesel": 2.16 },
+    "services": []
+  },
+  {
+    "name": "Z Eastside",
+    "address": "116 Grey Street",
+    "city": "Hamilton",
+    "location": { "type": "Point", "coordinates": [175.29672, -37.79923] },
+    "hours": { "open24_7": true, "closesAt": null },
+    "prices": { "z91": 2.67, "zxPremium": 2.87, "diesel": 1.98 },
+    "services": ["carwash", "lpg", "coffee"]
+  },
+  {
+    "name": "Z Five Cross Roads",
+    "address": "243 Peachgrove Road",
+    "city": "Hamilton",
+    "location": { "type": "Point", "coordinates": [175.29298, -37.77253] },
+    "hours": { "open24_7": true, "closesAt": null },
+    "prices": { "z91": 2.64, "zxPremium": 2.84, "diesel": 1.94 },
+    "services": ["lpg", "coffee"]
+  },
+  {
+    "name": "Z Frankton (Lincoln Street)",
+    "address": "Lincoln Street",
+    "city": "Hamilton",
+    "location": { "type": "Point", "coordinates": [175.25573, -37.78625] },
+    "hours": { "open24_7": true, "closesAt": null },
+    "prices": { "z91": 2.88, "zxPremium": 3.08, "diesel": 2.18 },
+    "services": ["carwash", "lpg", "coffee"]
+  },
+  {
+    "name": "Z Hamilton truck stop",
+    "address": "33 Lincoln Street",
+    "city": "Hamilton",
+    "location": { "type": "Point", "coordinates": [175.25525, -37.78566] },
+    "hours": { "open24_7": true, "closesAt": null },
+    "prices": { "z91": 2.83, "zxPremium": 3.03, "diesel": 2.16 },
+    "services": ["carwash"]
+  },
+  {
+    "name": "Z Pukete",
+    "address": "Te Rapa Road",
+    "city": "Hamilton",
+    "location": { "type": "Point", "coordinates": [175.24104, -37.75232] },
+    "hours": { "open24_7": true, "closesAt": null },
+    "prices": { "z91": 2.59, "zxPremium": 2.79, "diesel": 1.93 },
+    "services": ["carwash", "coffee"]
+  },
+  {
+    "name": "Z Rotokauri",
+    "address": "387 Wairere Drive",
+    "city": "Hamilton",
+    "location": { "type": "Point", "coordinates": [175.23068, -37.75411] },
+    "hours": { "open24_7": false, "closesAt": "22:00" },
+    "prices": { "z91": 2.93, "zxPremium": 3.13, "diesel": 2.24 },
+    "services": ["coffee"]
+  },
+  {
+    "name": "Z Tuhikaramea",
+    "address": "124-126 Kahikatea Drive",
+    "city": "Hamilton",
+    "location": { "type": "Point", "coordinates": [175.2711, -37.80766] },
+    "hours": { "open24_7": true, "closesAt": null },
+    "prices": { "z91": 2.83, "zxPremium": 3.03, "diesel": 2.17 },
+    "services": ["lpg"]
+  },
+  {
+    "name": "Z Whitiora",
+    "address": "Willoughby Street",
+    "city": "Hamilton",
+    "location": { "type": "Point", "coordinates": [175.27106, -37.78053] },
+    "hours": { "open24_7": false, "closesAt": "23:00" },
+    "prices": { "z91": 2.86, "zxPremium": 3.06, "diesel": 2.19 },
+    "services": ["ev"]
+  },
+  {
+    "name": "Z Hastings Truckstop",
+    "address": "Francis Hicks Avenue",
+    "city": "Hastings",
+    "location": { "type": "Point", "coordinates": [176.82623, -39.63422] },
+    "hours": { "open24_7": true, "closesAt": null },
+    "prices": { "z91": null, "zxPremium": null, "diesel": 2.16 },
+    "services": []
+  },
+  {
+    "name": "Z Mayfair",
+    "address": "Karamu Road North",
+    "city": "Hastings",
+    "location": { "type": "Point", "coordinates": [176.85604, -39.63663] },
+    "hours": { "open24_7": true, "closesAt": null },
+    "prices": { "z91": 2.81, "zxPremium": 3.01, "diesel": 2.14 },
+    "services": ["carwash", "ev", "lpg", "coffee"]
+  },
+  {
+    "name": "Z Parkvale",
+    "address": "701 Heretaunga Street East",
+    "city": "Hastings",
+    "location": { "type": "Point", "coordinates": [176.84919, -39.64799] },
+    "hours": { "open24_7": true, "closesAt": null },
+    "prices": { "z91": 2.71, "zxPremium": null, "diesel": 2.05 },
+    "services": ["carwash", "coffee"]
+  },
+  {
+    "name": "Z Saint Leonards",
+    "address": "Heretaunga Street West",
+    "city": "Hastings",
+    "location": { "type": "Point", "coordinates": [176.83829, -39.63773] },
+    "hours": { "open24_7": false, "closesAt": "22:00" },
+    "prices": { "z91": 2.79, "zxPremium": 2.99, "diesel": 2.11 },
+    "services": ["carwash", "lpg", "coffee"]
+  },
+  {
+    "name": "Z Bull Hill",
+    "address": "Havelock Road",
+    "city": "Havelock North",
+    "location": { "type": "Point", "coordinates": [176.87645, -39.66902] },
+    "hours": { "open24_7": false, "closesAt": "21:00" },
+    "prices": { "z91": 2.79, "zxPremium": 2.99, "diesel": 2.12 },
+    "services": ["carwash"]
+  },
+  {
+    "name": "Z Huntly",
+    "address": "Great South Road",
+    "city": "Huntly",
+    "location": { "type": "Point", "coordinates": [175.15836, -37.56752] },
+    "hours": { "open24_7": false, "closesAt": "21:00" },
+    "prices": { "z91": 2.7, "zxPremium": 2.9, "diesel": 2.05 },
+    "services": ["lpg", "coffee"]
+  },
+  {
+    "name": "Z Hāwera",
+    "address": "South Road",
+    "city": "Hāwera",
+    "location": { "type": "Point", "coordinates": [174.28156, -39.59385] },
+    "hours": { "open24_7": false, "closesAt": "23:00" },
+    "prices": { "z91": 2.79, "zxPremium": 2.99, "diesel": 2.11 },
+    "services": []
+  },
+  {
+    "name": "Z Inglewood",
+    "address": "47 Rata Street",
+    "city": "Inglewood",
+    "location": { "type": "Point", "coordinates": [174.2054, -39.15601] },
+    "hours": { "open24_7": true, "closesAt": null },
+    "prices": { "z91": 2.92, "zxPremium": 3.12, "diesel": 2.23 },
+    "services": ["carwash"]
+  },
+  {
+    "name": "Z Dee Street",
+    "address": "Dee Street",
+    "city": "Invercargill",
+    "location": { "type": "Point", "coordinates": [168.34692, -46.40511] },
+    "hours": { "open24_7": false, "closesAt": "22:00" },
+    "prices": { "z91": 2.64, "zxPremium": 2.84, "diesel": 1.99 },
+    "services": ["lpg", "coffee"]
+  },
+  {
+    "name": "Z Gladstone",
+    "address": "Lewis Street",
+    "city": "Invercargill",
+    "location": { "type": "Point", "coordinates": [168.34758, -46.39317] },
+    "hours": { "open24_7": false, "closesAt": "21:00" },
+    "prices": { "z91": 2.92, "zxPremium": 3.12, "diesel": 2.27 },
+    "services": ["carwash", "lpg", "coffee"]
+  },
+  {
+    "name": "Z Kaikohe",
+    "address": "Broadway",
+    "city": "Kaikohe",
+    "location": { "type": "Point", "coordinates": [173.80355, -35.40603] },
+    "hours": { "open24_7": true, "closesAt": null },
+    "prices": { "z91": 2.64, "zxPremium": 2.84, "diesel": 1.97 },
+    "services": ["ev"]
+  },
+  {
+    "name": "Z Kaikōura",
+    "address": "100 Beach Road",
+    "city": "Kaikōura",
+    "location": { "type": "Point", "coordinates": [173.67939, -42.39092] },
+    "hours": { "open24_7": false, "closesAt": "22:00" },
+    "prices": { "z91": 2.86, "zxPremium": 3.06, "diesel": 2.17 },
+    "services": ["ev", "coffee"]
+  },
+  {
+    "name": "Z Kaitāia",
+    "address": "Commerce Street",
+    "city": "Kaitāia",
+    "location": { "type": "Point", "coordinates": [173.26248, -35.1126] },
+    "hours": { "open24_7": false, "closesAt": "23:00" },
+    "prices": { "z91": 2.93, "zxPremium": 3.13, "diesel": 2.28 },
+    "services": ["coffee"]
+  },
+  {
+    "name": "Z Kawerau",
+    "address": "6 Islington Street",
+    "city": "Kawerau",
+    "location": { "type": "Point", "coordinates": [176.702, -38.08495] },
+    "hours": { "open24_7": false, "closesAt": "23:00" },
+    "prices": { "z91": 2.75, "zxPremium": 2.95, "diesel": 2.11 },
+    "services": ["ev"]
+  },
+  {
+    "name": "Z Levin (Coventry Street)",
+    "address": "Coventry Street",
+    "city": "Levin",
+    "location": { "type": "Point", "coordinates": [175.27129, -40.635] },
+    "hours": { "open24_7": true, "closesAt": null },
+    "prices": { "z91": 2.62, "zxPremium": 2.82, "diesel": 1.94 },
+    "services": ["carwash"]
+  },
+  {
+    "name": "Z Levin (Oxford Street)",
+    "address": "Oxford Street",
+    "city": "Levin",
+    "location": { "type": "Point", "coordinates": [175.27639, -40.63195] },
+    "hours": { "open24_7": true, "closesAt": null },
+    "prices": { "z91": 2.65, "zxPremium": 2.85, "diesel": 1.96 },
+    "services": ["carwash", "lpg"]
+  },
+  {
+    "name": "Z - Petone",
+    "address": "60 Hutt Road",
+    "city": "Lower Hutt",
+    "location": { "type": "Point", "coordinates": [174.86881, -41.22283] },
+    "hours": { "open24_7": false, "closesAt": "22:00" },
+    "prices": { "z91": 2.7, "zxPremium": null, "diesel": 2.04 },
+    "services": ["carwash", "coffee"]
+  },
+  {
+    "name": "Z Alicetown",
+    "address": "453 Hutt Road",
+    "city": "Lower Hutt",
+    "location": { "type": "Point", "coordinates": [174.88727, -41.21419] },
+    "hours": { "open24_7": false, "closesAt": "22:00" },
+    "prices": { "z91": 2.69, "zxPremium": 2.89, "diesel": 2.03 },
+    "services": ["lpg", "coffee"]
+  },
+  {
+    "name": "Z Gracefield",
+    "address": "Seaview Road",
+    "city": "Lower Hutt",
+    "location": { "type": "Point", "coordinates": [174.90611, -41.23626] },
+    "hours": { "open24_7": false, "closesAt": "23:00" },
+    "prices": { "z91": 2.85, "zxPremium": 3.05, "diesel": 2.17 },
+    "services": ["carwash", "lpg", "coffee"]
+  },
+  {
+    "name": "Z High Street",
+    "address": "834 High Street",
+    "city": "Lower Hutt",
+    "location": { "type": "Point", "coordinates": [174.93736, -41.19789] },
+    "hours": { "open24_7": false, "closesAt": "21:00" },
+    "prices": { "z91": 2.78, "zxPremium": 2.98, "diesel": 2.13 },
+    "services": []
+  },
+  {
+    "name": "Z Lower Hutt Central",
+    "address": "549 High Street",
+    "city": "Lower Hutt",
+    "location": { "type": "Point", "coordinates": [174.91418, -41.20403] },
+    "hours": { "open24_7": false, "closesAt": "22:00" },
+    "prices": { "z91": 2.63, "zxPremium": 2.83, "diesel": 1.99 },
+    "services": ["coffee"]
+  },
+  {
+    "name": "Z Seaview Diesel",
+    "address": "Barnes Street",
+    "city": "Lower Hutt",
+    "location": { "type": "Point", "coordinates": [174.90859, -41.24287] },
+    "hours": { "open24_7": false, "closesAt": "22:00" },
+    "prices": { "z91": 2.91, "zxPremium": 3.11, "diesel": 2.26 },
+    "services": ["ev", "lpg", "coffee"]
+  },
+  {
+    "name": "Z Marton",
+    "address": "Broadway",
+    "city": "Marton",
+    "location": { "type": "Point", "coordinates": [175.37899, -40.06526] },
+    "hours": { "open24_7": true, "closesAt": null },
+    "prices": { "z91": 2.63, "zxPremium": 2.83, "diesel": 1.97 },
+    "services": ["carwash", "lpg", "coffee"]
+  },
+  {
+    "name": "Z Lansdowne",
+    "address": "Chapel Street",
+    "city": "Masterton",
+    "location": { "type": "Point", "coordinates": [175.65835, -40.95021] },
+    "hours": { "open24_7": true, "closesAt": null },
+    "prices": { "z91": 2.85, "zxPremium": 3.05, "diesel": 2.18 },
+    "services": ["ev", "lpg", "coffee"]
+  },
+  {
+    "name": "Z Matamata",
+    "address": "Peria Road",
+    "city": "Matamata",
+    "location": { "type": "Point", "coordinates": [175.77045, -37.80799] },
+    "hours": { "open24_7": false, "closesAt": "22:00" },
+    "prices": { "z91": 2.89, "zxPremium": 3.09, "diesel": 2.24 },
+    "services": ["carwash", "coffee"]
+  },
+  {
+    "name": "Z Morrinsville",
+    "address": "Thames Street",
+    "city": "Morrinsville",
+    "location": { "type": "Point", "coordinates": [175.52666, -37.6588] },
+    "hours": { "open24_7": false, "closesAt": "23:00" },
+    "prices": { "z91": 2.68, "zxPremium": 2.88, "diesel": 2.03 },
+    "services": ["lpg", "coffee"]
+  },
+  {
+    "name": "Z Mosgiel",
+    "address": "Gladstone Road South",
+    "city": "Mosgiel",
+    "location": { "type": "Point", "coordinates": [170.3541, -45.88619] },
+    "hours": { "open24_7": true, "closesAt": null },
+    "prices": { "z91": 2.68, "zxPremium": null, "diesel": 2.0 },
+    "services": ["lpg", "coffee"]
+  },
+  {
+    "name": "Z Central Parade",
+    "address": "500 Maunganui Road",
+    "city": "Mount Maunganui",
+    "location": { "type": "Point", "coordinates": [176.19959, -37.6542] },
+    "hours": { "open24_7": false, "closesAt": "22:00" },
+    "prices": { "z91": 2.84, "zxPremium": 3.04, "diesel": 2.2 },
+    "services": ["carwash"]
+  },
+  {
+    "name": "Z Hewletts Road",
+    "address": "81 Hewletts Road",
+    "city": "Mount Maunganui",
+    "location": { "type": "Point", "coordinates": [176.19925, -37.66614] },
+    "hours": { "open24_7": true, "closesAt": null },
+    "prices": { "z91": 2.89, "zxPremium": 3.09, "diesel": 2.25 },
+    "services": ["ev", "coffee"]
+  },
+  {
+    "name": "Z Mataruahou",
+    "address": "Tennyson Street",
+    "city": "Napier",
+    "location": { "type": "Point", "coordinates": [176.91148, -39.49366] },
+    "hours": { "open24_7": true, "closesAt": null },
+    "prices": { "z91": 2.94, "zxPremium": 3.14, "diesel": 2.27 },
+    "services": ["lpg", "coffee"]
+  },
+  {
+    "name": "Z Napier Truckstop",
+    "address": "Austin Street",
+    "city": "Napier",
+    "location": { "type": "Point", "coordinates": [176.88581, -39.50177] },
+    "hours": { "open24_7": true, "closesAt": null },
+    "prices": { "z91": null, "zxPremium": null, "diesel": 2.09 },
+    "services": []
+  },
+  {
+    "name": "Z Tamatea",
+    "address": "6 Durham Avenue",
+    "city": "Napier",
+    "location": { "type": "Point", "coordinates": [176.86858, -39.50946] },
+    "hours": { "open24_7": false, "closesAt": "23:00" },
+    "prices": { "z91": 2.93, "zxPremium": 3.13, "diesel": 2.26 },
+    "services": ["carwash", "lpg", "coffee"]
+  },
+  {
+    "name": "Z Te Ihooterei",
+    "address": "Main North Road",
+    "city": "Napier",
+    "location": { "type": "Point", "coordinates": [176.87028, -39.43697] },
+    "hours": { "open24_7": true, "closesAt": null },
+    "prices": { "z91": 2.91, "zxPremium": 3.11, "diesel": 2.26 },
+    "services": ["carwash", "ev"]
+  },
+  {
+    "name": "Z Stoke",
+    "address": "Main Road Stoke",
+    "city": "Nelson",
+    "location": { "type": "Point", "coordinates": [173.22506, -41.31905] },
+    "hours": { "open24_7": true, "closesAt": null },
+    "prices": { "z91": 2.69, "zxPremium": 2.89, "diesel": 2.01 },
+    "services": ["carwash", "coffee"]
+  },
+  {
+    "name": "Z The Wood",
+    "address": "106 Rutherford Street",
+    "city": "Nelson",
+    "location": { "type": "Point", "coordinates": [173.28055, -41.27469] },
+    "hours": { "open24_7": true, "closesAt": null },
+    "prices": { "z91": 2.67, "zxPremium": 2.87, "diesel": 2.0 },
+    "services": ["carwash", "ev", "lpg", "coffee"]
+  },
+  {
+    "name": "Z Washington Valley",
+    "address": "Hay Street",
+    "city": "Nelson",
+    "location": { "type": "Point", "coordinates": [173.27515, -41.26454] },
+    "hours": { "open24_7": true, "closesAt": null },
+    "prices": { "z91": 2.81, "zxPremium": 3.01, "diesel": 2.16 },
+    "services": ["ev", "lpg", "coffee"]
+  },
+  {
+    "name": "Z Glen Avon",
+    "address": "State Highway 3",
+    "city": "New Plymouth",
+    "location": { "type": "Point", "coordinates": [174.11039, -39.05112] },
+    "hours": { "open24_7": false, "closesAt": "21:00" },
+    "prices": { "z91": 2.89, "zxPremium": 3.09, "diesel": 2.24 },
+    "services": ["carwash", "lpg", "coffee"]
+  },
+  {
+    "name": "Z Huatoki",
+    "address": "Courtenay Street",
+    "city": "New Plymouth",
+    "location": { "type": "Point", "coordinates": [174.07688, -39.05766] },
+    "hours": { "open24_7": false, "closesAt": "22:00" },
+    "prices": { "z91": 2.69, "zxPremium": 2.89, "diesel": 2.02 },
+    "services": ["carwash", "ev"]
+  },
+  {
+    "name": "Z Merrilands",
+    "address": "202-204 Mangorei Road",
+    "city": "New Plymouth",
+    "location": { "type": "Point", "coordinates": [174.10287, -39.06689] },
+    "hours": { "open24_7": false, "closesAt": "22:00" },
+    "prices": { "z91": 2.83, "zxPremium": 3.03, "diesel": 2.16 },
+    "services": ["carwash", "ev", "lpg"]
+  },
+  {
+    "name": "Z Ngatea",
+    "address": "Orchard West Road",
+    "city": "Ngatea",
+    "location": { "type": "Point", "coordinates": [175.49082, -37.2763] },
+    "hours": { "open24_7": false, "closesAt": "23:00" },
+    "prices": { "z91": 2.76, "zxPremium": 2.96, "diesel": 2.08 },
+    "services": []
+  },
+  {
+    "name": "Z Ngāruawāhia",
+    "address": "Martin Street",
+    "city": "Ngāruawāhia",
+    "location": { "type": "Point", "coordinates": [175.14967, -37.66833] },
+    "hours": { "open24_7": true, "closesAt": null },
+    "prices": { "z91": 2.81, "zxPremium": 3.01, "diesel": 2.14 },
+    "services": ["coffee"]
+  },
+  {
+    "name": "Z Paeroa",
+    "address": "Belmont Road",
+    "city": "Paeroa",
+    "location": { "type": "Point", "coordinates": [175.66812, -37.37722] },
+    "hours": { "open24_7": true, "closesAt": null },
+    "prices": { "z91": 2.75, "zxPremium": 2.95, "diesel": 2.06 },
+    "services": ["ev", "lpg", "coffee"]
+  },
+  {
+    "name": "Z Palmerston",
+    "address": "Ronaldsay Street",
+    "city": "Palmerston",
+    "location": { "type": "Point", "coordinates": [170.71455, -45.48546] },
+    "hours": { "open24_7": true, "closesAt": null },
+    "prices": { "z91": 2.94, "zxPremium": 3.14, "diesel": 2.27 },
+    "services": ["lpg", "coffee"]
+  },
+  {
+    "name": "Z Higgins Te Matai",
+    "address": "Te Matai Road",
+    "city": "Palmerston North",
+    "location": { "type": "Point", "coordinates": [175.69906, -40.3301] },
+    "hours": { "open24_7": false, "closesAt": "23:00" },
+    "prices": { "z91": 2.61, "zxPremium": 2.81, "diesel": 1.93 },
+    "services": ["carwash"]
+  },
+  {
+    "name": "Z Palmerston North Truck Stop",
+    "address": "Edmunds Way",
+    "city": "Palmerston North",
+    "location": { "type": "Point", "coordinates": [175.62658, -40.32299] },
+    "hours": { "open24_7": true, "closesAt": null },
+    "prices": { "z91": null, "zxPremium": null, "diesel": 2.07 },
+    "services": []
+  },
+  {
+    "name": "Z Pioneer Highway",
+    "address": "Pioneer Highway",
+    "city": "Palmerston North",
+    "location": { "type": "Point", "coordinates": [175.5931, -40.3647] },
+    "hours": { "open24_7": true, "closesAt": null },
+    "prices": { "z91": 2.68, "zxPremium": 2.88, "diesel": 2.02 },
+    "services": ["ev", "coffee"]
+  },
+  {
+    "name": "Z Terrace End",
+    "address": "Main Street",
+    "city": "Palmerston North",
+    "location": { "type": "Point", "coordinates": [175.62933, -40.34847] },
+    "hours": { "open24_7": false, "closesAt": "21:00" },
+    "prices": { "z91": 2.84, "zxPremium": 3.04, "diesel": 2.19 },
+    "services": ["coffee"]
+  },
+  {
+    "name": "Z Raumati Beach",
+    "address": "Kapiti Road",
+    "city": "Paraparaumu",
+    "location": { "type": "Point", "coordinates": [174.99747, -40.90661] },
+    "hours": { "open24_7": true, "closesAt": null },
+    "prices": { "z91": 2.69, "zxPremium": null, "diesel": 2.03 },
+    "services": ["carwash", "coffee"]
+  },
+  {
+    "name": "Z Picton",
+    "address": "High Street",
+    "city": "Picton",
+    "location": { "type": "Point", "coordinates": [174.0064, -41.29206] },
+    "hours": { "open24_7": true, "closesAt": null },
+    "prices": { "z91": 2.77, "zxPremium": 2.97, "diesel": 2.08 },
+    "services": []
+  },
+  {
+    "name": "Z Paremata",
+    "address": "143 Mana Esplanade",
+    "city": "Porirua",
+    "location": { "type": "Point", "coordinates": [174.86733, -41.09129] },
+    "hours": { "open24_7": false, "closesAt": "21:00" },
+    "prices": { "z91": 2.83, "zxPremium": 3.03, "diesel": 2.17 },
+    "services": ["lpg"]
+  },
+  {
+    "name": "Z Rānui",
+    "address": "5 Mungavin Avenue",
+    "city": "Porirua",
+    "location": { "type": "Point", "coordinates": [174.8479, -41.13805] },
+    "hours": { "open24_7": false, "closesAt": "22:00" },
+    "prices": { "z91": 2.9, "zxPremium": 3.1, "diesel": 2.21 },
+    "services": ["carwash"]
+  },
+  {
+    "name": "Z Truck Stop Plimmerton",
+    "address": "Plimmerton",
+    "city": "Porirua",
+    "location": { "type": "Point", "coordinates": [174.87308, -41.0765] },
+    "hours": { "open24_7": true, "closesAt": null },
+    "prices": { "z91": null, "zxPremium": null, "diesel": 2.15 },
+    "services": []
+  },
+  {
+    "name": "Z Putāruru",
+    "address": "Tīrau Street",
+    "city": "Putāruru",
+    "location": { "type": "Point", "coordinates": [175.78025, -38.04774] },
+    "hours": { "open24_7": true, "closesAt": null },
+    "prices": { "z91": 2.92, "zxPremium": null, "diesel": 2.26 },
+    "services": []
+  },
+  {
+    "name": "Z Frankton (Frankton Road)",
+    "address": "846 Frankton Road",
+    "city": "Queenstown",
+    "location": { "type": "Point", "coordinates": [168.71619, -45.01717] },
+    "hours": { "open24_7": true, "closesAt": null },
+    "prices": { "z91": 2.79, "zxPremium": 2.99, "diesel": 2.1 },
+    "services": ["carwash"]
+  },
+  {
+    "name": "Z Rangiora",
+    "address": "186 High Street",
+    "city": "Rangiora",
+    "location": { "type": "Point", "coordinates": [172.59011, -43.30384] },
+    "hours": { "open24_7": false, "closesAt": "00:00" },
+    "prices": { "z91": 2.6, "zxPremium": 2.8, "diesel": 1.91 },
+    "services": ["carwash", "ev", "lpg", "coffee"]
+  },
+  {
+    "name": "Z Richmond",
+    "address": "Gladstone Road",
+    "city": "Richmond",
+    "location": { "type": "Point", "coordinates": [173.18008, -41.33742] },
+    "hours": { "open24_7": true, "closesAt": null },
+    "prices": { "z91": 2.85, "zxPremium": 3.05, "diesel": 2.16 },
+    "services": ["coffee"]
+  },
+  {
+    "name": "Z Rolleston",
+    "address": "Main South Road",
+    "city": "Rolleston",
+    "location": { "type": "Point", "coordinates": [172.37727, -43.5917] },
+    "hours": { "open24_7": false, "closesAt": "23:00" },
+    "prices": { "z91": 2.82, "zxPremium": 3.02, "diesel": 2.12 },
+    "services": ["carwash", "lpg", "coffee"]
+  },
+  {
+    "name": "Z - Rotorua Truck Stop",
+    "address": "Sala Street",
+    "city": "Rotorua",
+    "location": { "type": "Point", "coordinates": [176.26366, -38.15455] },
+    "hours": { "open24_7": true, "closesAt": null },
+    "prices": { "z91": null, "zxPremium": null, "diesel": 1.97 },
+    "services": []
+  },
+  {
+    "name": "Z Fairy Springs",
+    "address": "Fairy Springs Road",
+    "city": "Rotorua",
+    "location": { "type": "Point", "coordinates": [176.23073, -38.12318] },
+    "hours": { "open24_7": false, "closesAt": "22:00" },
+    "prices": { "z91": 2.88, "zxPremium": 3.08, "diesel": 2.2 },
+    "services": ["carwash", "lpg"]
+  },
+  {
+    "name": "Z Rotorua Central",
+    "address": "227-233 Fenton Street",
+    "city": "Rotorua",
+    "location": { "type": "Point", "coordinates": [176.25327, -38.14198] },
+    "hours": { "open24_7": true, "closesAt": null },
+    "prices": { "z91": 2.85, "zxPremium": 3.05, "diesel": 2.21 },
+    "services": ["carwash", "coffee"]
+  },
+  {
+    "name": "Z Sanson",
+    "address": "Dundas Road",
+    "city": "Sanson",
+    "location": { "type": "Point", "coordinates": [175.42303, -40.21965] },
+    "hours": { "open24_7": true, "closesAt": null },
+    "prices": { "z91": 2.9, "zxPremium": 3.1, "diesel": 2.21 },
+    "services": ["ev", "coffee"]
+  },
+  {
+    "name": "Z Stratford",
+    "address": "Broadway",
+    "city": "Stratford",
+    "location": { "type": "Point", "coordinates": [174.28344, -39.33735] },
+    "hours": { "open24_7": false, "closesAt": "23:00" },
+    "prices": { "z91": 2.87, "zxPremium": 3.07, "diesel": 2.2 },
+    "services": ["lpg", "coffee"]
+  },
+  {
+    "name": "Z Taradale",
+    "address": "21 Lee Road",
+    "city": "Taradale",
+    "location": { "type": "Point", "coordinates": [176.84941, -39.53523] },
+    "hours": { "open24_7": false, "closesAt": "21:00" },
+    "prices": { "z91": 2.65, "zxPremium": 2.85, "diesel": 1.98 },
+    "services": ["carwash", "ev", "coffee"]
+  },
+  {
+    "name": "Z Tauhara",
+    "address": "Bella George Lane",
+    "city": "Taupō",
+    "location": { "type": "Point", "coordinates": [176.10907, -38.70438] },
+    "hours": { "open24_7": true, "closesAt": null },
+    "prices": { "z91": 2.69, "zxPremium": 2.89, "diesel": 2.04 },
+    "services": ["carwash", "coffee"]
+  },
+  {
+    "name": "Z Taupo",
+    "address": "Rangatira Park",
+    "city": "Taupō",
+    "location": { "type": "Point", "coordinates": [176.07403, -38.68929] },
+    "hours": { "open24_7": false, "closesAt": "21:00" },
+    "prices": { "z91": 2.93, "zxPremium": 3.13, "diesel": 2.25 },
+    "services": ["carwash", "coffee"]
+  },
+  {
+    "name": "U-GO Fifteenth Avenue",
+    "address": "Tauranga South",
+    "city": "Tauranga",
+    "location": { "type": "Point", "coordinates": [176.16493, -37.7109] },
+    "hours": { "open24_7": true, "closesAt": null },
+    "prices": { "z91": 2.88, "zxPremium": 3.08, "diesel": 2.21 },
+    "services": ["ev", "lpg", "coffee"]
+  },
+  {
+    "name": "Z Bethlehem",
+    "address": "253B State Highway 2",
+    "city": "Tauranga",
+    "location": { "type": "Point", "coordinates": [176.10703, -37.69613] },
+    "hours": { "open24_7": true, "closesAt": null },
+    "prices": { "z91": 2.71, "zxPremium": 2.91, "diesel": 2.06 },
+    "services": ["lpg", "coffee"]
+  },
+  {
+    "name": "Z Eleventh Avenue",
+    "address": "535 Cameron Road",
+    "city": "Tauranga",
+    "location": { "type": "Point", "coordinates": [176.15901, -37.69789] },
+    "hours": { "open24_7": true, "closesAt": null },
+    "prices": { "z91": 2.83, "zxPremium": 3.03, "diesel": 2.14 },
+    "services": []
+  },
+  {
+    "name": "Z Palm Beach",
+    "address": "16 Domain Road",
+    "city": "Tauranga",
+    "location": { "type": "Point", "coordinates": [176.28436, -37.69911] },
+    "hours": { "open24_7": true, "closesAt": null },
+    "prices": { "z91": 2.64, "zxPremium": 2.84, "diesel": 1.96 },
+    "services": ["carwash", "ev"]
+  },
+  {
+    "name": "Z Te Awamutu",
+    "address": "Sloane Street",
+    "city": "Te Awamutu",
+    "location": { "type": "Point", "coordinates": [175.32473, -38.01489] },
+    "hours": { "open24_7": true, "closesAt": null },
+    "prices": { "z91": 2.69, "zxPremium": null, "diesel": 2.03 },
+    "services": ["carwash", "ev", "coffee"]
+  },
+  {
+    "name": "Z Te Kūiti",
+    "address": "Te Kumi Road",
+    "city": "Te Kūiti",
+    "location": { "type": "Point", "coordinates": [175.15261, -38.32394] },
+    "hours": { "open24_7": true, "closesAt": null },
+    "prices": { "z91": 2.86, "zxPremium": 3.06, "diesel": 2.17 },
+    "services": ["carwash", "coffee"]
+  },
+  {
+    "name": "Z Te Puke",
+    "address": "Jellicoe Street",
+    "city": "Te Puke",
+    "location": { "type": "Point", "coordinates": [176.33058, -37.78521] },
+    "hours": { "open24_7": true, "closesAt": null },
+    "prices": { "z91": 2.62, "zxPremium": 2.82, "diesel": 1.94 },
+    "services": ["lpg"]
+  },
+  {
+    "name": "Z Seaview",
+    "address": "Theodosia Street",
+    "city": "Timaru",
+    "location": { "type": "Point", "coordinates": [171.24759, -44.39362] },
+    "hours": { "open24_7": true, "closesAt": null },
+    "prices": { "z91": 2.65, "zxPremium": 2.85, "diesel": 1.99 },
+    "services": ["carwash", "lpg", "coffee"]
+  },
+  {
+    "name": "Z Stafford Street",
+    "address": "Stafford Street",
+    "city": "Timaru",
+    "location": { "type": "Point", "coordinates": [171.25614, -44.40111] },
+    "hours": { "open24_7": true, "closesAt": null },
+    "prices": { "z91": 2.75, "zxPremium": null, "diesel": 2.07 },
+    "services": ["carwash"]
+  },
+  {
+    "name": "Z Energy Truck Stop",
+    "address": "Commercial Street",
+    "city": "Tākaka",
+    "location": { "type": "Point", "coordinates": [172.80726, -40.85651] },
+    "hours": { "open24_7": true, "closesAt": null },
+    "prices": { "z91": null, "zxPremium": null, "diesel": 2.18 },
+    "services": []
+  },
+  {
+    "name": "Z Tūrangi (Burger King Drivethrough)",
+    "address": "Burger King Drivethrough",
+    "city": "Tūrangi",
+    "location": { "type": "Point", "coordinates": [175.80989, -38.99068] },
+    "hours": { "open24_7": true, "closesAt": null },
+    "prices": { "z91": 2.9, "zxPremium": 3.1, "diesel": 2.26 },
+    "services": ["carwash", "ev", "lpg", "coffee"]
+  },
+  {
+    "name": "Z Tūrangi (Te Rangitukehu Street)",
+    "address": "Te Rangitukehu Street",
+    "city": "Tūrangi",
+    "location": { "type": "Point", "coordinates": [175.80287, -38.99836] },
+    "hours": { "open24_7": true, "closesAt": null },
+    "prices": { "z91": null, "zxPremium": null, "diesel": 2.08 },
+    "services": ["carwash", "lpg", "coffee"]
+  },
+  {
+    "name": "Z Brown Owl",
+    "address": "1193 Fergusson Drive",
+    "city": "Upper Hutt",
+    "location": { "type": "Point", "coordinates": [175.09727, -41.10891] },
+    "hours": { "open24_7": false, "closesAt": "23:00" },
+    "prices": { "z91": 2.92, "zxPremium": 3.12, "diesel": 2.26 },
+    "services": ["lpg", "coffee"]
+  },
+  {
+    "name": "Z Heretaunga",
+    "address": "430 Fergusson Drive",
+    "city": "Upper Hutt",
+    "location": { "type": "Point", "coordinates": [175.03256, -41.13715] },
+    "hours": { "open24_7": false, "closesAt": "23:00" },
+    "prices": { "z91": 2.87, "zxPremium": null, "diesel": 2.22 },
+    "services": ["coffee"]
+  },
+  {
+    "name": "Z Moonshine Road",
+    "address": "Moonshine Road",
+    "city": "Upper Hutt",
+    "location": { "type": "Point", "coordinates": [175.03932, -41.12463] },
+    "hours": { "open24_7": true, "closesAt": null },
+    "prices": { "z91": 2.7, "zxPremium": 2.9, "diesel": 2.01 },
+    "services": ["lpg", "coffee"]
+  },
+  {
+    "name": "Z Waikuku",
+    "address": "1413 Main North Road",
+    "city": "Waikuku",
+    "location": { "type": "Point", "coordinates": [172.68403, -43.29513] },
+    "hours": { "open24_7": true, "closesAt": null },
+    "prices": { "z91": 2.85, "zxPremium": 3.05, "diesel": 2.2 },
+    "services": ["carwash"]
+  },
+  {
+    "name": "Z Waiouru",
+    "address": "43 State Highway 1",
+    "city": "Waiouru",
+    "location": { "type": "Point", "coordinates": [175.66932, -39.47934] },
+    "hours": { "open24_7": false, "closesAt": "21:00" },
+    "prices": { "z91": 2.63, "zxPremium": 2.83, "diesel": 1.95 },
+    "services": ["coffee"]
+  },
+  {
+    "name": "Z Stephenson Transport",
+    "address": "Ruataniwha Street",
+    "city": "Waipawa",
+    "location": { "type": "Point", "coordinates": [176.58479, -39.94555] },
+    "hours": { "open24_7": true, "closesAt": null },
+    "prices": { "z91": 2.92, "zxPremium": 3.12, "diesel": 2.23 },
+    "services": ["carwash"]
+  },
+  {
+    "name": "Z Wairoa",
+    "address": "Achilles Street",
+    "city": "Wairoa",
+    "location": { "type": "Point", "coordinates": [177.41798, -39.0357] },
+    "hours": { "open24_7": true, "closesAt": null },
+    "prices": { "z91": 2.79, "zxPremium": 2.99, "diesel": 2.15 },
+    "services": ["ev", "coffee"]
+  },
+  {
+    "name": "Z Broadway",
+    "address": "Broadway",
+    "city": "Wellington",
+    "location": { "type": "Point", "coordinates": [174.81069, -41.32567] },
+    "hours": { "open24_7": false, "closesAt": "21:00" },
+    "prices": { "z91": 2.73, "zxPremium": 2.93, "diesel": 2.08 },
+    "services": ["coffee"]
+  },
+  {
+    "name": "Z Johnsonville",
+    "address": "Johnsonville Road",
+    "city": "Wellington",
+    "location": { "type": "Point", "coordinates": [174.80672, -41.22622] },
+    "hours": { "open24_7": true, "closesAt": null },
+    "prices": { "z91": 2.77, "zxPremium": 2.97, "diesel": 2.08 },
+    "services": ["lpg", "coffee"]
+  },
+  {
+    "name": "Z Kilbirnie",
+    "address": "Coutts Street",
+    "city": "Wellington",
+    "location": { "type": "Point", "coordinates": [174.79441, -41.32005] },
+    "hours": { "open24_7": false, "closesAt": "22:00" },
+    "prices": { "z91": 2.92, "zxPremium": 3.12, "diesel": 2.26 },
+    "services": ["carwash"]
+  },
+  {
+    "name": "Z Miramar",
+    "address": "Miramar Avenue",
+    "city": "Wellington",
+    "location": { "type": "Point", "coordinates": [174.81398, -41.31494] },
+    "hours": { "open24_7": false, "closesAt": "23:00" },
+    "prices": { "z91": 2.81, "zxPremium": 3.01, "diesel": 2.12 },
+    "services": ["carwash", "lpg", "coffee"]
+  },
+  {
+    "name": "Z Newtown",
+    "address": "41 Constable Street",
+    "city": "Wellington",
+    "location": { "type": "Point", "coordinates": [174.78182, -41.31319] },
+    "hours": { "open24_7": true, "closesAt": null },
+    "prices": { "z91": 2.72, "zxPremium": 2.92, "diesel": 2.06 },
+    "services": ["carwash", "coffee"]
+  },
+  {
+    "name": "Z Te Aro (Taranaki Street)",
+    "address": "155 Taranaki Street",
+    "city": "Wellington",
+    "location": { "type": "Point", "coordinates": [174.77659, -41.29712] },
+    "hours": { "open24_7": true, "closesAt": null },
+    "prices": { "z91": 2.76, "zxPremium": 2.96, "diesel": null },
+    "services": ["carwash", "coffee"]
+  },
+  {
+    "name": "Z Te Aro (Vivian Street)",
+    "address": "174 Vivian Street",
+    "city": "Wellington",
+    "location": { "type": "Point", "coordinates": [174.77444, -41.29435] },
+    "hours": { "open24_7": true, "closesAt": null },
+    "prices": { "z91": 2.68, "zxPremium": 2.88, "diesel": 2.03 },
+    "services": ["lpg"]
+  },
+  {
+    "name": "Z Allandale",
+    "address": "3 King Street",
+    "city": "Whakatāne",
+    "location": { "type": "Point", "coordinates": [176.98264, -37.95876] },
+    "hours": { "open24_7": false, "closesAt": "22:00" },
+    "prices": { "z91": 2.79, "zxPremium": 2.99, "diesel": 2.11 },
+    "services": ["ev", "lpg"]
+  },
+  {
+    "name": "Z Awakeri",
+    "address": "State Highway 30",
+    "city": "Whakatāne",
+    "location": { "type": "Point", "coordinates": [176.89105, -37.99868] },
+    "hours": { "open24_7": false, "closesAt": "23:00" },
+    "prices": { "z91": 2.8, "zxPremium": 3.0, "diesel": 2.14 },
+    "services": ["carwash", "lpg", "coffee"]
+  },
+  {
+    "name": "Z London Street",
+    "address": "London Street",
+    "city": "Whanganui",
+    "location": { "type": "Point", "coordinates": [175.03533, -39.92665] },
+    "hours": { "open24_7": true, "closesAt": null },
+    "prices": { "z91": 2.75, "zxPremium": 2.95, "diesel": 2.05 },
+    "services": ["lpg", "coffee"]
+  },
+  {
+    "name": "Z Whanganui East",
+    "address": "Dublin Street",
+    "city": "Whanganui",
+    "location": { "type": "Point", "coordinates": [175.04962, -39.92145] },
+    "hours": { "open24_7": false, "closesAt": "22:00" },
+    "prices": { "z91": 2.85, "zxPremium": 3.05, "diesel": 2.16 },
+    "services": ["carwash", "coffee"]
+  },
+  {
+    "name": "Z Kensington",
+    "address": "Nixon Street",
+    "city": "Whangārei",
+    "location": { "type": "Point", "coordinates": [174.3219, -35.70847] },
+    "hours": { "open24_7": true, "closesAt": null },
+    "prices": { "z91": 2.72, "zxPremium": 2.92, "diesel": 2.02 },
+    "services": ["lpg", "coffee"]
+  },
+  {
+    "name": "Z Te Kamo",
+    "address": "Kamo Road",
+    "city": "Whangārei",
+    "location": { "type": "Point", "coordinates": [174.30158, -35.68424] },
+    "hours": { "open24_7": false, "closesAt": "21:00" },
+    "prices": { "z91": 2.84, "zxPremium": 3.04, "diesel": 2.17 },
+    "services": ["carwash", "coffee"]
+  },
+  {
+    "name": "Z Truck Stop Riverside",
+    "address": "Kioreroa Road",
+    "city": "Whangārei",
+    "location": { "type": "Point", "coordinates": [174.33197, -35.74155] },
+    "hours": { "open24_7": true, "closesAt": null },
+    "prices": { "z91": null, "zxPremium": null, "diesel": 2.08 },
+    "services": []
+  },
+  {
+    "name": "Z U-GO Vinetown",
+    "address": "47 Porowini Avenue",
+    "city": "Whangārei",
+    "location": { "type": "Point", "coordinates": [174.32238, -35.73227] },
+    "hours": { "open24_7": true, "closesAt": null },
+    "prices": { "z91": 2.85, "zxPremium": 3.05, "diesel": 2.16 },
+    "services": ["lpg", "coffee"]
+  },
+  {
+    "name": "Z Whitianga",
+    "address": "85 Albert Street",
+    "city": "Whitianga",
+    "location": { "type": "Point", "coordinates": [175.70386, -36.83617] },
+    "hours": { "open24_7": false, "closesAt": "22:00" },
+    "prices": { "z91": 2.77, "zxPremium": 2.97, "diesel": 2.12 },
+    "services": ["carwash", "lpg"]
+  },
+  {
+    "name": "Z South Hill",
+    "address": "Severn Street",
+    "city": "Ōamaru",
+    "location": { "type": "Point", "coordinates": [170.96788, -45.09827] },
+    "hours": { "open24_7": false, "closesAt": "22:00" },
+    "prices": { "z91": 2.84, "zxPremium": 3.04, "diesel": 2.15 },
+    "services": ["carwash", "lpg", "coffee"]
+  },
+  {
+    "name": "Z Ōamaru",
+    "address": "Thames Highway",
+    "city": "Ōamaru",
+    "location": { "type": "Point", "coordinates": [170.99687, -45.06531] },
+    "hours": { "open24_7": true, "closesAt": null },
+    "prices": { "z91": 2.93, "zxPremium": 3.13, "diesel": 2.25 },
+    "services": ["carwash", "coffee"]
+  },
+  {
+    "name": "Z Aviation",
+    "address": "Gault Road",
+    "city": "Ōpōtiki",
+    "location": { "type": "Point", "coordinates": [177.30239, -38.02332] },
+    "hours": { "open24_7": false, "closesAt": "21:00" },
+    "prices": { "z91": 2.82, "zxPremium": 3.02, "diesel": 2.13 },
+    "services": ["carwash", "lpg"]
+  }
 ]

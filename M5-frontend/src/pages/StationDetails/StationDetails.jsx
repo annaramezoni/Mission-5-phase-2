@@ -9,10 +9,12 @@ import lpgSwapIcon from "../../../../design-assets/CTRL-Z-dev-assets/icons/servi
 import NavbarTop from "../../sharedComponents/NavbarTop";
 import NavbarBottom from "../../sharedComponents/NavbarBottom";
 import Footer from "../../sharedComponents/Footer";
+import StationMap from "../../sharedComponents/StationMap";
 
 import { useNavigate } from "react-router";
+import { useEffect, useState } from "react";
 
-const fuelPrices = [
+/*const fuelPrices = [
   {
     fuel: "Z91",
     price: "$2.79",
@@ -25,7 +27,26 @@ const fuelPrices = [
     fuel: "Diesel",
     price: "$2.09",
   },
-];
+]; */
+
+/*const services = [
+  {
+    label: "Car wash",
+    icon: carWashIcon,
+  },
+  {
+    label: "EV charging",
+    icon: evChargingIcon,
+  },
+  {
+    label: "LPG swap",
+    icon: lpgSwapIcon,
+  },
+  {
+    label: "Coffee",
+    icon: coffeeIcon,
+  },
+]; */
 
 const services = [
   {
@@ -48,6 +69,68 @@ const services = [
 
 export default function StationDetails() {
   const navigate = useNavigate();
+
+  const [station, setStation] = useState(null);
+
+  const fuelPrices = station
+    ? [
+        {
+          fuel: "Z91",
+          price: `$${station.prices.z91.toFixed(2)}`,
+        },
+        {
+          fuel: "ZX Premium",
+          price: `$${station.prices.zxPremium.toFixed(2)}`,
+        },
+        {
+          fuel: "Diesel",
+          price: `$${station.prices.diesel.toFixed(2)}`,
+        },
+      ]
+    : [];
+
+  const serviceConfig = {
+    carwash: {
+      label: "Car wash",
+      icon: carWashIcon,
+    },
+    ev: {
+      label: "EV charging",
+      icon: evChargingIcon,
+    },
+    lpg: {
+      label: "LPG swap",
+      icon: lpgSwapIcon,
+    },
+    coffee: {
+      label: "Coffee",
+      icon: coffeeIcon,
+    },
+  };
+
+  const services = station
+    ? station.services.map((service) => serviceConfig[service]).filter(Boolean)
+    : [];
+
+  useEffect(() => {
+    fetch("http://localhost:5000/api/stations/6b090017b87c2bcc81f66b53")
+      .then((response) => response.json())
+      .then((data) => {
+        console.log("Station data:", data);
+        setStation(data);
+      })
+      .catch((error) => {
+        console.error(error);
+      });
+  }, []);
+
+  if (!station) {
+    return <div>Loading...</div>;
+  }
+
+  const openingHours = station.hours?.open24_7
+    ? "Open 24/7"
+    : `Until ${station.hours?.closesAt}`;
 
   return (
     <>
@@ -88,12 +171,12 @@ export default function StationDetails() {
           </button>
           {/* Station Name */}
 
-          <h1 className={styles.stationTitle}>Z Station 1</h1>
+          <h1 className={styles.stationTitle}>{station.name}</h1>
 
           {/* Meta */}
 
           <div className={styles.stationMeta}>
-            <span>Open 24/7</span>
+            <span>{openingHours}</span>
 
             <span className={styles.metaDot}>•</span>
 
@@ -101,7 +184,7 @@ export default function StationDetails() {
 
             <span className={styles.metaDot}>•</span>
 
-            <span>12 Main Road</span>
+            <span>{station.address}</span>
           </div>
 
           {/* Actions */}
@@ -156,13 +239,7 @@ export default function StationDetails() {
         </div>
 
         {/* =========================
-    Services Here
-========================= */}
-
-        {/* =========================
-    Services Here
-========================= */}
-
+    Services Here */}
         <div className={styles.servicesSection}>
           <h2 className={styles.servicesTitle}>Services here</h2>
 
@@ -188,7 +265,18 @@ export default function StationDetails() {
           </div>
         </div>
       </div>{" "}
-      {/* container */}
+      {/*  Location container */}
+      <div className={styles.locationSection}>
+        <h2 className={styles.locationTitle}>Location</h2>
+
+        <div className={styles.locationContent}>
+          <StationMap
+            userLocation={null}
+            onLocationChange={() => {}}
+            distance={5}
+          />
+        </div>
+      </div>
       <Footer />
       <NavbarBottom />
     </>

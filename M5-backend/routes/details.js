@@ -1,6 +1,11 @@
-// OWNER: Shubhada – Screen 04 Station details
-// Mounted at /api/stations in server.js
+// OWNER: Shubhada - Screen 04 Station details
 
-const router = require("express").Router();
+const express = require("express");
+
+const router = express.Router();
+
+const { getStationById } = require("../controllers/detailsController");
+
+router.get("/:id", getStationById);
 
 module.exports = router;
