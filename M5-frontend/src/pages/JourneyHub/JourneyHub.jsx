@@ -1,8 +1,7 @@
 import NavbarBottom from "../../sharedComponents/NavbarBottom";
-import { Link, Outlet } from "react-router";
+import Link from "react-router";
 
 import styles from "./JourneyHub.module.css"
-import searchIcon from "../../../public/icons/search.png"
 
 export default function JourneyHub() {
   return (
@@ -55,7 +54,6 @@ export default function JourneyHub() {
 
         <Link to="/journey-hub/stations">Station Results</Link>
     </nav>
-      {/* <Outlet context={{ userLocation }}/> */}
       <NavbarBottom />
     </div>
   );
