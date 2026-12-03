@@ -235,6 +235,24 @@
 }
 
 /* STATION LIST */
+.resultsLayout {
+  display: block;
+}
+
+.mapPane {
+  display: none;
+}
+
+.mapSelected .mapPane,
+.listSelected .stationList {
+  display: block;
+}
+
+.mapSelected .stationList,
+.listSelected .mapPane {
+  display: none;
+}
+
 .stationList {
   margin-top: 8px;
 }
@@ -288,4 +306,103 @@
   font-size: 0.95rem;
   font-weight: 600;
   cursor: pointer;
+}
+.labelDesktop {
+  display: block;
+}
+/* MEDIA QUERIES */
+
+@media screen and (min-width: 672px) {
+  .searchIcon {
+    left: 30px;
+  }
+
+  .closeIcon {
+    right: 30px;
+  }
+}
+
+@media screen and (min-width: 892px) {
+  .searchIcon {
+    left: 45px;
+  }
+
+  .closeIcon {
+    right: 45px;
+  }
+}
+
+@media screen and (min-width: 1200px) {
+  .main {
+    padding: 0 120px;
+  }
+
+  .breadcrumb {
+    padding: 14px 0 46px 0;
+  }
+
+  .searchIcon {
+    left: 20px;
+  }
+
+  .closeIcon {
+    right: 20px;
+  }
+
+  /* buttons */
+  .buttons {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 24px;
+    padding: 12px 0;
+  }
+
+  .filters {
+    order: 1;
+    width: auto;
+    justify-content: flex-start; /* replaces space-between */
+    gap: 40px; /* space between the chips and Clear all */
+  }
+
+  .filterButtons {
+    gap: 12px;
+  }
+
+  /* MAP/LIST BUTTONS */
+  .viewToggle {
+    display: none;
+  }
+
+  .results {
+    display: grid;
+    grid-template-columns: 380px 1fr; /* list | map */
+    gap: 32px;
+    align-items: start;
+  }
+
+  .stationList {
+    max-height: 600px; /* match your map height */
+    overflow-y: auto;
+    margin-top: 0;
+  }
+
+  .directionsButton {
+    display: none;
+  }
+
+  .sortDirections {
+    max-width: 380px; /* same as the list column */
+  }
+
+  .sortControl {
+    width: 100%;
+    justify-content: space-between; /* text left, dropdown right */
+  }
+
+  .sortControl label {
+    color: var(--text-color);
+    font-weight: 600;
+    white-space: normal; /* lets long filter lists wrap */
+  }
 }

@@ -66,3 +66,43 @@
   color: var(--text-grey-color);
   font-size: 1.125rem;
 }
+
+.desktopNavbar {
+  display: none;
+}
+
+/* MEDIA QUERIES */
+
+@media screen and (min-width: 1200px) {
+  .navbar {
+    padding: 0 120px;
+  }
+
+  .searchAndMenu {
+    display: none;
+  }
+
+  .desktopNavbar {
+    display: flex;
+    justify-content: space-around;
+    gap: 50px;
+  }
+
+  .desktopNavbar a {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-decoration: none;
+    color: var(--navbar-inective-color);
+    gap: 8px;
+  }
+
+  .desktopNavbar img {
+    width: 24px;
+    height: 24px;
+  }
+
+  .desktopNavbar .active {
+    color: var(--navbar-active-color);
+  }
+}
