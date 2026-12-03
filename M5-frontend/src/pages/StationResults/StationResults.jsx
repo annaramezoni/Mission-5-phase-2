@@ -1,10 +1,11 @@
 import Buttons from "../../sharedComponents/Buttons";
 import styles from "./StationResults.module.css";
 import { useState, useEffect } from "react";
-import { Link } from "react-router";
 import StationMap from "./StationMap";
 import NavbarTop from "../../sharedComponents/NavbarTop";
 import NavbarBottom from "../../sharedComponents/NavbarBottom";
+import { Link, useOutletContext } from "react-router";
+import { geocode } from "../../utils/geocode";
 
 function formatClosingTime(time) {
   if (!time) return "";
@@ -26,18 +27,18 @@ function timeAgo(date) {
 }
 
 export default function StationResults() {
-  const [userLocation, setUserLocation] = useState(null);
   const [selectedFuel, setSelectedFuel] = useState("");
   const [activeFilters, setActiveFilters] = useState([]);
   const [selectedDistance, setSelectedDistance] = useState("10");
   const [selectedView, setSelectedView] = useState("map");
   const [sortOpen, setSortOpen] = useState(false);
-
   const [searchQuery, setSearchQuery] = useState("");
-  const [searchCenter, setSearchCenter] = useState(null); // { latitude, longitude }
   const [searchError, setSearchError] = useState("");
   const [stations, setStations] = useState([]);
   const [selectedSort, setSelectedSort] = useState("cheapest");
+
+  const { searchCenter, setSearchCenter, userLocation, setUserLocation } =
+    useOutletContext();
 
   function toggleFilter(filter) {
     setActiveFilters((prev) => {
@@ -70,18 +71,9 @@ export default function StationResults() {
     if (!query) return;
 
     try {
-      const params = new URLSearchParams({
-        q: query,
-        format: "json",
-        limit: "1",
-        countrycodes: "nz",
-      });
-      const res = await fetch(
-        `https://nominatim.openstreetmap.org/search?${params}`,
-      );
-      const results = await res.json();
+      const coords = await geocode(query);
 
-      if (!results.length) {
+      if (!coords) {
         setSearchError(
           `We couldn't find "${query}". Check the spelling and try again.`,
         );
@@ -89,17 +81,13 @@ export default function StationResults() {
       }
 
       setSearchError("");
-      setSearchCenter({
-        latitude: Number(results[0].lat),
-        longitude: Number(results[0].lon),
-      });
+      setSearchCenter(coords);
     } catch (err) {
       console.error("Geocoding failed:", err);
       setSearchError("Search failed. Please try again.");
     }
   }
 
-  //geocodes with OpenStreetMap's free Nominatim service
   function handleClearSearch() {
     setSearchQuery("");
     setSearchError("");
