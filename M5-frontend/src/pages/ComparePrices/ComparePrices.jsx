@@ -96,7 +96,8 @@ function getCheapestMessage(compared) {
 }
 
 export default function ComparePrices() {
-  // The user's location: { lat, lng } once they share it, null before that.
+  // The user's location: { latitude, longitude } once they share it, null before that.
+  // Same shape as Anna's Station Results page, so both pages can read it.
   // App.jsx shares it with every page, so the user only allows location once.
   const shared = useOutletContext();
 
@@ -127,8 +128,8 @@ export default function ComparePrices() {
       // Allowed: save the position. The useEffects below then fetch again.
       (position) => {
         setUserLocation({
-          lat: position.coords.latitude,
-          lng: position.coords.longitude,
+          latitude: position.coords.latitude,
+          longitude: position.coords.longitude,
         });
       },
       // Blocked or failed: keep Christchurch centre.
@@ -163,7 +164,7 @@ export default function ComparePrices() {
   // "" before that, so the backend uses Christchurch centre.
   let locationQuery = "";
   if (userLocation) {
-    locationQuery = `&lat=${userLocation.lat}&lng=${userLocation.lng}`;
+    locationQuery = `&lat=${userLocation.latitude}&lng=${userLocation.longitude}`;
   }
 
   // A. Load the station cards. Runs when the page opens, and again
