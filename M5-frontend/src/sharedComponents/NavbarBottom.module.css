@@ -29,3 +29,12 @@
 .navBottom .active {
   color: var(--navbar-active-color);
 }
+
+/* MEDIA QUERIES */
+
+@media screen and (min-width: 1200px) {
+  .navBottom {
+    display: none;
+    padding: 0 120px;
+  }
+}

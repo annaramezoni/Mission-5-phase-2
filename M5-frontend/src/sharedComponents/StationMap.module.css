@@ -111,3 +111,17 @@
   margin-top: 8px;
   font-size: 0.8rem;
 }
+
+@media screen and (min-width: 1200px) {
+  .mapFrame {
+    height: 520px;
+    overflow-y: auto;
+  }
+
+  .directionsButton {
+    position: absolute;
+    z-index: 1000; /* above the map tiles, same as the locate button */
+    right: 12px;
+    bottom: 28px; /* clear of Leaflet's attribution text in the corner */
+  }
+}
