@@ -72,6 +72,21 @@
   text-decoration: underline;
 }
 
+/* Short privacy line under the "Use my location" button */
+.locationHelp {
+  font-size: 13px;
+  line-height: 1.4;
+  color: var(--secondary-text-color);
+  margin: 8px 0 12px;
+  max-width: 480px;
+}
+
+.locationHelp a {
+  color: var(--navy);
+  font-weight: 600;
+  text-decoration: underline;
+}
+
 /* ---------- 3. Fuel chips ---------- */
 
 .fuelChips {

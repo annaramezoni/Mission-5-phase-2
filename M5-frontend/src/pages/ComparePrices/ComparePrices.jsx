@@ -284,6 +284,15 @@ export default function ComparePrices() {
           <Buttons variant="location" onClick={askForLocation}>
             Use my location
           </Buttons>
+          {/* Says what really happens to the location: it goes to our
+              backend only to find stations, nothing saves it, and it is gone
+              when the page closes. Typing a place is on Station Results. */}
+          <p className={styles.locationHelp}>
+            We only use your location to find nearby Z stations. We don't save
+            it, and it's cleared when you close the page. Prefer not to share?{" "}
+            <Link to="/journey-hub/stations">Search a suburb or town</Link>{" "}
+            instead.
+          </p>
           {locationMessage && (
             <p className={styles.locationNote} role="alert">
               {locationMessage}

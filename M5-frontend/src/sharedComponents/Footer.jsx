@@ -11,12 +11,11 @@ const socials = [
   { name: "TikTok", icon: "/icons/tiktok.png" },
 ];
 
-// Small links near the bottom.
+// Small links near the bottom. They open our own project pages
+// (plain HTML files in M5-frontend/public), not Z's real policies.
 const legalLinks = [
-  "Privacy",
-  "Terms of use",
-  "Fuel and Store Products Safety",
-  "Investor relations",
+  { label: "Privacy", href: "/privacy.html" },
+  { label: "Terms of use", href: "/terms.html" },
 ];
 
 export default function Footer() {
@@ -65,12 +64,12 @@ export default function Footer() {
           </div>
         </div>
 
-        {/* 4. Legal links and copyright */}
+        {/* 4. Legal links and disclaimer */}
         <ul className={styles.legalList}>
           {legalLinks.map((link) => (
-            <li key={link}>
-              <a href="#" className={styles.legalLink}>
-                {link}
+            <li key={link.label}>
+              <a href={link.href} className={styles.legalLink}>
+                {link.label}
               </a>
             </li>
           ))}
@@ -78,7 +77,14 @@ export default function Footer() {
 
         {/* Wrapped in one div so both lines share the "copy" grid area on desktop. */}
         <div className={styles.copyright}>
-          <p>© Z Energy Limited. All trademarks are used under license.</p>
+          {/* Disclaimer instead of Z's copyright line (agreed in the UX response).
+              We have not got Z's permission yet, so we say plainly what this is. */}
+          <p>
+            Student concept project made for Mission Ready. Not affiliated
+            with or endorsed by Z Energy Limited. The Z name, logo and images
+            belong to Z Energy and are used for a classroom presentation only.
+            Prices shown are example data.
+          </p>
           {/* Our station locations and addresses come from OpenStreetMap.
               Its licence (ODbL) says we must credit it like this. */}
           <p className={styles.dataCredit}>
