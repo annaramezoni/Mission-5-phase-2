@@ -444,9 +444,13 @@ export default function ComparePrices() {
           )}
         </section>
       </div>
-
-      <Footer />
     </main>
+    {/* Footer sits outside .page, so the page's side padding does not
+        make it narrower than on other pages. The wrapper leaves room for
+        NavbarBottom, which is fixed to the bottom of the screen. */}
+    <div className={styles.footerArea}>
+      <Footer />
+    </div>
     <NavbarBottom />
     </>
   );

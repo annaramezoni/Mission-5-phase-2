@@ -5,10 +5,14 @@
   width: 100%;
   max-width: 390px; /* Figma frame width */
   margin: 0 auto;
-  /* Bottom is 32px + about 72px for NavbarBottom, which is position: fixed
-     and would otherwise cover the end of the page. */
-  padding: 12px 20px 104px;
+  padding: 12px 20px 8px;
   color: var(--text-color);
+}
+
+/* Space under the footer for NavbarBottom (about 72px tall).
+   NavbarBottom is position: fixed, so without this it covers the footer. */
+.footerArea {
+  padding-bottom: 72px;
 }
 
 /* ---------- 1. Breadcrumb ---------- */
@@ -208,7 +212,7 @@
 @media (min-width: 768px) {
   .page {
     max-width: 1200px; /* --desktop-max in design-tokens.css, centred by margin: 0 auto */
-    padding: 20px 40px 112px; /* 40px + about 72px for NavbarBottom */
+    padding: 20px 40px 0;
   }
 
   .title {
