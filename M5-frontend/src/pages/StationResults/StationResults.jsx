@@ -198,9 +198,9 @@ export default function StationResults() {
             </Buttons>
             <Buttons
               variant={
-                selectedFuel === "premium" ? "activeFilterChip" : "fuelChip"
+                selectedFuel === "zxPremium" ? "activeFilterChip" : "fuelChip"
               }
-              onClick={() => setSelectedFuel("premium")}>
+              onClick={() => setSelectedFuel("zxPremium")}>
               ZX Premium
             </Buttons>
             <Buttons
