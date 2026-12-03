@@ -136,10 +136,13 @@
 }
 
 /* Desktop screens: same 40px sides and 1200px max as the page content.
-   Example: 1440px screen gives (1440 - 1200) / 2 = 120px each side. */
+   Example: 1440px screen gives (1440 - 1200) / 2 = 120px each side.
+   Padding, corners and bottom margin from Figma "Footer card". */
 @media (min-width: 768px) {
   .footer {
-    margin: 48px max(40px, calc((100% - 1200px) / 2)) 24px;
+    margin: 48px max(40px, calc((100% - 1200px) / 2)) 40px;
+    padding: 36px 40px 32px;
+    border-radius: 24px;
   }
 }
 
@@ -154,7 +157,16 @@
       "line  line  line"
       "copy  copy  copy";
     column-gap: 32px;
-    padding: 12px 24px 0;
+    row-gap: 28px; /* Figma gap between the 3 rows */
+  }
+
+  /* The gap above does the spacing now, so remove the
+     mobile bottom margins under the last item of each part. */
+  .menu:last-child,
+  .legalList,
+  .legalList li:last-child,
+  .appBadges {
+    margin-bottom: 0;
   }
 
   /* Put each part in its named area */
@@ -174,6 +186,7 @@
      On desktop it moves down to row 2, above the copyright. */
   .divider {
     grid-area: line;
+    margin: 0;
   }
 
   .copyright {
