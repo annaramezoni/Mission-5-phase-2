@@ -36,7 +36,8 @@ async function getLocation(req, res) {
 
     const stations = await Station.aggregate([
       {
-        // must be the first stage; coordinates are [longitude, latitude]
+        // Find stations within the requested radius and filter by services.
+        // Coordinates must be in [longitude, latitude] order.
         $geoNear: {
           near: { type: "Point", coordinates: [lng, lat] },
           distanceField: "distanceMeters",
@@ -46,18 +47,22 @@ async function getLocation(req, res) {
         },
       },
       {
+        // Add the selected fuel price and convert distance from metres to km.
         $addFields: {
           price: `$${fuelField}`,
           distanceKm: { $round: [{ $divide: ["$distanceMeters", 1000] }, 1] },
         },
       },
+      // Exclude stations without a price for the selected fuel type.
       { $match: { price: { $ne: null } } },
       {
+        // Sort by distance or price, depending on the user's selection.
         $sort:
           sort === "nearest"
             ? { distanceMeters: 1 }
             : { price: 1, distanceMeters: 1 },
       },
+      // Limit the response to a maximum of 50 stations.
       { $limit: 50 },
     ]);
 
