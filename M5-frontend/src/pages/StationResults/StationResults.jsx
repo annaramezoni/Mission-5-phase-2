@@ -1,8 +1,9 @@
-import Buttons from "../../sharedComponents/Buttons";
 import styles from "./StationResults.module.css";
-import StationMap from "../../sharedComponents/StationMap";
+import Buttons from "../../sharedComponents/Buttons";
 import NavbarTop from "../../sharedComponents/NavbarTop";
 import NavbarBottom from "../../sharedComponents/NavbarBottom";
+import Footer from "../../sharedComponents/Footer";
+import StationMap from "../../sharedComponents/StationMap";
 import { useMediaQuery } from "../../utils/useMediaQuery";
 import { useState, useEffect } from "react";
 import { Link, useOutletContext } from "react-router";
@@ -390,22 +391,26 @@ export default function StationResults() {
               <ul>
                 {stations.map((station) => (
                   <li key={station._id}>
-                    <div>
-                      <h2>{station.name}</h2>
-                      <p>
-                        {station.distanceKm} km ·{" "}
-                        {station.hours?.open24_7
-                          ? "Open 24/7"
-                          : station.hours?.closesAt
-                            ? `Until ${formatClosingTime(station.hours.closesAt)}`
-                            : "Hours unavailable"}
-                      </p>
-                    </div>
-                    <strong>
-                      {station.price != null
-                        ? `$${station.price.toFixed(2)}`
-                        : "N/A"}
-                    </strong>
+                    <Link
+                      to={`/journey-hub/station-details/${station._id}`}
+                      className={styles.stationLink}>
+                      <div>
+                        <h2>{station.name}</h2>
+                        <p>
+                          {station.distanceKm} km ·{" "}
+                          {station.hours?.open24_7
+                            ? "Open 24/7"
+                            : station.hours?.closesAt
+                              ? `Until ${formatClosingTime(station.hours.closesAt)}`
+                              : "Hours unavailable"}
+                        </p>
+                      </div>
+                      <strong>
+                        {station.price != null
+                          ? `$${station.price.toFixed(2)}`
+                          : "N/A"}
+                      </strong>
+                    </Link>
                   </li>
                 ))}
               </ul>
@@ -441,6 +446,7 @@ export default function StationResults() {
           )}
         </div>
       </main>
+      <Footer />
       <NavbarBottom />
     </>
   );
