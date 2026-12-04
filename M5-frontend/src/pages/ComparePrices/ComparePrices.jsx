@@ -5,9 +5,12 @@ import Footer from "../../sharedComponents/Footer";
 import Buttons from "../../sharedComponents/Buttons";
 import NavbarTop from "../../sharedComponents/NavbarTop";
 import NavbarBottom from "../../sharedComponents/NavbarBottom";
+import { DEFAULT_CENTER } from "../../utils/constants";
 
-// Where the backend runs (M5-backend, started with "npm run dev").
-const API_URL = "http://localhost:5000";
+// Backend address.
+// - deployed on Vercel: set VITE_API_URL in Vercel to the backend's address
+// - local dev: leave it unset; Vite's proxy (vite.config.js) forwards /api to port 5000
+const API_URL = import.meta.env.VITE_API_URL || "";
 
 // The three fuel types. "key" matches the price names in the backend
 // Station model (prices.z91, prices.zxPremium, prices.diesel).
@@ -40,6 +43,18 @@ function getNextRadius(radius) {
     return MAX_RADIUS_KM;
   }
   return null;
+}
+
+// True when two places have the same latitude and longitude.
+// False when one of them is missing (null).
+function isSamePlace(placeA, placeB) {
+  if (!placeA || !placeB) {
+    return false;
+  }
+  return (
+    placeA.latitude === placeB.latitude &&
+    placeA.longitude === placeB.longitude
+  );
 }
 
 // 2.79 -> "$2.79". null -> "Not listed" (the design's wording).
@@ -100,20 +115,40 @@ function getCheapestMessage(compared) {
 }
 
 export default function ComparePrices() {
-  // The user's location: { latitude, longitude } once they share it, null before that.
-  // Same shape as Anna's Station Results page, so both pages can read it.
-  // App.jsx shares it with every page, so the user only allows location once.
+  // App.jsx shares two places with every page, both { latitude, longitude }:
+  // - searchCenter: where to look for stations. Christchurch centre at first,
+  //   the typed place after a search on Journey Hub (e.g. "Tauranga"),
+  //   or the user's own spot after "Use my location".
+  // - userLocation: where the user is, once they share it. null before that.
+  // So a search on Journey Hub also changes the stations on this page.
   const shared = useOutletContext();
 
-  // Backup for when App.jsx does not share it yet.
+  // Backup for when App.jsx does not share them.
+  const [ownCenter, setOwnCenter] = useState(DEFAULT_CENTER);
   const [ownLocation, setOwnLocation] = useState(null);
 
+  let searchCenter = ownCenter;
+  let setSearchCenter = setOwnCenter;
   let userLocation = ownLocation;
   let setUserLocation = setOwnLocation;
 
   if (shared) {
+    searchCenter = shared.searchCenter;
+    setSearchCenter = shared.setSearchCenter;
     userLocation = shared.userLocation;
     setUserLocation = shared.setUserLocation;
+  }
+
+  // Which place the stations are near, for the note at the top:
+  // "you", "christchurch" (nothing chosen yet) or "searched" (a typed place).
+  let centerType = "searched";
+  let centerNote = "Showing stations near the place you searched on Journey Hub.";
+  if (isSamePlace(searchCenter, userLocation)) {
+    centerType = "you";
+    centerNote = "Showing stations near you.";
+  } else if (isSamePlace(searchCenter, DEFAULT_CENTER)) {
+    centerType = "christchurch";
+    centerNote = "Showing stations near Christchurch centre.";
   }
 
   // Shown when the browser cannot give us a location.
@@ -129,17 +164,21 @@ export default function ComparePrices() {
 
     setLocationMessage("");
     navigator.geolocation.getCurrentPosition(
-      // Allowed: save the position. The useEffects below then fetch again.
+      // Allowed: save the position as both the user's location and the
+      // search centre, the same as Journey Hub does.
+      // The useEffects below then fetch again.
       (position) => {
-        setUserLocation({
+        const here = {
           latitude: position.coords.latitude,
           longitude: position.coords.longitude,
-        });
+        };
+        setUserLocation(here);
+        setSearchCenter(here);
       },
-      // Blocked or failed: keep Christchurch centre.
+      // Blocked or failed: keep the stations we already show.
       () => {
         setLocationMessage(
-          "We could not get your location, so we are still showing Christchurch centre.",
+          "We could not get your location, so the stations have not changed.",
         );
       },
       { timeout: 10000 },
@@ -176,11 +215,11 @@ export default function ComparePrices() {
   );
   const hiddenCount = stations.length - visibleStations.length;
 
-  // "&lat=-38.1368&lng=176.2497" once we know where the user is.
-  // "" before that, so the backend uses Christchurch centre.
+  // "&lat=-37.6878&lng=176.1651" for a search centre in Tauranga.
+  // "" if there is no search centre, so the backend uses Christchurch centre.
   let locationQuery = "";
-  if (userLocation) {
-    locationQuery = `&lat=${userLocation.latitude}&lng=${userLocation.longitude}`;
+  if (searchCenter) {
+    locationQuery = `&lat=${searchCenter.latitude}&lng=${searchCenter.longitude}`;
   }
 
   // A. Load the station cards. Runs when the page opens, and again
@@ -286,18 +325,19 @@ export default function ComparePrices() {
         Pick up to {MAX_STATIONS} stations to compare.
       </p>
 
-      {/* Location shared: say the stations are near the user */}
-      {userLocation && (
+      {/* Searching around the user's own spot: say the stations are near them */}
+      {centerType === "you" && (
         <p className={styles.locationNote} role="status">
-          Showing stations near you.
+          {centerNote}
         </p>
       )}
 
-      {/* No location shared yet: say which area the stations are from */}
-      {!userLocation && (
+      {/* Searching around Christchurch or a typed place: say which area,
+          and offer the user's own location instead */}
+      {centerType !== "you" && (
         <div>
           <p className={styles.locationNote} role="status">
-            Showing stations near Christchurch centre.
+            {centerNote}
           </p>
           <Buttons variant="location" onClick={askForLocation}>
             Use my location
