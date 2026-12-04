@@ -1,5 +1,5 @@
 .main {
-  padding: 0 24px calc(88px + env(safe-area-inset-bottom));
+  padding: 0 24px;
 }
 /* =========================
    Breadcrumb
