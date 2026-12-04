@@ -190,7 +190,11 @@ export default function StationDetails() {
           {/* Actions */}
 
           <div className={styles.actions}>
-            <Buttons variant="secondary" className={styles.actionButton}>
+            <Buttons
+              variant="secondary"
+              className={styles.actionButton}
+              onClick={() => navigate("/journey-hub/compare")}
+            >
               <span className={styles.buttonContent}>
                 <img
                   src={compareIcon}
@@ -201,7 +205,18 @@ export default function StationDetails() {
               </span>
             </Buttons>
 
-            <Buttons variant="primary" className={styles.actionButton}>
+            <Buttons
+              variant="primary"
+              className={styles.actionButton}
+              onClick={() =>
+                window.open(
+                  `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
+                    station.address,
+                  )}`,
+                  "_blank",
+                )
+              }
+            >
               <span className={styles.buttonContent}>
                 <img
                   src={directionsIcon}
