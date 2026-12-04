@@ -1,48 +1,43 @@
 import NavbarBottom from "../../sharedComponents/NavbarBottom";
+import Footer from "../../sharedComponents/Footer"
 import { Link } from "react-router";
 
-import styles from "./JourneyHub.module.css";
+import styles from "./JourneyHub.module.css"
 
 export default function JourneyHub() {
   return (
-    <div>
+    <div className={styles.pageWide}>
       <section className={styles.heroBanner}>
         <h1 className={styles.heroHeader}>Find your next fuel stop</h1>
-        <h6 className={styles.heroSubHeader}>
-          Check fuel prices and find the services you need.
-        </h6>
+        <h6 className={styles.heroSubHeader}>Check fuel prices and find the services you need.</h6>
         <button className={styles.locationButton}>Use my location</button>
-        <input
-          type="search"
-          placeholder="Search town, address or postcode"
-          className={styles.locationSearch}
-        />
+        <input type="search" placeholder="Search town, address or postcode" className={styles.locationSearch}/>
       </section>
 
       <section className={styles.actionSection}>
         <h1 className={styles.actionHeader}>What do you need?</h1>
-        <button className={`${styles.actionButton} ${styles.findZStation}`}>
-          <h2>Find a Z station</h2>
-          <p>Map and list of stations near you</p>
-        </button>
-        <button className={`${styles.actionButton} ${styles.comparePrices}`}>
-          <h2>Compare fuel prices</h2>
-          <p>See the cheapest fuel near you</p>
-        </button>
+        <div className={styles.actionGrid}>
+          <button className={`${styles.actionButton} ${styles.findZStation}`}>
+            <h2>Find a Z station</h2>
+            <p>Map and list of stations near you</p>
+          </button>
+          <button className={`${styles.actionButton} ${styles.comparePrices}`}>
+            <h2>Compare fuel prices</h2>
+            <p>See the cheapest fuel near you</p>
+          </button>
+        </div>
       </section>
 
       <section className={styles.stationServices}>
         <h1 className={styles.servicesHeader}>Station services</h1>
         <p>Tap a service to see stations that have it</p>
-        <div className={styles.servicesButtonsTop}>
+        <div className={styles.servicesGrid}>
           <button className={`${styles.servicesButton} ${styles.carWash}`}>
             <h2>Car Wash</h2>
           </button>
           <button className={`${styles.servicesButton} ${styles.evCharging}`}>
             <h2>EV Charging</h2>
           </button>
-        </div>
-        <div className={styles.servicesButtonsBottom}>
           <button className={`${styles.servicesButton} ${styles.lpgSwap}`}>
             <h2>LPG Swap</h2>
           </button>
@@ -51,15 +46,16 @@ export default function JourneyHub() {
           </button>
         </div>
       </section>
-
-      <nav>
-        <Link to="/journey-hub/compare">Compare Prices</Link>
+      <Footer/>
+      
+    <nav>
+	      <Link to="/journey-hub/compare">Compare Prices</Link>
 
         <Link to="/journey-hub/station-details">Station Details</Link>
 
         <Link to="/journey-hub/stations">Station Results</Link>
-      </nav>
+    </nav>
       <NavbarBottom />
     </div>
   );
-} //
+}

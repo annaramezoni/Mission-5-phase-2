@@ -1,9 +1,44 @@
+/* Page-wide variables */
+
+.pageWide {
+    /* Colours - repeated throughout the file */
+    --z-navy: #1E196A;
+    --z-orange: #f26522;
+    --button-bg: #EAE9F1;
+    --text-grey: #8a8a8a;
+
+    /* Shared sizing - the clamp() values from step 1, now in one place */
+    --section-padding: clamp(20px, 5vw, 64px);
+    --section-heading-size: clamp(24px, 2.5vw, 32px);
+
+    /* Values that jump at the desktop breakpoint */
+    --action-button-height: 80px;
+    --services-button-height: 51px;
+    --hero-subheader-width: 40%;
+    --search-max-width: 100%;
+    
+    /* Grid variables */
+    --action-columns: 1;
+    --services-columns: 2;
+}
+
+@media (min-width: 1024px) {
+    .pageWide {
+        --action-button-height: 100px;
+        --services-button-height: 64px;
+        --hero-subheader-width: 30%;
+        --search-max-width: 480px;
+        --action-columns: 2;
+        --services-columns: 4;
+    }
+}
+
 /* Hero Section */
 
 .heroBanner {
     width: 100%;
-    height: 300px;
-    padding: 5%;
+    height: clamp(300px, 35vw, 450px);
+    padding: var(--section-padding);
     display: flex;
     flex-direction: column;
     background-image: url("../../assets/journeyhubheadermobile.jpg");
@@ -13,13 +48,13 @@
 }
 
 .heroHeader {
-    font-size: 30px;
+     font-size: clamp(30px, 4vw, 48px);
 }
 
 .heroSubHeader {
-    width: 40%;
+    width: var(--hero-subheader-width);
     margin: 7% 0;
-    font-size: 16px;
+    font-size: clamp(16px, 1.5vw, 20px);
 }
 
 .locationButton {
@@ -29,7 +64,7 @@
     border-radius: 40px;
     text-decoration: none;
     border: none;
-    background-color: #f26522;
+    background-color: var(--z-orange);
     color: white;
     font-size: 16px;
     font-weight: 600;
@@ -37,10 +72,11 @@
 }
 
 .locationSearch {
+    max-width: var(--search-max-width);
     height: 40px;
     padding-left: 50px;
     border-radius: 40px;
-    border: solid 2px #8a8a8a;
+    border: solid 2px var(--text-grey);
     font-size: 14px;
     background-image: url("../../../public/icons/search.png");
     background-position: 10px;
@@ -51,35 +87,41 @@
 
 .actionSection {
     width: 100%;
-    padding: 5%;
+    padding: var(--section-padding);
     display: flex;
     flex-direction: column;
+    justify-content: center;
 }
 
 .actionHeader {
-    font-size: 24px;
+    font-size: var(--section-heading-size);
     margin-bottom: 10px;
 }
 
+.actionGrid {
+    display: grid;
+    grid-template-columns: repeat(var(--action-columns), 1fr);
+    gap: 16px;
+}
+
 .actionButton {
-    height: 80px;
-    margin: 8px 5%;
+    height: var(--action-button-height);
     padding: 0 15%;
     text-decoration: none;
-    border: solid 2px #1E196A;
+    border: solid 2px var(--z-navy);
     border-radius: 30px;
-    background-color: #EAE9F1;
+    background-color: var(--button-bg);
     text-align: left;
 }
 
 .actionButton > h2 {
-    font-size: 16px;
+    font-size: clamp(16px, 1.5vw, 20px);
     margin-bottom: 5px;
 }
 
 .actionButton > p {
-    font-size: 14px;
-    color: #8a8a8a;
+    font-size: clamp(14px, 1.25vw, 16px);
+    color: var(--text-grey);
 }
 
 .findZStation {
@@ -98,7 +140,7 @@
 
 .stationServices {
     width: 100%;
-    padding: 5%;
+    padding: 0 var(--section-padding);
     display: flex;
     flex-direction: column;
 }
@@ -109,35 +151,27 @@
 }
 
 .servicesHeader {
-    font-size: 24px;
-    color: #1E196A; 
-    margin-bottom: 10px;
-}
-
-.servicesButtonsTop {
-    display: flex;
-    justify-content: space-between;
-    width: 100%;
+    font-size: var(--section-heading-size);
+    color: var(--z-navy);
     margin-bottom: 20px;
 }
 
-.servicesButtonsBottom {
-    width: 100%;
-    display: flex;
-    justify-content: space-between;
+.servicesGrid {
+    display: grid;
+    grid-template-columns: repeat(var(--services-columns), 1fr);
+    gap: 20px 2%;
 }
 
 .servicesButton {
-    width: 162px;
-    height: 51px;
+    height: var(--services-button-height);
     padding-left: 10px;
     text-decoration: none;
-    border: solid 2px #1E196A;
+    border: solid 2px var(--z-navy);
     border-radius: 24px;
-    background-color: #EAE9F1;
+    background-color: var(--button-bg);
     text-align: center;
     font-size: 10px;
-    color: #1E196A;
+    color: var(--z-navy);
 }
 
 .carWash {
@@ -164,3 +198,5 @@
     background-repeat: no-repeat;
     background-position: 15px;
 }
+
+
