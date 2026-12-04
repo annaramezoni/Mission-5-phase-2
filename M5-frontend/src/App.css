@@ -1,0 +1,10 @@
+/* App.module.css */
+body {
+  padding-bottom: 75px;
+}
+
+@media screen and (min-width: 1200px) {
+  body {
+    padding-bottom: 0; /* navBottom is hidden on desktop */
+  }
+}

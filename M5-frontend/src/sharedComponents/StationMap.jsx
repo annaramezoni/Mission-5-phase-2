@@ -1,4 +1,5 @@
 import { useEffect } from "react";
+import { useNavigate } from "react-router";
 import Buttons from "./Buttons";
 import L from "leaflet";
 import {
@@ -65,6 +66,8 @@ export default function StationMap({
   onLocate,
   distance,
 }) {
+  const navigate = useNavigate();
+
   const userPosition =
     userLocation &&
     Number.isFinite(userLocation.latitude) &&
@@ -121,6 +124,10 @@ export default function StationMap({
               position={marker.position}
               icon={createPriceIcon(marker)}
               title={`$${marker.price.toFixed(2)}${marker.cheapest ? ", cheapest" : ""}`}
+              eventHandlers={{
+                click: () =>
+                  navigate(`/journey-hub/station-details/${marker.id}`),
+              }}
             />
           ))}
           {userPosition && (
