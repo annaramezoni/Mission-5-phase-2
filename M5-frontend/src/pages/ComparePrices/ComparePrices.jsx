@@ -98,7 +98,7 @@ function formatOpenHours(hours) {
 }
 
 // Builds the line under the table, e.g.
-// "Station 1 is the cheapest: 6c less per litre than Station 3".
+// "Z Rotorua Central is the cheapest: 3c less per litre than Z Fairy Springs".
 // Returns "" when there is nothing useful to say.
 function getCheapestMessage(compared) {
   // 1. Find the cheapest and the dearest station. Skip "Not listed" (null).
@@ -126,8 +126,8 @@ function getCheapestMessage(compared) {
     return "";
   }
 
-  // The table calls them Station 1, 2, 3, so we use the same numbers.
-  return `Station ${cheapest + 1} is the cheapest: ${cents}c less per litre than Station ${dearest + 1}`;
+  // Use the real names, the same as the table headings and the cards.
+  return `${compared[cheapest].name} is the cheapest: ${cents}c less per litre than ${compared[dearest].name}`;
 }
 
 export default function ComparePrices() {
@@ -492,9 +492,12 @@ export default function ComparePrices() {
                 <thead>
                   <tr>
                     <td></td>
-                    {compared.map((station, index) => (
+                    {/* Real station names, so each column matches a card.
+                        (Figma shows "Station 1" because its cards are
+                        placeholders called "Z Station 1".) */}
+                    {compared.map((station) => (
                       <th key={station._id} scope="col">
-                        Station {index + 1}
+                        {station.name}
                       </th>
                     ))}
                   </tr>
