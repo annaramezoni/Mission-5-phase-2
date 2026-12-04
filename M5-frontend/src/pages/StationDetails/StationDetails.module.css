@@ -126,6 +126,14 @@
 .metaDot {
   color: #6c6c6c;
 }
+.metaIcon {
+  width: 18px;
+  height: 18px;
+
+  object-fit: contain;
+
+  flex-shrink: 0;
+}
 
 /* 
    Actions
@@ -255,7 +263,7 @@
   padding: 0;
 
   font-family: Inter, sans-serif;
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 600;
   line-height: 100%;
   letter-spacing: 0;
@@ -265,7 +273,10 @@
   text-decoration: underline;
   cursor: pointer;
 }
-
+.reportIcon {
+  width: 16px;
+  height: 14px;
+}
 /* =========================
    Services Here
 ========================= */

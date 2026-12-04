@@ -2,6 +2,8 @@ import styles from "./StationDetails.module.css";
 import Buttons from "../../sharedComponents/Buttons";
 import compareIcon from "../../../../design-assets/CTRL-Z-dev-assets/icons/ui/compare-add.svg";
 import directionsIcon from "../../../../design-assets/CTRL-Z-dev-assets/icons/ui/directions.svg";
+import clockIcon from "../../../../design-assets/CTRL-Z-dev-assets/icons/ui/clock-open-hours.svg";
+import reportFlagIcon from "../../../../design-assets/CTRL-Z-dev-assets/icons/ui/flag-report-price.svg";
 import carWashIcon from "../../../../design-assets/CTRL-Z-dev-assets/icons/services/car-wash.svg";
 import coffeeIcon from "../../../../design-assets/CTRL-Z-dev-assets/icons/services/coffee.svg";
 import evChargingIcon from "../../../../design-assets/CTRL-Z-dev-assets/icons/services/ev-charging.svg";
@@ -11,7 +13,7 @@ import NavbarBottom from "../../sharedComponents/NavbarBottom";
 import Footer from "../../sharedComponents/Footer";
 import StationMap from "../../sharedComponents/StationMap";
 
-import { useNavigate } from "react-router";
+import { useNavigate, useParams } from "react-router";
 import { useEffect, useState } from "react";
 
 /*const fuelPrices = [
@@ -67,8 +69,22 @@ const services = [
   },
 ];
 
+const getTimeAgo = (dateString) => {
+  const updated = new Date(dateString);
+  const now = new Date();
+
+  const diffHours = Math.floor((now - updated) / (1000 * 60 * 60));
+
+  if (diffHours < 1) {
+    return "less than 1h ago";
+  }
+
+  return `${diffHours}h ago`;
+};
+
 export default function StationDetails() {
   const navigate = useNavigate();
+  const { id } = useParams();
 
   const [station, setStation] = useState(null);
 
@@ -113,16 +129,15 @@ export default function StationDetails() {
     : [];
 
   useEffect(() => {
-    fetch("http://localhost:5000/api/stations/6b090017b87c2bcc81f66b53")
+    fetch(`http://localhost:5000/api/stations/${id}`)
       .then((response) => response.json())
       .then((data) => {
-        console.log("Station data:", data);
         setStation(data);
       })
       .catch((error) => {
         console.error(error);
       });
-  }, []);
+  }, [id]);
 
   if (!station) {
     return <div>Loading...</div>;
@@ -151,7 +166,7 @@ export default function StationDetails() {
 
           <span className={styles.breadcrumbDivider}>/</span>
 
-          <span className={styles.breadcrumbCurrent}>Z Station 1</span>
+          <span className={styles.breadcrumbCurrent}>{station.name}</span>
         </div>
 
         {/* =========================
@@ -176,11 +191,13 @@ export default function StationDetails() {
           {/* Meta */}
 
           <div className={styles.stationMeta}>
+            <img src={clockIcon} alt="Open" className={styles.metaIcon} />
+
             <span>{openingHours}</span>
 
             <span className={styles.metaDot}>•</span>
 
-            <span>1.2 km away</span>
+            <span>{station.distance}</span>
 
             <span className={styles.metaDot}>•</span>
 
@@ -190,7 +207,11 @@ export default function StationDetails() {
           {/* Actions */}
 
           <div className={styles.actions}>
-            <Buttons variant="secondary" className={styles.actionButton}>
+            <Buttons
+              variant="secondary"
+              className={styles.actionButton}
+              onClick={() => navigate("/journey-hub/compare")}
+            >
               <span className={styles.buttonContent}>
                 <img
                   src={compareIcon}
@@ -201,7 +222,18 @@ export default function StationDetails() {
               </span>
             </Buttons>
 
-            <Buttons variant="primary" className={styles.actionButton}>
+            <Buttons
+              variant="primary"
+              className={styles.actionButton}
+              onClick={() =>
+                window.open(
+                  `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
+                    station.address,
+                  )}`,
+                  "_blank",
+                )
+              }
+            >
               <span className={styles.buttonContent}>
                 <img
                   src={directionsIcon}
@@ -232,9 +264,18 @@ export default function StationDetails() {
           </div>
 
           <div className={styles.priceFooter}>
-            <span className={styles.updatedText}>Updated 2h ago •</span>
+            <span className={styles.updatedText}>
+              Updated {getTimeAgo(station.pricesUpdatedAt)}
+            </span>
 
-            <button className={styles.reportButton}>Report wrong price</button>
+            <button className={styles.reportButton}>
+              <img
+                src={reportFlagIcon}
+                alt="Report"
+                className={styles.reportIcon}
+              />
+              Report wrong price
+            </button>
           </div>
         </div>
 
@@ -270,11 +311,7 @@ export default function StationDetails() {
         <h2 className={styles.locationTitle}>Location</h2>
 
         <div className={styles.locationContent}>
-          <StationMap
-            userLocation={null}
-            onLocationChange={() => {}}
-            distance={5}
-          />
+          <StationMap stations={[station]} userLocation={null} distance={5} />
         </div>
       </div>
       <Footer />
