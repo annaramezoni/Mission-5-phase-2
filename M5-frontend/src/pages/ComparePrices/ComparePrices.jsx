@@ -45,6 +45,22 @@ function getNextRadius(radius) {
   return null;
 }
 
+// Above this many metres, the browser's position is only a rough guess
+// (a laptop guessing from the internet connection). Phones with GPS
+// are usually within a few metres.
+const ROUGH_ACCURACY_M = 5000;
+
+// True when a place is inside a box around New Zealand.
+// Rotorua (-38.14, 176.25): inside. Melbourne (-37.89, 144.59): outside.
+function isInNewZealand(place) {
+  return (
+    place.latitude >= -47.5 &&
+    place.latitude <= -34 &&
+    place.longitude >= 166 &&
+    place.longitude <= 178.6
+  );
+}
+
 // True when two places have the same latitude and longitude.
 // False when one of them is missing (null).
 function isSamePlace(placeA, placeB) {
@@ -140,14 +156,12 @@ export default function ComparePrices() {
   }
 
   // Which place the stations are near, for the note at the top:
-  // "you", "christchurch" (nothing chosen yet) or "searched" (a typed place).
-  let centerType = "searched";
+  // near the user, near Christchurch (nothing chosen yet, or no location
+  // in New Zealand) or near a place typed on Journey Hub.
   let centerNote = "Showing stations near the place you searched on Journey Hub.";
   if (isSamePlace(searchCenter, userLocation)) {
-    centerType = "you";
     centerNote = "Showing stations near you.";
   } else if (isSamePlace(searchCenter, DEFAULT_CENTER)) {
-    centerType = "christchurch";
     centerNote = "Showing stations near Christchurch centre.";
   }
 
@@ -172,16 +186,36 @@ export default function ComparePrices() {
           latitude: position.coords.latitude,
           longitude: position.coords.longitude,
         };
+
+        // Outside New Zealand (e.g. Melbourne): no Z stations there,
+        // so search around Christchurch centre instead.
+        if (!isInNewZealand(here)) {
+          setSearchCenter(DEFAULT_CENTER);
+          setLocationMessage(
+            "Your location looks like it is outside New Zealand, so we are showing stations near Christchurch centre.",
+          );
+          return;
+        }
+
         setUserLocation(here);
         setSearchCenter(here);
+
+        // A rough guess (e.g. 20000 m): use it, but warn the user.
+        if (position.coords.accuracy > ROUGH_ACCURACY_M) {
+          setLocationMessage(
+            "Your location may not be exact. If these stations look wrong, search a suburb or town instead.",
+          );
+        }
       },
-      // Blocked or failed: keep the stations we already show.
+      // Blocked or failed: search around Christchurch centre instead.
       () => {
+        setSearchCenter(DEFAULT_CENTER);
         setLocationMessage(
-          "We could not get your location, so the stations have not changed.",
+          "We could not get your location, so we are showing stations near Christchurch centre.",
         );
       },
-      { timeout: 10000 },
+      // maximumAge 0: always ask for a fresh position, never an old saved one.
+      { timeout: 10000, maximumAge: 0 },
     );
   }
 
@@ -325,39 +359,31 @@ export default function ComparePrices() {
         Pick up to {MAX_STATIONS} stations to compare.
       </p>
 
-      {/* Searching around the user's own spot: say the stations are near them */}
-      {centerType === "you" && (
+      {/* Say which area the stations are from. The "Use my location" button
+          always stays, so the user can ask again if they have moved
+          or the first position was wrong. */}
+      <div>
         <p className={styles.locationNote} role="status">
           {centerNote}
         </p>
-      )}
-
-      {/* Searching around Christchurch or a typed place: say which area,
-          and offer the user's own location instead */}
-      {centerType !== "you" && (
-        <div>
-          <p className={styles.locationNote} role="status">
-            {centerNote}
+        <Buttons variant="location" onClick={askForLocation}>
+          Use my location
+        </Buttons>
+        {/* Says what really happens to the location: it goes to our
+            backend only to find stations, nothing saves it, and it is gone
+            when the page closes. Typing a place is on Station Results. */}
+        <p className={styles.locationHelp}>
+          We only use your location to find nearby Z stations. We don't save
+          it, and it's cleared when you close the page. Prefer not to share?{" "}
+          <Link to="/journey-hub/stations">Search a suburb or town</Link>{" "}
+          instead.
+        </p>
+        {locationMessage && (
+          <p className={styles.locationNote} role="alert">
+            {locationMessage}
           </p>
-          <Buttons variant="location" onClick={askForLocation}>
-            Use my location
-          </Buttons>
-          {/* Says what really happens to the location: it goes to our
-              backend only to find stations, nothing saves it, and it is gone
-              when the page closes. Typing a place is on Station Results. */}
-          <p className={styles.locationHelp}>
-            We only use your location to find nearby Z stations. We don't save
-            it, and it's cleared when you close the page. Prefer not to share?{" "}
-            <Link to="/journey-hub/stations">Search a suburb or town</Link>{" "}
-            instead.
-          </p>
-          {locationMessage && (
-            <p className={styles.locationNote} role="alert">
-              {locationMessage}
-            </p>
-          )}
-        </div>
-      )}
+        )}
+      </div>
 
       {/* 3. Fuel type chips */}
       <div className={styles.fuelChips} role="group" aria-label="Fuel type">
