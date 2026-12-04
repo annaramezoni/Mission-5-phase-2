@@ -19,6 +19,10 @@ const fuels = [
 
 const MAX_STATIONS = 3;
 
+// How many station cards show at first, like the Figma design.
+// "Show more stations" adds this many again.
+const VISIBLE_STEP = 4;
+
 // 10 km is the distance chip selected on the Journey Hub design.
 const DEFAULT_RADIUS_KM = 10;
 // The "Search 25 km" button on the "No stations match" design.
@@ -150,6 +154,9 @@ export default function ComparePrices() {
   // The _id of each ticked station. Filled in once the stations load.
   const [selectedIds, setSelectedIds] = useState([]);
 
+  // How many station cards are on screen. Starts at 4, "Show more" adds 4.
+  const [visibleCount, setVisibleCount] = useState(VISIBLE_STEP);
+
   // Data from the backend.
   const [stations, setStations] = useState([]); // the cards
   const [compared, setCompared] = useState([]); // the side by side table
@@ -159,6 +166,15 @@ export default function ComparePrices() {
   const currentFuel = fuels.find((fuel) => fuel.key === fuelKey);
   const cheapestMessage = getCheapestMessage(compared);
   const nextRadius = getNextRadius(radius);
+
+  // The cards to show. The backend sends the nearest station first,
+  // so the first few cards are the closest ones.
+  // A ticked station always stays on screen, so the user can untick it.
+  const visibleStations = stations.filter(
+    (station, index) =>
+      index < visibleCount || selectedIds.includes(station._id),
+  );
+  const hiddenCount = stations.length - visibleStations.length;
 
   // "&lat=-38.1368&lng=176.2497" once we know where the user is.
   // "" before that, so the backend uses Christchurch centre.
@@ -185,6 +201,8 @@ export default function ComparePrices() {
         }
 
         setStations(data.stations);
+        // New list (new fuel or new location): start with 4 cards again.
+        setVisibleCount(VISIBLE_STEP);
 
         // Keep the ticked stations that are still in the list.
         // If none are left (first load, or a new area), tick the 2 nearest, like the design.
@@ -349,7 +367,7 @@ export default function ComparePrices() {
         {/* 4. Station cards. The whole card is a <label>,
             so tapping anywhere on it ticks the checkbox. */}
         <div className={styles.stationList}>
-          {stations.map((station) => {
+          {visibleStations.map((station) => {
             const isSelected = selectedIds.includes(station._id);
             const isFull = !isSelected && selectedIds.length >= MAX_STATIONS;
 
@@ -381,6 +399,17 @@ export default function ComparePrices() {
               </label>
             );
           })}
+
+          {/* More stations nearby: the user can add 4 more cards at a time */}
+          {hiddenCount > 0 && (
+            <Buttons
+              variant="outline"
+              className={styles.sharedButton}
+              onClick={() => setVisibleCount(visibleCount + VISIBLE_STEP)}
+            >
+              Show more stations ({hiddenCount})
+            </Buttons>
+          )}
         </div>
 
         {/* 5. Side by side table of the ticked stations */}
