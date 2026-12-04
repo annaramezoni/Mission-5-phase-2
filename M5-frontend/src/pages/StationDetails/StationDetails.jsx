@@ -166,7 +166,12 @@ export default function StationDetails() {
 
           <span className={styles.breadcrumbDivider}>/</span>
 
-          <span className={styles.breadcrumbCurrent}>{station.name}</span>
+          <span
+            className={styles.breadcrumbCurrent}
+            onClick={() => navigate("/journey-hub/stations")}
+          >
+            {station.name}
+          </span>
         </div>
 
         {/* =========================
