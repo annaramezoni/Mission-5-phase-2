@@ -1,8 +1,9 @@
-import Buttons from "../../sharedComponents/Buttons";
 import styles from "./StationResults.module.css";
-import StationMap from "../../sharedComponents/StationMap";
+import Buttons from "../../sharedComponents/Buttons";
 import NavbarTop from "../../sharedComponents/NavbarTop";
 import NavbarBottom from "../../sharedComponents/NavbarBottom";
+import Footer from "../../sharedComponents/Footer";
+import StationMap from "../../sharedComponents/StationMap";
 import { useMediaQuery } from "../../utils/useMediaQuery";
 import { useState, useEffect } from "react";
 import { Link, useOutletContext } from "react-router";
@@ -441,6 +442,7 @@ export default function StationResults() {
           )}
         </div>
       </main>
+      <Footer />
       <NavbarBottom />
     </>
   );
