@@ -24,7 +24,7 @@ const router = createBrowserRouter([
         Component: ComparePrices,
       },
       {
-        path: "journey-hub/station-details",
+        path: "journey-hub/station-details/:id",
         Component: StationDetails,
       },
       {
