@@ -227,31 +227,7 @@
   box-shadow: 0 2px 6px rgb(0 0 0 / 22%);
 }
 
-.emptyState {
-  margin: 12px 0;
-  color: var(--secondary-text-color);
-  font-size: 0.85rem;
-  text-align: center;
-}
-
 /* STATION LIST */
-.resultsLayout {
-  display: block;
-}
-
-.mapPane {
-  display: none;
-}
-
-.mapSelected .mapPane,
-.listSelected .stationList {
-  display: block;
-}
-
-.mapSelected .stationList,
-.listSelected .mapPane {
-  display: none;
-}
 
 .stationList {
   margin-top: 8px;
@@ -262,12 +238,20 @@
 }
 
 .stationList li {
+  min-height: 61px;
+  padding: 9px 5px 9px 0px;
+  border-bottom: 1px solid var(--divider-color);
+}
+
+.stationLink {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  width: 100%; /* fills the whole row */
   min-height: 61px;
   padding: 9px 0;
-  border-bottom: 1px solid var(--divider-color);
+  color: inherit;
+  text-decoration: none;
 }
 
 .stationList h2 {
@@ -283,7 +267,8 @@
 }
 
 .stationList li strong {
-  color: var(--text-color);
+  color: var(--navy);
+  flex-shrink: 0; /* stops long station names from squeezing it */
   font-size: 1.25rem;
   font-weight: 700;
 }
