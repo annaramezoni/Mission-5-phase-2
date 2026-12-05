@@ -5,9 +5,12 @@ import Footer from "../../sharedComponents/Footer";
 import Buttons from "../../sharedComponents/Buttons";
 import NavbarTop from "../../sharedComponents/NavbarTop";
 import NavbarBottom from "../../sharedComponents/NavbarBottom";
+import { DEFAULT_CENTER } from "../../utils/constants";
 
-// Where the backend runs (M5-backend, started with "npm run dev").
-const API_URL = "http://localhost:5000";
+// Backend address.
+// - deployed on Vercel: set VITE_API_URL in Vercel to the backend's address
+// - local dev: leave it unset; Vite's proxy (vite.config.js) forwards /api to port 5000
+const API_URL = import.meta.env.VITE_API_URL || "";
 
 // The three fuel types. "key" matches the price names in the backend
 // Station model (prices.z91, prices.zxPremium, prices.diesel).
@@ -18,6 +21,10 @@ const fuels = [
 ];
 
 const MAX_STATIONS = 3;
+
+// How many station cards show at first, like the Figma design.
+// "Show more stations" adds this many again.
+const VISIBLE_STEP = 4;
 
 // 10 km is the distance chip selected on the Journey Hub design.
 const DEFAULT_RADIUS_KM = 10;
@@ -36,6 +43,34 @@ function getNextRadius(radius) {
     return MAX_RADIUS_KM;
   }
   return null;
+}
+
+// Above this many metres, the browser's position is only a rough guess
+// (a laptop guessing from the internet connection). Phones with GPS
+// are usually within a few metres.
+const ROUGH_ACCURACY_M = 5000;
+
+// True when a place is inside a box around New Zealand.
+// Rotorua (-38.14, 176.25): inside. Melbourne (-37.89, 144.59): outside.
+function isInNewZealand(place) {
+  return (
+    place.latitude >= -47.5 &&
+    place.latitude <= -34 &&
+    place.longitude >= 166 &&
+    place.longitude <= 178.6
+  );
+}
+
+// True when two places have the same latitude and longitude.
+// False when one of them is missing (null).
+function isSamePlace(placeA, placeB) {
+  if (!placeA || !placeB) {
+    return false;
+  }
+  return (
+    placeA.latitude === placeB.latitude &&
+    placeA.longitude === placeB.longitude
+  );
 }
 
 // 2.79 -> "$2.79". null -> "Not listed" (the design's wording).
@@ -63,7 +98,7 @@ function formatOpenHours(hours) {
 }
 
 // Builds the line under the table, e.g.
-// "Station 1 is the cheapest: 6c less per litre than Station 3".
+// "Z Rotorua Central is the cheapest: 3c less per litre than Z Fairy Springs".
 // Returns "" when there is nothing useful to say.
 function getCheapestMessage(compared) {
   // 1. Find the cheapest and the dearest station. Skip "Not listed" (null).
@@ -91,25 +126,43 @@ function getCheapestMessage(compared) {
     return "";
   }
 
-  // The table calls them Station 1, 2, 3, so we use the same numbers.
-  return `Station ${cheapest + 1} is the cheapest: ${cents}c less per litre than Station ${dearest + 1}`;
+  // Use the real names, the same as the table headings and the cards.
+  return `${compared[cheapest].name} is the cheapest: ${cents}c less per litre than ${compared[dearest].name}`;
 }
 
 export default function ComparePrices() {
-  // The user's location: { latitude, longitude } once they share it, null before that.
-  // Same shape as Anna's Station Results page, so both pages can read it.
-  // App.jsx shares it with every page, so the user only allows location once.
+  // App.jsx shares two places with every page, both { latitude, longitude }:
+  // - searchCenter: where to look for stations. Christchurch centre at first,
+  //   the typed place after a search on Journey Hub (e.g. "Tauranga"),
+  //   or the user's own spot after "Use my location".
+  // - userLocation: where the user is, once they share it. null before that.
+  // So a search on Journey Hub also changes the stations on this page.
   const shared = useOutletContext();
 
-  // Backup for when App.jsx does not share it yet.
+  // Backup for when App.jsx does not share them.
+  const [ownCenter, setOwnCenter] = useState(DEFAULT_CENTER);
   const [ownLocation, setOwnLocation] = useState(null);
 
+  let searchCenter = ownCenter;
+  let setSearchCenter = setOwnCenter;
   let userLocation = ownLocation;
   let setUserLocation = setOwnLocation;
 
   if (shared) {
+    searchCenter = shared.searchCenter;
+    setSearchCenter = shared.setSearchCenter;
     userLocation = shared.userLocation;
     setUserLocation = shared.setUserLocation;
+  }
+
+  // Which place the stations are near, for the note at the top:
+  // near the user, near Christchurch (nothing chosen yet, or no location
+  // in New Zealand) or near a place typed on Journey Hub.
+  let centerNote = "Showing stations near the place you searched on Journey Hub.";
+  if (isSamePlace(searchCenter, userLocation)) {
+    centerNote = "Showing stations near you.";
+  } else if (isSamePlace(searchCenter, DEFAULT_CENTER)) {
+    centerNote = "Showing stations near Christchurch centre.";
   }
 
   // Shown when the browser cannot give us a location.
@@ -125,20 +178,44 @@ export default function ComparePrices() {
 
     setLocationMessage("");
     navigator.geolocation.getCurrentPosition(
-      // Allowed: save the position. The useEffects below then fetch again.
+      // Allowed: save the position as both the user's location and the
+      // search centre, the same as Journey Hub does.
+      // The useEffects below then fetch again.
       (position) => {
-        setUserLocation({
+        const here = {
           latitude: position.coords.latitude,
           longitude: position.coords.longitude,
-        });
+        };
+
+        // Outside New Zealand (e.g. Melbourne): no Z stations there,
+        // so search around Christchurch centre instead.
+        if (!isInNewZealand(here)) {
+          setSearchCenter(DEFAULT_CENTER);
+          setLocationMessage(
+            "Your location looks like it is outside New Zealand, so we are showing stations near Christchurch centre.",
+          );
+          return;
+        }
+
+        setUserLocation(here);
+        setSearchCenter(here);
+
+        // A rough guess (e.g. 20000 m): use it, but warn the user.
+        if (position.coords.accuracy > ROUGH_ACCURACY_M) {
+          setLocationMessage(
+            "Your location may not be exact. If these stations look wrong, search a suburb or town instead.",
+          );
+        }
       },
-      // Blocked or failed: keep Christchurch centre.
+      // Blocked or failed: search around Christchurch centre instead.
       () => {
+        setSearchCenter(DEFAULT_CENTER);
         setLocationMessage(
-          "We could not get your location, so we are still showing Christchurch centre.",
+          "We could not get your location, so we are showing stations near Christchurch centre.",
         );
       },
-      { timeout: 10000 },
+      // maximumAge 0: always ask for a fresh position, never an old saved one.
+      { timeout: 10000, maximumAge: 0 },
     );
   }
 
@@ -150,6 +227,9 @@ export default function ComparePrices() {
   // The _id of each ticked station. Filled in once the stations load.
   const [selectedIds, setSelectedIds] = useState([]);
 
+  // How many station cards are on screen. Starts at 4, "Show more" adds 4.
+  const [visibleCount, setVisibleCount] = useState(VISIBLE_STEP);
+
   // Data from the backend.
   const [stations, setStations] = useState([]); // the cards
   const [compared, setCompared] = useState([]); // the side by side table
@@ -160,11 +240,20 @@ export default function ComparePrices() {
   const cheapestMessage = getCheapestMessage(compared);
   const nextRadius = getNextRadius(radius);
 
-  // "&lat=-38.1368&lng=176.2497" once we know where the user is.
-  // "" before that, so the backend uses Christchurch centre.
+  // The cards to show. The backend sends the nearest station first,
+  // so the first few cards are the closest ones.
+  // A ticked station always stays on screen, so the user can untick it.
+  const visibleStations = stations.filter(
+    (station, index) =>
+      index < visibleCount || selectedIds.includes(station._id),
+  );
+  const hiddenCount = stations.length - visibleStations.length;
+
+  // "&lat=-37.6878&lng=176.1651" for a search centre in Tauranga.
+  // "" if there is no search centre, so the backend uses Christchurch centre.
   let locationQuery = "";
-  if (userLocation) {
-    locationQuery = `&lat=${userLocation.latitude}&lng=${userLocation.longitude}`;
+  if (searchCenter) {
+    locationQuery = `&lat=${searchCenter.latitude}&lng=${searchCenter.longitude}`;
   }
 
   // A. Load the station cards. Runs when the page opens, and again
@@ -185,6 +274,8 @@ export default function ComparePrices() {
         }
 
         setStations(data.stations);
+        // New list (new fuel or new location): start with 4 cards again.
+        setVisibleCount(VISIBLE_STEP);
 
         // Keep the ticked stations that are still in the list.
         // If none are left (first load, or a new area), tick the 2 nearest, like the design.
@@ -268,38 +359,31 @@ export default function ComparePrices() {
         Pick up to {MAX_STATIONS} stations to compare.
       </p>
 
-      {/* Location shared: say the stations are near the user */}
-      {userLocation && (
+      {/* Say which area the stations are from. The "Use my location" button
+          always stays, so the user can ask again if they have moved
+          or the first position was wrong. */}
+      <div>
         <p className={styles.locationNote} role="status">
-          Showing stations near you.
+          {centerNote}
         </p>
-      )}
-
-      {/* No location shared yet: say which area the stations are from */}
-      {!userLocation && (
-        <div>
-          <p className={styles.locationNote} role="status">
-            Showing stations near Christchurch centre.
+        <Buttons variant="location" onClick={askForLocation}>
+          Use my location
+        </Buttons>
+        {/* Says what really happens to the location: it goes to our
+            backend only to find stations, nothing saves it, and it is gone
+            when the page closes. Typing a place is on Station Results. */}
+        <p className={styles.locationHelp}>
+          We only use your location to find nearby Z stations. We don't save
+          it, and it's cleared when you close the page. Prefer not to share?{" "}
+          <Link to="/journey-hub/stations">Search a suburb or town</Link>{" "}
+          instead.
+        </p>
+        {locationMessage && (
+          <p className={styles.locationNote} role="alert">
+            {locationMessage}
           </p>
-          <Buttons variant="location" onClick={askForLocation}>
-            Use my location
-          </Buttons>
-          {/* Says what really happens to the location: it goes to our
-              backend only to find stations, nothing saves it, and it is gone
-              when the page closes. Typing a place is on Station Results. */}
-          <p className={styles.locationHelp}>
-            We only use your location to find nearby Z stations. We don't save
-            it, and it's cleared when you close the page. Prefer not to share?{" "}
-            <Link to="/journey-hub/stations">Search a suburb or town</Link>{" "}
-            instead.
-          </p>
-          {locationMessage && (
-            <p className={styles.locationNote} role="alert">
-              {locationMessage}
-            </p>
-          )}
-        </div>
-      )}
+        )}
+      </div>
 
       {/* 3. Fuel type chips */}
       <div className={styles.fuelChips} role="group" aria-label="Fuel type">
@@ -349,7 +433,7 @@ export default function ComparePrices() {
         {/* 4. Station cards. The whole card is a <label>,
             so tapping anywhere on it ticks the checkbox. */}
         <div className={styles.stationList}>
-          {stations.map((station) => {
+          {visibleStations.map((station) => {
             const isSelected = selectedIds.includes(station._id);
             const isFull = !isSelected && selectedIds.length >= MAX_STATIONS;
 
@@ -381,6 +465,17 @@ export default function ComparePrices() {
               </label>
             );
           })}
+
+          {/* More stations nearby: the user can add 4 more cards at a time */}
+          {hiddenCount > 0 && (
+            <Buttons
+              variant="outline"
+              className={styles.sharedButton}
+              onClick={() => setVisibleCount(visibleCount + VISIBLE_STEP)}
+            >
+              Show more stations ({hiddenCount})
+            </Buttons>
+          )}
         </div>
 
         {/* 5. Side by side table of the ticked stations */}
@@ -397,9 +492,12 @@ export default function ComparePrices() {
                 <thead>
                   <tr>
                     <td></td>
-                    {compared.map((station, index) => (
+                    {/* Real station names, so each column matches a card.
+                        (Figma shows "Station 1" because its cards are
+                        placeholders called "Z Station 1".) */}
+                    {compared.map((station) => (
                       <th key={station._id} scope="col">
-                        Station {index + 1}
+                        {station.name}
                       </th>
                     ))}
                   </tr>
