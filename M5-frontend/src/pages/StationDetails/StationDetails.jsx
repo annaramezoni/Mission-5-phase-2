@@ -129,7 +129,7 @@ export default function StationDetails() {
     : [];
 
   useEffect(() => {
-    fetch(`http://localhost:5000/api/stations/${id}`)
+    fetch(`/api/stations/${id}`)
       .then((response) => response.json())
       .then((data) => {
         setStation(data);
