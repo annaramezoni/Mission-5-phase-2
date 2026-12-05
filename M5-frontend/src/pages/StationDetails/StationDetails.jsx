@@ -129,8 +129,14 @@ export default function StationDetails() {
     : [];
 
   useEffect(() => {
-    fetch(`http://localhost:5000/api/stations/${id}`)
-      .then((response) => response.json())
+    fetch(`/api/stations/${id}`)
+      .then((response) => {
+        if (!response.ok) {
+          throw new Error(`Station request failed: ${response.status}`);
+        }
+
+        return response.json();
+      })
       .then((data) => {
         setStation(data);
       })
@@ -166,7 +172,12 @@ export default function StationDetails() {
 
           <span className={styles.breadcrumbDivider}>/</span>
 
-          <span className={styles.breadcrumbCurrent}>{station.name}</span>
+          <span
+            className={styles.breadcrumbCurrent}
+            onClick={() => navigate("/journey-hub/stations")}
+          >
+            {station.name}
+          </span>
         </div>
 
         {/* =========================
