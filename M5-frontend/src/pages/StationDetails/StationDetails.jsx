@@ -328,7 +328,21 @@ export default function StationDetails() {
         <h2 className={styles.locationTitle}>Location</h2>
 
         <div className={styles.locationContent}>
-          <StationMap stations={[station]} userLocation={null} distance={5} />
+          <StationMap
+            stations={[
+              {
+                ...station,
+                _id: station.id,
+                price: station.prices.z91,
+              },
+            ]}
+            searchCenter={{
+              latitude: station.location.coordinates[1],
+              longitude: station.location.coordinates[0],
+            }}
+            userLocation={null}
+            distance={5}
+          />
         </div>
       </div>
       <Footer />
