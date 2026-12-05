@@ -4,7 +4,7 @@
 
 .mapFrame {
   position: relative;
-  height: 240px;
+  height: var(--map-height, 240px);
   overflow: hidden;
   border: 1px solid #777;
   border-radius: 18px;
