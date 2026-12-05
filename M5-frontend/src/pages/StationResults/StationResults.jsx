@@ -393,6 +393,7 @@ export default function StationResults() {
                   <li key={station._id}>
                     <Link
                       to={`/journey-hub/station-details/${station._id}`}
+                      state={{ distanceKm: station.distanceKm }}
                       className={styles.stationLink}>
                       <div>
                         <h2>{station.name}</h2>
