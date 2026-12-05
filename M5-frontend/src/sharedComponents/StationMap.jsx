@@ -93,6 +93,7 @@ export default function StationMap({
   // Transform the station data into the format needed by the map markers.
   const markers = priced.map((station) => ({
     id: station._id,
+    distanceKm: station.distanceKm,
     price: station.price,
     cheapest: station.price === cheapestPrice,
 
@@ -126,7 +127,9 @@ export default function StationMap({
               title={`$${marker.price.toFixed(2)}${marker.cheapest ? ", cheapest" : ""}`}
               eventHandlers={{
                 click: () =>
-                  navigate(`/journey-hub/station-details/${marker.id}`),
+                  navigate(`/journey-hub/station-details/${marker.id}`, {
+                    state: { distanceKm: marker.distanceKm },
+                  }),
               }}
             />
           ))}
