@@ -130,7 +130,13 @@ export default function StationDetails() {
 
   useEffect(() => {
     fetch(`/api/stations/${id}`)
-      .then((response) => response.json())
+      .then((response) => {
+        if (!response.ok) {
+          throw new Error(`Station request failed: ${response.status}`);
+        }
+
+        return response.json();
+      })
       .then((data) => {
         setStation(data);
       })
