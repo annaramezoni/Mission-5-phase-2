@@ -292,9 +292,11 @@
   font-weight: 600;
   cursor: pointer;
 }
+
 .labelDesktop {
   display: block;
 }
+
 /* MEDIA QUERIES */
 
 @media screen and (min-width: 672px) {
@@ -304,6 +306,11 @@
 
   .closeIcon {
     right: 30px;
+  }
+
+  .mapSummary {
+    margin-top: 8px;
+    font-size: 0.8rem;
   }
 }
 
@@ -389,5 +396,8 @@
     color: var(--text-color);
     font-weight: 600;
     white-space: normal; /* lets long filter lists wrap */
+  }
+  .mapSummary {
+    display: none;
   }
 }

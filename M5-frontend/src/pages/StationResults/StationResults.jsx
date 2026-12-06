@@ -481,13 +481,17 @@ export default function StationResults() {
           )}
 
           {showMap && (
-            <StationMap
-              stations={stations}
-              userLocation={userLocation}
-              searchCenter={searchCenter}
-              onLocate={handleGetLocation}
-              distance={selectedDistance}
-            />
+            <>
+              <StationMap
+                stations={stations}
+                userLocation={userLocation}
+                searchCenter={searchCenter}
+                onLocate={handleGetLocation}
+                distance={selectedDistance}
+              />
+              {/* On desktop I already have the text above the list, so I don't need it anymore */}
+              <p className={styles.mapSummary}>{stationCountText}</p>
+            </>
           )}
         </div>
       </main>
