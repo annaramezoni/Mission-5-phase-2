@@ -4,6 +4,13 @@ const cors = require("cors");
 const connectDB = require("./config/db");
 
 const app = express();
+// Log where each request comes from
+app.use((req, res, next) => {
+  console.log(
+    `[req] ${req.method} ${req.originalUrl} | origin: ${req.headers.origin || '-'} | referer: ${req.headers.referer || '-'}`
+  );
+  next();
+});
 app.use(cors());
 app.use(express.json());
 
