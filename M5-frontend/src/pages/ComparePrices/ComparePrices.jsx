@@ -8,9 +8,12 @@ import NavbarBottom from "../../sharedComponents/NavbarBottom";
 import { DEFAULT_CENTER } from "../../utils/constants";
 
 // Backend address.
-// - deployed on Vercel: set VITE_API_URL in Vercel to the backend's address
+// - VITE_API_URL set (e.g. in Vercel): use it
+// - deployed build without it: fall back to the Render backend
 // - local dev: leave it unset; Vite's proxy (vite.config.js) forwards /api to port 5000
-const API_URL = import.meta.env.VITE_API_URL || "";
+const RENDER_API_URL = "https://z-journey-hub-backend.onrender.com";
+const API_URL =
+  import.meta.env.VITE_API_URL || (import.meta.env.PROD ? RENDER_API_URL : "");
 
 // The three fuel types. "key" matches the price names in the backend
 // Station model (prices.z91, prices.zxPremium, prices.diesel).
