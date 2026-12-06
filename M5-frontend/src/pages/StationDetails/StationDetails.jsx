@@ -13,7 +13,7 @@ import NavbarBottom from "../../sharedComponents/NavbarBottom";
 import Footer from "../../sharedComponents/Footer";
 import StationMap from "../../sharedComponents/StationMap";
 
-import { useNavigate, useParams } from "react-router";
+import { useNavigate, useParams, useLocation } from "react-router";
 import { useEffect, useState } from "react";
 
 /*const fuelPrices = [
@@ -85,6 +85,9 @@ const getTimeAgo = (dateString) => {
 export default function StationDetails() {
   const navigate = useNavigate();
   const { id } = useParams();
+
+  const location = useLocation();
+  const distanceKm = location.state?.distanceKm;
 
   const [station, setStation] = useState(null);
 
@@ -206,9 +209,12 @@ export default function StationDetails() {
 
             <span>{openingHours}</span>
 
-            <span className={styles.metaDot}>•</span>
-
-            <span>{station.distance}</span>
+            {distanceKm != null && (
+              <>
+                <span className={styles.metaDot}>•</span>
+                <span>{distanceKm} km away</span>
+              </>
+            )}
 
             <span className={styles.metaDot}>•</span>
 
@@ -322,7 +328,25 @@ export default function StationDetails() {
         <h2 className={styles.locationTitle}>Location</h2>
 
         <div className={styles.locationContent}>
-          <StationMap stations={[station]} userLocation={null} distance={5} />
+          <StationMap
+            stations={[
+              {
+                ...station,
+                _id: station._id || station.id,
+                price: station.prices.z91,
+              },
+            ]}
+            searchCenter={{
+              latitude: station.location.coordinates[1],
+              longitude: station.location.coordinates[0],
+            }}
+            userLocation={null}
+            distance={5}
+            showSummary={false}
+            showCheapestBadge={false}
+            mapHeight="140px"
+            allowMarkerNavigation={false}
+          />
         </div>
       </div>
       <Footer />
