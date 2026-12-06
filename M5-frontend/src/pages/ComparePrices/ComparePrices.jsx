@@ -6,6 +6,7 @@ import Buttons from "../../sharedComponents/Buttons";
 import NavbarTop from "../../sharedComponents/NavbarTop";
 import NavbarBottom from "../../sharedComponents/NavbarBottom";
 import { DEFAULT_CENTER } from "../../utils/constants";
+import { geocode } from "../../utils/geocode";
 
 // Backend address.
 // - VITE_API_URL set (e.g. in Vercel): use it
@@ -29,8 +30,10 @@ const MAX_STATIONS = 3;
 // "Show more stations" adds this many again.
 const VISIBLE_STEP = 4;
 
-// 10 km is the distance chip selected on the Journey Hub design.
-const DEFAULT_RADIUS_KM = 10;
+// Start at 50 km, the widest distance on Station Results, so Compare
+// shows every station Results can show (e.g. Taupō: 4 stations, not 2).
+// Only 4 cards show at first; "Show more stations" adds the rest.
+const DEFAULT_RADIUS_KM = 50;
 // The "Search 25 km" button on the "No stations match" design.
 const WIDER_RADIUS_KM = 25;
 // The widest distance the backend accepts.
@@ -158,12 +161,21 @@ export default function ComparePrices() {
     setUserLocation = shared.setUserLocation;
   }
 
+  // The suburb or town typed in the search box on this page.
+  const [searchQuery, setSearchQuery] = useState("");
+  // The place the last search found, e.g. { name: "Riccarton", latitude, longitude }.
+  // Kept so the note at the top can say "near Riccarton".
+  const [searchedPlace, setSearchedPlace] = useState(null);
+
   // Which place the stations are near, for the note at the top:
   // near the user, near Christchurch (nothing chosen yet, or no location
-  // in New Zealand) or near a place typed on Journey Hub.
-  let centerNote = "Showing stations near the place you searched on Journey Hub.";
+  // in New Zealand), near a suburb typed on this page,
+  // or near a place typed on another page.
+  let centerNote = "Showing stations near the place you searched.";
   if (isSamePlace(searchCenter, userLocation)) {
     centerNote = "Showing stations near you.";
+  } else if (isSamePlace(searchCenter, searchedPlace)) {
+    centerNote = `Showing stations near ${searchedPlace.name}.`;
   } else if (isSamePlace(searchCenter, DEFAULT_CENTER)) {
     centerNote = "Showing stations near Christchurch centre.";
   }
@@ -220,6 +232,39 @@ export default function ComparePrices() {
       // maximumAge 0: always ask for a fresh position, never an old saved one.
       { timeout: 10000, maximumAge: 0 },
     );
+  }
+
+  // Search by suburb or town, for users who prefer not to share a location.
+  // Example: "Riccarton" -> geocode() asks OpenStreetMap ->
+  // { latitude: -43.53, longitude: 172.59 } -> new search centre.
+  // The useEffects below then fetch the stations near it.
+  async function searchPlace(event) {
+    // Stop the form reloading the page.
+    event.preventDefault();
+
+    const query = searchQuery.trim();
+    if (query === "") {
+      setLocationMessage("Type a suburb or town first.");
+      return;
+    }
+
+    setLocationMessage("");
+    try {
+      const place = await geocode(query);
+
+      if (!place) {
+        setLocationMessage(
+          `We couldn't find "${query}". Check the spelling and try again.`,
+        );
+        return;
+      }
+
+      setSearchedPlace({ name: query, ...place });
+      setSearchCenter(place);
+    } catch (error) {
+      setLocationMessage("Search failed. Please try again.");
+      console.error(error);
+    }
   }
 
   const [fuelKey, setFuelKey] = useState("z91");
@@ -374,13 +419,34 @@ export default function ComparePrices() {
         </Buttons>
         {/* Says what really happens to the location: it goes to our
             backend only to find stations, nothing saves it, and it is gone
-            when the page closes. Typing a place is on Station Results. */}
+            when the page closes. */}
         <p className={styles.locationHelp}>
           We only use your location to find nearby Z stations. We don't save
-          it, and it's cleared when you close the page. Prefer not to share?{" "}
-          <Link to="/journey-hub/stations">Search a suburb or town</Link>{" "}
-          instead.
+          it, and it's cleared when you close the page. Prefer not to share?
+          Search a suburb or town instead.
         </p>
+
+        {/* Search by suburb or town. Pressing Enter also submits the form. */}
+        <form className={styles.searchForm} onSubmit={searchPlace}>
+          <label htmlFor="place-search" className={styles.visuallyHidden}>
+            Suburb or town
+          </label>
+          <input
+            id="place-search"
+            type="search"
+            className={styles.searchInput}
+            placeholder="Suburb or town, e.g. Riccarton"
+            value={searchQuery}
+            onChange={(event) => setSearchQuery(event.target.value)}
+          />
+          <Buttons
+            type="submit"
+            variant="primary"
+            className={styles.sharedButton}
+          >
+            Search
+          </Buttons>
+        </form>
         {locationMessage && (
           <p className={styles.locationNote} role="alert">
             {locationMessage}

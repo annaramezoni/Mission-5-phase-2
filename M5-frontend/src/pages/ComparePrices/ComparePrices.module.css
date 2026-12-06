@@ -87,6 +87,40 @@
   text-decoration: underline;
 }
 
+/* Suburb or town search: text box and "Search" button on one row */
+.searchForm {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.searchInput {
+  flex: 1;
+  min-width: 0; /* lets the box shrink on narrow phones */
+  min-height: 42px;
+  padding: 0 14px;
+  font: inherit;
+  font-size: 14px;
+  color: var(--text-color);
+  border: 1px solid var(--secondary-text-color);
+  border-radius: 24px;
+}
+
+.searchInput:focus-visible {
+  outline: 3px solid var(--location-blue-color);
+  outline-offset: 2px;
+}
+
+/* Label for screen readers only. The placeholder is not a label. */
+.visuallyHidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
 /* ---------- 3. Fuel chips ---------- */
 
 .fuelChips {
