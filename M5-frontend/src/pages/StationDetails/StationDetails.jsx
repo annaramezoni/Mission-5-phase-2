@@ -16,6 +16,9 @@ import StationMap from "../../sharedComponents/StationMap";
 import { useNavigate, useParams, useLocation } from "react-router";
 import { useEffect, useState } from "react";
 
+const RENDER_API_URL = "https://z-journey-hub-backend.onrender.com";
+
+const API_URL = import.meta.env.DEV ? "" : RENDER_API_URL;
 /*const fuelPrices = [
   {
     fuel: "Z91",
@@ -132,7 +135,7 @@ export default function StationDetails() {
     : [];
 
   useEffect(() => {
-    fetch(`/api/stations/${id}`)
+    fetch(`${API_URL}/api/stations/${id}`)
       .then((response) => {
         if (!response.ok) {
           throw new Error(`Station request failed: ${response.status}`);
