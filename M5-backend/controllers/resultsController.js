@@ -4,9 +4,14 @@ const Station = require("../models/Station"); // adjust path to match your proje
 
 const FUEL_FIELDS = {
   z91: "prices.z91",
-  premium: "prices.zxPremium",
+  zxPremium: "prices.zxPremium",
   diesel: "prices.diesel",
 };
+
+const fuelField = FUEL_FIELDS[fuel];
+if (!fuelField) {
+  return res.status(400).json({ error: "Invalid fuel type" });
+}
 
 async function getLocation(req, res) {
   try {
