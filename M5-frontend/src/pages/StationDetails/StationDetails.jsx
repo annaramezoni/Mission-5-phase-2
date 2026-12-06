@@ -353,7 +353,7 @@ export default function StationDetails() {
         </div>
       </div>
       <Footer />
-      <NavbarBottom />
+      <NavbarBottom stationId={id} />
     </>
   );
 }
