@@ -24,7 +24,9 @@ const ZOOM_BY_DISTANCE = { 5: 13, 10: 12, 25: 11, 50: 10 };
 
 function createPriceIcon({ price, cheapest, showCheapestBadge = true }) {
   const markerContent = `
-    <div class="${styles.pricePill} ${cheapest ? styles.cheapest : ""}">
+  <div class="${styles.pricePill} ${
+    cheapest && showCheapestBadge ? styles.cheapest : ""
+  }">
       <img src="/icons/fuel-orange.png" alt="" />
       <span>$${price.toFixed(2)}</span>
       ${cheapest && showCheapestBadge ? "<small>Cheapest</small>" : ""}
