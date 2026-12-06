@@ -117,15 +117,13 @@ export default function StationMap({
         className={styles.mapFrame}
         style={{
           "--map-height": mapHeight,
-        }}
-      >
+        }}>
         <MapContainer
           center={center}
           zoom={zoom}
           className={styles.map}
           zoomControl={false}
-          scrollWheelZoom={false}
-        >
+          scrollWheelZoom={false}>
           <TileLayer
             attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
             url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
@@ -163,14 +161,12 @@ export default function StationMap({
                 weight: 3,
                 fillColor: "#4285f4",
                 fillOpacity: 1,
-              }}
-            >
+              }}>
               <Tooltip
                 permanent
                 direction="bottom"
                 offset={[0, 10]}
-                className={styles.locationTooltip}
-              >
+                className={styles.locationTooltip}>
                 You are here
               </Tooltip>
             </CircleMarker>
@@ -179,8 +175,7 @@ export default function StationMap({
         <button
           className={styles.locateButton}
           aria-label="Show my location"
-          onClick={onLocate}
-        >
+          onClick={onLocate}>
           <img src="/icons/locate-me.png" alt="" />
         </button>
         <Buttons variant="directions" className={styles.directionsButton}>
@@ -188,13 +183,6 @@ export default function StationMap({
           Directions
         </Buttons>
       </div>
-      {/* Only show the station count when a search centre has been provided. */}
-
-      {showSummary && searchCenter && (
-        <p className={styles.mapSummary}>
-          {markers.length} stations within {distance} km
-        </p>
-      )}
     </section>
   );
 }
