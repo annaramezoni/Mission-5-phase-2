@@ -38,9 +38,7 @@ function timeAgo(date) {
 }
 
 export default function StationResults() {
-  const [selectedFuel, setSelectedFuel] = useState("z91");
   const [activeFilters, setActiveFilters] = useState([]); //["carwash", "atm"].
-  const [selectedDistance, setSelectedDistance] = useState("10");
   const [selectedView, setSelectedView] = useState("map"); //Controls whether the map or list view is displayed.
 
   const [sortOpen, setSortOpen] = useState(false);
@@ -50,8 +48,18 @@ export default function StationResults() {
   const [stations, setStations] = useState([]);
   const [selectedSort, setSelectedSort] = useState("cheapest");
 
-  const { searchCenter, setSearchCenter, userLocation, setUserLocation } =
-    useOutletContext();
+  const {
+    searchCenter,
+    setSearchCenter,
+    userLocation,
+    setUserLocation,
+    selectedDistance,
+    setSelectedDistance,
+    selectedFuel,
+    setSelectedFuel,
+    placeName,
+    setPlaceName,
+  } = useOutletContext();
 
   // Checks whether the screen width matches the desktop breakpoint.
   const isDesktop = useMediaQuery("(min-width: 1200px)");
@@ -107,6 +115,7 @@ export default function StationResults() {
         // Updates the user's location and the centre used for station searches.
         setUserLocation({ latitude, longitude });
         setSearchCenter({ latitude, longitude });
+        setPlaceName("Your location");
         setSearchError("");
       },
       () => {
@@ -129,17 +138,16 @@ export default function StationResults() {
       const coords = await geocode(query);
 
       if (!coords) {
-        setSearchError(
-          `We couldn't find "${query}". Check the spelling and try again.`,
-        );
+        setSearchError(`Location not found. Please try another search.`);
         return;
       }
 
       setSearchError("");
       setSearchCenter(coords);
+      setPlaceName(query);
     } catch (err) {
-      console.error("Geocoding failed:", err);
-      setSearchError("Search failed. Please try again.");
+      console.error("Error searching for location:", err);
+      setSearchError("Something went wrong. Please try again.");
     }
   }
 
@@ -236,7 +244,10 @@ export default function StationResults() {
             type="search"
             placeholder="Enter your location"
             value={searchQuery}
-            onChange={(e) => setSearchQuery(e.target.value)}
+            onChange={(e) => {
+              setSearchQuery(e.target.value);
+              setSearchError("");
+            }}
           />
 
           <button type="submit" className={styles.searchIcon}>
