@@ -8,11 +8,6 @@ const FUEL_FIELDS = {
   diesel: "prices.diesel",
 };
 
-const fuelField = FUEL_FIELDS[fuel];
-if (!fuelField) {
-  return res.status(400).json({ error: "Invalid fuel type" });
-}
-
 async function getLocation(req, res) {
   try {
     const {
