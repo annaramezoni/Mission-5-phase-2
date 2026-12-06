@@ -22,16 +22,18 @@ const defaultCenter = [DEFAULT_CENTER.latitude, DEFAULT_CENTER.longitude];
 // A smaller search radius zooms in closer, while a larger radius zooms out.
 const ZOOM_BY_DISTANCE = { 5: 13, 10: 12, 25: 11, 50: 10 };
 
-function createPriceIcon({ price, cheapest }) {
+function createPriceIcon({ price, cheapest, showCheapestBadge = true }) {
   const markerContent = `
-    <div class="${styles.pricePill} ${cheapest ? styles.cheapest : ""}">
+  <div class="${styles.pricePill} ${
+    cheapest && showCheapestBadge ? styles.cheapest : ""
+  }">
       <img src="/icons/fuel-orange.png" alt="" />
       <span>$${price.toFixed(2)}</span>
-      ${cheapest ? "<small>Cheapest</small>" : ""}
+      ${cheapest && showCheapestBadge ? "<small>Cheapest</small>" : ""}
     </div>
   `;
   // The cheapest marker needs extra width to fit its additional label.
-  const width = cheapest ? 148 : 88;
+  const width = cheapest && showCheapestBadge ? 148 : 88;
 
   return L.divIcon({
     className: styles.priceMarker,
@@ -65,6 +67,10 @@ export default function StationMap({
   searchCenter,
   onLocate,
   distance,
+  showSummary = true,
+  showCheapestBadge = true,
+  mapHeight = "240px",
+  allowMarkerNavigation = true,
 }) {
   const navigate = useNavigate();
 
@@ -93,6 +99,7 @@ export default function StationMap({
   // Transform the station data into the format needed by the map markers.
   const markers = priced.map((station) => ({
     id: station._id,
+    distanceKm: station.distanceKm,
     price: station.price,
     cheapest: station.price === cheapestPrice,
 
@@ -106,13 +113,19 @@ export default function StationMap({
 
   return (
     <section className={styles.mapSection}>
-      <div className={styles.mapFrame}>
+      <div
+        className={styles.mapFrame}
+        style={{
+          "--map-height": mapHeight,
+        }}
+      >
         <MapContainer
           center={center}
           zoom={zoom}
           className={styles.map}
           zoomControl={false}
-          scrollWheelZoom={false}>
+          scrollWheelZoom={false}
+        >
           <TileLayer
             attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
             url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
@@ -122,12 +135,23 @@ export default function StationMap({
             <Marker
               key={marker.id}
               position={marker.position}
-              icon={createPriceIcon(marker)}
+              icon={createPriceIcon({
+                ...marker,
+                showCheapestBadge,
+              })}
               title={`$${marker.price.toFixed(2)}${marker.cheapest ? ", cheapest" : ""}`}
-              eventHandlers={{
-                click: () =>
-                  navigate(`/journey-hub/station-details/${marker.id}`),
-              }}
+              eventHandlers={
+                allowMarkerNavigation
+                  ? {
+                      click: () =>
+                        navigate(`/journey-hub/station-details/${marker.id}`, {
+                          state: {
+                            distanceKm: marker.distanceKm,
+                          },
+                        }),
+                    }
+                  : undefined
+              }
             />
           ))}
           {userPosition && (
@@ -139,12 +163,14 @@ export default function StationMap({
                 weight: 3,
                 fillColor: "#4285f4",
                 fillOpacity: 1,
-              }}>
+              }}
+            >
               <Tooltip
                 permanent
                 direction="bottom"
                 offset={[0, 10]}
-                className={styles.locationTooltip}>
+                className={styles.locationTooltip}
+              >
                 You are here
               </Tooltip>
             </CircleMarker>
@@ -153,7 +179,8 @@ export default function StationMap({
         <button
           className={styles.locateButton}
           aria-label="Show my location"
-          onClick={onLocate}>
+          onClick={onLocate}
+        >
           <img src="/icons/locate-me.png" alt="" />
         </button>
         <Buttons variant="directions" className={styles.directionsButton}>
@@ -162,7 +189,8 @@ export default function StationMap({
         </Buttons>
       </div>
       {/* Only show the station count when a search centre has been provided. */}
-      {searchCenter && (
+
+      {showSummary && searchCenter && (
         <p className={styles.mapSummary}>
           {markers.length} stations within {distance} km
         </p>

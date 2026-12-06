@@ -64,6 +64,9 @@ export default function StationResults() {
   // Filter label, change sort by on mobile to a string that shows the filters selected
   const FILTER_LABELS = {
     carwash: "car wash",
+    ev: "EV charging",
+    lpg: "LPG swap",
+    coffee: "coffee",
   };
 
   // Creates a readable description of the active filters.
@@ -169,9 +172,12 @@ export default function StationResults() {
           params.set("services", activeFilters.join(","));
 
         // Sends the request to the backend API.
-        const result = await fetch(`/api/results?${params}`, {
-          signal: controller.signal,
-        });
+        const result = await fetch(
+          `https://z-journey-hub-backend.onrender.com/api/results?${params}`,
+          {
+            signal: controller.signal,
+          },
+        );
         // Checks whether the HTTP response was successful.
         if (!result.ok) throw new Error(result.statusText);
 
@@ -287,6 +293,33 @@ export default function StationResults() {
                   ? "Car wash x"
                   : "+ Car wash"}
               </Buttons>
+              <Buttons
+                variant={
+                  activeFilters.includes("ev") ? "activeFilterChip" : "fuelChip"
+                }
+                onClick={() => toggleFilter("ev")}>
+                {activeFilters.includes("ev")
+                  ? "EV charging x"
+                  : "+ EV charging"}
+              </Buttons>
+              <Buttons
+                variant={
+                  activeFilters.includes("lpg")
+                    ? "activeFilterChip"
+                    : "fuelChip"
+                }
+                onClick={() => toggleFilter("lpg")}>
+                {activeFilters.includes("lpg") ? "LPG Swap x" : "+ LPG Swap"}
+              </Buttons>
+              <Buttons
+                variant={
+                  activeFilters.includes("coffee")
+                    ? "activeFilterChip"
+                    : "fuelChip"
+                }
+                onClick={() => toggleFilter("coffee")}>
+                {activeFilters.includes("coffee") ? "Coffee x" : "+ Coffee"}
+              </Buttons>
             </div>
             <button
               className={styles.clearButton}
@@ -393,6 +426,7 @@ export default function StationResults() {
                   <li key={station._id}>
                     <Link
                       to={`/journey-hub/station-details/${station._id}`}
+                      state={{ distanceKm: station.distanceKm }}
                       className={styles.stationLink}>
                       <div>
                         <h2>{station.name}</h2>
