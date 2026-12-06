@@ -332,7 +332,7 @@ export default function StationDetails() {
             stations={[
               {
                 ...station,
-                _id: station.id,
+                _id: station._id || station.id,
                 price: station.prices.z91,
               },
             ]}
@@ -345,6 +345,7 @@ export default function StationDetails() {
             showSummary={false}
             showCheapestBadge={false}
             mapHeight="140px"
+            allowMarkerNavigation={false}
           />
         </div>
       </div>

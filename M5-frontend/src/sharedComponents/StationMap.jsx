@@ -70,6 +70,7 @@ export default function StationMap({
   showSummary = true,
   showCheapestBadge = true,
   mapHeight = "240px",
+  allowMarkerNavigation = true,
 }) {
   const navigate = useNavigate();
 
@@ -139,12 +140,18 @@ export default function StationMap({
                 showCheapestBadge,
               })}
               title={`$${marker.price.toFixed(2)}${marker.cheapest ? ", cheapest" : ""}`}
-              eventHandlers={{
-                click: () =>
-                  navigate(`/journey-hub/station-details/${marker.id}`, {
-                    state: { distanceKm: marker.distanceKm },
-                  }),
-              }}
+              eventHandlers={
+                allowMarkerNavigation
+                  ? {
+                      click: () =>
+                        navigate(`/journey-hub/station-details/${marker.id}`, {
+                          state: {
+                            distanceKm: marker.distanceKm,
+                          },
+                        }),
+                    }
+                  : undefined
+              }
             />
           ))}
           {userPosition && (
