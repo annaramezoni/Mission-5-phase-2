@@ -172,9 +172,12 @@ export default function StationResults() {
           params.set("services", activeFilters.join(","));
 
         // Sends the request to the backend API.
-        const result = await fetch(`/api/results?${params}`, {
-          signal: controller.signal,
-        });
+        const result = await fetch(
+          `https://z-journey-hub-backend.onrender.com/api/results?${params}`,
+          {
+            signal: controller.signal,
+          },
+        );
         // Checks whether the HTTP response was successful.
         if (!result.ok) throw new Error(result.statusText);
 
