@@ -342,6 +342,9 @@ export default function StationDetails() {
             }}
             userLocation={null}
             distance={5}
+            showSummary={false}
+            showCheapestBadge={false}
+            mapHeight="140px"
           />
         </div>
       </div>
