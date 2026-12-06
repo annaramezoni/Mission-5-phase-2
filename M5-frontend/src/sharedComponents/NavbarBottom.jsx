@@ -1,6 +1,6 @@
 import { NavLink } from "react-router";
 import styles from "./NavbarBottom.module.css";
-export default function NavbarBottom() {
+export default function NavbarBottom({ stationId }) {
   return (
     <nav className={styles.navBottom}>
       <NavLink
@@ -38,7 +38,11 @@ export default function NavbarBottom() {
       </NavLink>
       <NavLink
         className={({ isActive }) => (isActive ? styles.active : "")}
-        to="/journey-hub/station-details">
+        to={
+          stationId
+            ? `/journey-hub/station-details/${stationId}`
+            : "/journey-hub/stations"
+        }>
         {({ isActive }) => (
           <>
             <img
