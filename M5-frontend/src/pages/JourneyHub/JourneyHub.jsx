@@ -1,27 +1,39 @@
 import NavbarBottom from "../../sharedComponents/NavbarBottom";
+import NavbarTop from "../../sharedComponents/NavbarTop"
 import Footer from "../../sharedComponents/Footer"
-import { Link } from "react-router";
+import { Link, useNavigate } from "react-router";
 
 import styles from "./JourneyHub.module.css"
 
+import heroImage from "../../assets/journeyhubheader.jpg";
+
 export default function JourneyHub() {
+
+  const navigate = useNavigate();
+
   return (
     <div className={styles.pageWide}>
+      <NavbarTop/>
       <section className={styles.heroBanner}>
-        <h1 className={styles.heroHeader}>Find your next fuel stop</h1>
-        <h6 className={styles.heroSubHeader}>Check fuel prices and find the services you need.</h6>
-        <button className={styles.locationButton}>Use my location</button>
-        <input type="search" placeholder="Search town, address or postcode" className={styles.locationSearch}/>
+        <div className={styles.heroContent}>
+          <h1 className={styles.heroHeader}>Find your next fuel stop</h1>
+          <h6 className={styles.heroSubHeader}>Check fuel prices and find the services you need.</h6>
+          <button className={styles.locationButton}>Use my location</button>
+          <input type="search" placeholder="Search town, address or postcode" className={styles.locationSearch}/>
+        </div>
+        <img src={heroImage} alt="" className={styles.heroImage}/>
       </section>
 
       <section className={styles.actionSection}>
         <h1 className={styles.actionHeader}>What do you need?</h1>
         <div className={styles.actionGrid}>
-          <button className={`${styles.actionButton} ${styles.findZStation}`}>
+          <button className={`${styles.actionButton} ${styles.findZStation}`}
+                  onClick={() => navigate("/journey-hub/stations")}>
             <h2>Find a Z station</h2>
             <p>Map and list of stations near you</p>
           </button>
-          <button className={`${styles.actionButton} ${styles.comparePrices}`}>
+          <button className={`${styles.actionButton} ${styles.comparePrices}`}
+                  onClick={() => navigate("/journey-hub/compare")}>
             <h2>Compare fuel prices</h2>
             <p>See the cheapest fuel near you</p>
           </button>
