@@ -19,39 +19,6 @@ import { useEffect, useState } from "react";
 const RENDER_API_URL = "https://z-journey-hub-backend.onrender.com";
 
 const API_URL = import.meta.env.DEV ? "" : RENDER_API_URL;
-/*const fuelPrices = [
-  {
-    fuel: "Z91",
-    price: "$2.79",
-  },
-  {
-    fuel: "ZX Premium",
-    price: "$2.99",
-  },
-  {
-    fuel: "Diesel",
-    price: "$2.09",
-  },
-]; */
-
-/*const services = [
-  {
-    label: "Car wash",
-    icon: carWashIcon,
-  },
-  {
-    label: "EV charging",
-    icon: evChargingIcon,
-  },
-  {
-    label: "LPG swap",
-    icon: lpgSwapIcon,
-  },
-  {
-    label: "Coffee",
-    icon: coffeeIcon,
-  },
-]; */
 
 const services = [
   {
@@ -98,15 +65,24 @@ export default function StationDetails() {
     ? [
         {
           fuel: "Z91",
-          price: `$${station.prices.z91.toFixed(2)}`,
+          price:
+            station.prices?.z91 != null
+              ? `$${station.prices.z91.toFixed(2)}`
+              : "Not available",
         },
         {
           fuel: "ZX Premium",
-          price: `$${station.prices.zxPremium.toFixed(2)}`,
+          price:
+            station.prices?.zxPremium != null
+              ? `$${station.prices.zxPremium.toFixed(2)}`
+              : "Not available",
         },
         {
           fuel: "Diesel",
-          price: `$${station.prices.diesel.toFixed(2)}`,
+          price:
+            station.prices?.diesel != null
+              ? `$${station.prices.diesel.toFixed(2)}`
+              : "Not available",
         },
       ]
     : [];
@@ -353,7 +329,7 @@ export default function StationDetails() {
         </div>
       </div>
       <Footer />
-      <NavbarBottom />
+      <NavbarBottom stationId={id} />
     </>
   );
 }
