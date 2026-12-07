@@ -1,4 +1,4 @@
-//geocodes with OpenStreetMap's free Nominatim service
+//takes a location entered by the user (such as an address, suburb, or city) and converts it into geographical coordinates (latitude and longitude)
 export async function geocode(query) {
   const params = new URLSearchParams({
     q: query,
