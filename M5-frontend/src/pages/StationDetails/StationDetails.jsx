@@ -19,39 +19,6 @@ import { useEffect, useState } from "react";
 const RENDER_API_URL = "https://z-journey-hub-backend.onrender.com";
 
 const API_URL = import.meta.env.DEV ? "" : RENDER_API_URL;
-/*const fuelPrices = [
-  {
-    fuel: "Z91",
-    price: "$2.79",
-  },
-  {
-    fuel: "ZX Premium",
-    price: "$2.99",
-  },
-  {
-    fuel: "Diesel",
-    price: "$2.09",
-  },
-]; */
-
-/*const services = [
-  {
-    label: "Car wash",
-    icon: carWashIcon,
-  },
-  {
-    label: "EV charging",
-    icon: evChargingIcon,
-  },
-  {
-    label: "LPG swap",
-    icon: lpgSwapIcon,
-  },
-  {
-    label: "Coffee",
-    icon: coffeeIcon,
-  },
-]; */
 
 const services = [
   {
