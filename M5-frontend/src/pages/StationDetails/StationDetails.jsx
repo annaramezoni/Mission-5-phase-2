@@ -147,7 +147,7 @@ export default function StationDetails() {
           <button
             type="button"
             className={styles.breadcrumbLink}
-            onClick={() => navigate("/journey-hub/stations")}
+            onClick={() => navigate("/journey-hub")}
           >
             Journey Hub
           </button>
