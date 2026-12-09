@@ -2,6 +2,13 @@
 
 The Z Energy Station Locator helps users find nearby stations, filter by services, view fuel prices, and compare stations across New Zealand. The project is split into a React frontend and an Express/MongoDB backend.
 
+## Collaborators
+
+- annaramezoni
+- Cajun Hunia
+- Sarita-Jo Ryder
+- shubha1994-dev
+
 ## Requirements
 
 - Node.js and npm
@@ -52,20 +59,20 @@ Open the local URL printed by Vite (usually `http://localhost:5173`). Relative `
 
 Run backend scripts from `M5-backend`:
 
-| Command | Description |
-| --- | --- |
-| `npm run dev` | Start the API with nodemon. |
-| `npm start` | Start the API with Node.js. |
-| `npm run seed` | Add or update stations from `seed/stations.json` in the configured database. |
-| `npm run cli -- help` | Show station-data CLI commands. |
+| Command               | Description                                                                  |
+| --------------------- | ---------------------------------------------------------------------------- |
+| `npm run dev`         | Start the API with nodemon.                                                  |
+| `npm start`           | Start the API with Node.js.                                                  |
+| `npm run seed`        | Add or update stations from `seed/stations.json` in the configured database. |
+| `npm run cli -- help` | Show station-data CLI commands.                                              |
 
 Run frontend scripts from `M5-frontend`:
 
-| Command | Description |
-| --- | --- |
-| `npm run dev` | Start the Vite development server. |
-| `npm run build` | Create a production build in `dist/`. |
-| `npm run lint` | Run Oxlint. |
+| Command           | Description                           |
+| ----------------- | ------------------------------------- |
+| `npm run dev`     | Start the Vite development server.    |
+| `npm run build`   | Create a production build in `dist/`. |
+| `npm run lint`    | Run Oxlint.                           |
 | `npm run preview` | Preview the production build locally. |
 
 ## Frontend features
@@ -80,14 +87,14 @@ Run frontend scripts from `M5-frontend`:
 
 The Express API is mounted in `M5-backend/server.js`:
 
-| Method and path | Purpose |
-| --- | --- |
-| `GET /api/health` | Check server health. |
-| `GET /api/results` | Find stations near a location. Requires `latitude` and `longitude`. Optional: `distance` (km, defaults to `10`), `fuel` (`z91`, `zxPremium`, or `diesel`), `sort` (`cheapest` or `nearest`), and `services` (comma-separated keys). |
-| `GET /api/stations/:id` | Get a station by its MongoDB ID. |
-| `GET /api/compare/options` | Get nearby station options. Optional: `fuel` (defaults to `z91`), `radius` (5, 10, 25, or 50 km; defaults to `10`), and `lat`/`lng` (default to Christchurch when both are omitted). |
-| `GET /api/compare` | Compare 2 or 3 station IDs using `ids`; optional `fuel`, `lat`, and `lng` parameters. |
-| `GET /api/hub` | Mounted, but no handler is currently implemented. |
+| Method and path            | Purpose                                                                                                                                                                                                                             |
+| -------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `GET /api/health`          | Check server health.                                                                                                                                                                                                                |
+| `GET /api/results`         | Find stations near a location. Requires `latitude` and `longitude`. Optional: `distance` (km, defaults to `10`), `fuel` (`z91`, `zxPremium`, or `diesel`), `sort` (`cheapest` or `nearest`), and `services` (comma-separated keys). |
+| `GET /api/stations/:id`    | Get a station by its MongoDB ID.                                                                                                                                                                                                    |
+| `GET /api/compare/options` | Get nearby station options. Optional: `fuel` (defaults to `z91`), `radius` (5, 10, 25, or 50 km; defaults to `10`), and `lat`/`lng` (default to Christchurch when both are omitted).                                                |
+| `GET /api/compare`         | Compare 2 or 3 station IDs using `ids`; optional `fuel`, `lat`, and `lng` parameters.                                                                                                                                               |
+| `GET /api/hub`             | Mounted, but no handler is currently implemented.                                                                                                                                                                                   |
 
 Service keys are `carwash`, `ev`, `lpg`, and `coffee`. Example:
 
