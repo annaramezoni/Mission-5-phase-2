@@ -12,13 +12,20 @@
   background-color: #fff;
 }
 
-.navBottom a {
+.navBottom a,
+.navBottom .disabled {
   display: flex;
   flex-direction: column;
   justify-content: center;
   align-items: center;
   text-decoration: none;
   color: var(--navbar-inective-color);
+}
+
+.navBottom .disabled {
+  cursor: default;
+  user-select: none;
+  pointer-events: none;
 }
 
 .navBottom img {

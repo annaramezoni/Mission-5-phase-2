@@ -88,13 +88,20 @@
     gap: 50px;
   }
 
-  .desktopNavbar a {
+  .desktopNavbar a,
+  .desktopNavbar .disabled {
     display: flex;
     justify-content: center;
     align-items: center;
     text-decoration: none;
     color: var(--navbar-inective-color);
     gap: 8px;
+  }
+
+  .desktopNavbar .disabled {
+    cursor: default;
+    user-select: none;
+    pointer-events: none;
   }
 
   .desktopNavbar img {
