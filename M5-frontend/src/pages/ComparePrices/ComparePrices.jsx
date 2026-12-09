@@ -267,7 +267,12 @@ export default function ComparePrices() {
     }
   }
 
-  const [fuelKey, setFuelKey] = useState("z91");
+  // The fuel type. App.jsx shares it, so a fuel picked on Station Results
+  // (e.g. Diesel) is already picked here, and a change here shows there too.
+  // Backup for when App.jsx does not share it: start at Z91.
+  const [ownFuel, setOwnFuel] = useState("z91");
+  const fuelKey = shared ? shared.selectedFuel : ownFuel;
+  const setFuelKey = shared ? shared.setSelectedFuel : setOwnFuel;
 
   // Search distance in km. The backend accepts 5, 10, 25 or 50 (the Figma chips).
   const [radius, setRadius] = useState(DEFAULT_RADIUS_KM);
@@ -423,7 +428,7 @@ export default function ComparePrices() {
         <p className={styles.locationHelp}>
           We only use your location to find nearby Z stations. We don't save
           it, and it's cleared when you close the page. Prefer not to share?
-          Search a suburb or town instead.
+          Search a suburb or town instead. All prices are example prices only
         </p>
 
         {/* Search by suburb or town. Pressing Enter also submits the form. */}
