@@ -8,6 +8,7 @@ import { useMediaQuery } from "../../utils/useMediaQuery";
 import { useState, useEffect } from "react";
 import { Link, useOutletContext } from "react-router";
 import { geocode } from "../../utils/geocode";
+import { DEFAULT_CENTER } from "../../utils/constants";
 
 // Converts a time from 24-hour format into 12-hour format for display.
 function formatClosingTime(time) {
@@ -100,32 +101,60 @@ export default function StationResults() {
         : [...prev, filter];
     });
   }
+  function isInNewZealand(place) {
+    return (
+      place.latitude >= -47.5 &&
+      place.latitude <= -34 &&
+      place.longitude >= 166 &&
+      place.longitude <= 178.6
+    );
+  }
 
-  //// Checks whether the browser supports geolocation before requesting the user's location.
   function handleGetLocation() {
     if (!navigator.geolocation) {
       setSearchError("Your browser doesn't support location access.");
       return;
     }
 
-    // Requests permission to access the device's current coordinates.
+    setSearchError("");
+
     navigator.geolocation.getCurrentPosition(
       (position) => {
-        const { latitude, longitude } = position.coords;
-        // Updates the user's location and the centre used for station searches.
-        setUserLocation({ latitude, longitude });
-        setSearchCenter({ latitude, longitude });
+        const here = {
+          latitude: position.coords.latitude,
+          longitude: position.coords.longitude,
+        };
+
+        if (!isInNewZealand(here)) {
+          setSearchCenter(DEFAULT_CENTER);
+          setSearchError(
+            "Your location appears to be outside New Zealand. Showing stations near Christchurch.",
+          );
+          return;
+        }
+
+        setUserLocation(here);
+        setSearchCenter(here);
         setPlaceName("Your location");
-        setSearchError("");
+
+        if (position.coords.accuracy > 5000) {
+          setSearchError(
+            "Your location may not be exact. Try searching for a suburb or town instead.",
+          );
+        }
       },
-      () => {
+      (error) => {
         setSearchError(
-          "We couldn't access your location. Try entering it above.",
+          error.code === error.PERMISSION_DENIED
+            ? "Location access is blocked. Enable it in your browser's site settings, or search a suburb or town."
+            : "We couldn't access your location. Try searching a suburb or town instead.",
         );
+        if (!searchCenter) setSearchCenter(DEFAULT_CENTER);
       },
-      { timeout: 10000 },
+      { timeout: 10000, maximumAge: 0 },
     );
   }
+
   // Handles the location search form submission.
   async function handleSearch(e) {
     e.preventDefault();
@@ -181,7 +210,7 @@ export default function StationResults() {
 
         // Sends the request to the backend API.
         const result = await fetch(
-          `https://z-journey-hub-backend.onrender.com/api/results?${params}`,
+          `https://z-journey-hub-backend.onrender.com/api/results?${params}`, //`https://z-journey-hub-backend.onrender.com/api/results?${params}`//`http://localhost:5000/api/results?${params}`
           {
             signal: controller.signal,
           },
@@ -263,7 +292,6 @@ export default function StationResults() {
         </form>
         {searchError && <p role="alert">{searchError}</p>}
         {fetchError && <p role="alert">{fetchError}</p>}
-
         {/* ======== FILTER BUTTONS ======== */}
         <div className={styles.buttons}>
           <div className={styles.radioButtons}>
@@ -370,8 +398,16 @@ export default function StationResults() {
             </Buttons>
           </div>
         </div>
-
         {/* ======== MAP/LIST BUTTONS======== */}
+        <br></br>
+        <p style={{ textAlign: "right", fontSize: "0.8rem" }}>
+          Your location is only used to find stations near you. We don't save
+          it.
+        </p>{" "}
+        <br></br>
+        <p style={{ textAlign: "right", fontSize: "0.8rem" }}>
+          These are not real prices, example only!
+        </p>
         <div
           className={styles.viewToggle}
           role="group"
@@ -387,7 +423,6 @@ export default function StationResults() {
             List
           </button>
         </div>
-
         {/* ======== SORT BY / DIRECTIONS ======== */}
         <div className={styles.sortDirections}>
           <div className={styles.sortControl}>
@@ -425,7 +460,6 @@ export default function StationResults() {
             Directions
           </Buttons>
         </div>
-
         {/* ======== SHOW MAP / LIST ======== */}
         <div className={styles.results}>
           {showList && (
