@@ -4,7 +4,7 @@
     /* Colours repeated throughout the file */
     --button-bg: #EAE9F1;
 
-    /* Shared sizing - the clamp() values from step 1, now in one place */
+    /* Shared sizing */
     --section-padding: clamp(20px, 5vw, 64px);
     --section-heading-size: clamp(24px, 2.5vw, 32px);
 
@@ -14,7 +14,7 @@
     --hero-subheader-width: 40%;
     --search-max-width: 100%;
     
-    /* Grid variables */
+    /* Grid variables for the services section */
     --action-columns: 1;
     --services-columns: 2;
 }
@@ -94,7 +94,18 @@
     letter-spacing: 0.5px;
 }
 
+.locationButton:disabled {
+    opacity: 0.7;
+    cursor: wait;
+}
+
+.locationMessage {
+    margin-top: 8px;
+    font-size: 14px;
+}
+
 .locationSearch {
+    width: 100%;
     max-width: var(--search-max-width);
     height: 40px;
     padding-left: 50px;
@@ -128,6 +139,10 @@
 }
 
 .actionButton {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    color: inherit;
     height: var(--action-button-height);
     padding: 0 15%;
     text-decoration: none;
