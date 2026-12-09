@@ -307,6 +307,8 @@ export default function StationDetails() {
         <h2 className={styles.locationTitle}>Location</h2>
 
         <div className={styles.locationContent}>
+          {/*passed the selected station's location and fuel price to it. also
+          customised the map height*/}
           <StationMap
             stations={[
               {
