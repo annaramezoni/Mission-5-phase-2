@@ -428,7 +428,7 @@ export default function ComparePrices() {
         <p className={styles.locationHelp}>
           We only use your location to find nearby Z stations. We don't save
           it, and it's cleared when you close the page. Prefer not to share?
-          Search a suburb or town instead.
+          Search a suburb or town instead. All prices are example prices only
         </p>
 
         {/* Search by suburb or town. Pressing Enter also submits the form. */}
