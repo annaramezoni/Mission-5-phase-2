@@ -46,7 +46,7 @@ Do these once, in order.
 
 ```powershell
 git pull
-cd server
+cd M5-backend
 npm install
 ```
 
@@ -70,7 +70,7 @@ npm install
 
 ### Step 4 – Make your `.env` file
 
-1. In the `server` folder, copy the example file:
+1. In the `M5-backend` folder, copy the example file:
 
    ```powershell
    Copy-Item .env.example .env
@@ -86,7 +86,7 @@ npm install
    PORT=5000
    ```
 
-> `.env` must sit in the `server` folder, next to `server.js` – not inside `config/`.
+> `.env` must sit in the `M5-backend` folder, next to `server.js` – not inside `config/`.
 > **Never commit `.env`.** It holds your password.
 
 ### Step 5 – Start the server
@@ -108,7 +108,7 @@ Then open <http://localhost:5000/api/health> in your browser. You should see `{"
 
 | Error | Fix |
 | --- | --- |
-| `Could not read package.json` | You're in the wrong folder. `cd` into `server` first. |
+| `Could not read package.json` | You're in the wrong folder. `cd` into `M5-backend` first. |
 | `MONGO_URI is missing` or `got "undefined"` | `.env` is in the wrong folder, or the line doesn't start with `MONGO_URI=`. |
 | `bad auth` | Wrong username or password in `.env`. |
 | `ENOTFOUND` | The cluster part of the connection string is wrong. Copy it again from Atlas. |
@@ -202,7 +202,7 @@ This changes Atlas straight away, but **not** `stations.json`. The next `npm run
 
 ## Team CLI
 
-Check and change station data from the terminal. Run these from the `server` folder:
+Check and change station data from the terminal. Run these from the `M5-backend` folder:
 
 ```powershell
 npm run cli help                  # list all commands
@@ -218,7 +218,7 @@ Handy for testing: change a price with the CLI, refresh the app, and the new pri
 ## Folder structure
 
 ```text
-server/
+M5-backend/
 ├── config/db.js          # Mongo connection
 ├── models/Station.js     # the one shared schema
 ├── controllers/          # logic – one file per screen
