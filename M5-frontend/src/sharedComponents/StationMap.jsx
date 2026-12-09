@@ -22,6 +22,7 @@ const defaultCenter = [DEFAULT_CENTER.latitude, DEFAULT_CENTER.longitude];
 // A smaller search radius zooms in closer, while a larger radius zooms out.
 const ZOOM_BY_DISTANCE = { 5: 13, 10: 12, 25: 11, 50: 10 };
 
+//Create a custom Leaflet Icon
 function createPriceIcon({ price, cheapest, showCheapestBadge = true }) {
   const markerContent = `
   <div class="${styles.pricePill} ${
@@ -39,7 +40,7 @@ function createPriceIcon({ price, cheapest, showCheapestBadge = true }) {
     className: styles.priceMarker,
     html: markerContent,
     iconSize: [width, 36],
-    // Positions the marker so its bottom centre aligns with the station coordinates.
+    // Positions the marker so it aligns the centre of the marker with the station coordinates.
     iconAnchor: [width / 2, 18],
   });
 }
@@ -52,8 +53,7 @@ function RecenterMap({ center, zoom }) {
 
   useEffect(() => {
     // Moves the map to the new search location with an animation.
-    // This is needed because MapContainer's initial center prop
-    // does not automatically update when the center changes.
+    // This is needed because MapContainer's initial center prop does not automatically update when the center changes.
     map.setView([latitude, longitude], zoom, { animate: true });
   }, [latitude, longitude, zoom, map]);
 
