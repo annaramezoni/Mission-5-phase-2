@@ -292,7 +292,6 @@ export default function StationResults() {
         </form>
         {searchError && <p role="alert">{searchError}</p>}
         {fetchError && <p role="alert">{fetchError}</p>}
-
         {/* ======== FILTER BUTTONS ======== */}
         <div className={styles.buttons}>
           <div className={styles.radioButtons}>
@@ -399,8 +398,16 @@ export default function StationResults() {
             </Buttons>
           </div>
         </div>
-
         {/* ======== MAP/LIST BUTTONS======== */}
+        <br></br>
+        <p style={{ textAlign: "right", fontSize: "0.8rem" }}>
+          Your location is only used to find stations near you. We don't save
+          it.
+        </p>{" "}
+        <br></br>
+        <p style={{ textAlign: "right", fontSize: "0.8rem" }}>
+          These are not real prices, example only!
+        </p>
         <div
           className={styles.viewToggle}
           role="group"
@@ -416,7 +423,6 @@ export default function StationResults() {
             List
           </button>
         </div>
-
         {/* ======== SORT BY / DIRECTIONS ======== */}
         <div className={styles.sortDirections}>
           <div className={styles.sortControl}>
@@ -454,7 +460,6 @@ export default function StationResults() {
             Directions
           </Buttons>
         </div>
-
         {/* ======== SHOW MAP / LIST ======== */}
         <div className={styles.results}>
           {showList && (
