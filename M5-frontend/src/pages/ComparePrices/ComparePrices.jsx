@@ -267,7 +267,16 @@ export default function ComparePrices() {
     }
   }
 
-  const [fuelKey, setFuelKey] = useState("z91");
+  // The fuel type. App.jsx shares it, so a fuel picked on Station Results
+  // (e.g. Diesel) is already picked here, and a change here shows there too.
+  // Backup for when App.jsx does not share it: start at Z91.
+  const [ownFuel, setOwnFuel] = useState("z91");
+  let fuelKey = ownFuel;
+  let setFuelKey = setOwnFuel;
+  if (shared) {
+    fuelKey = shared.selectedFuel;
+    setFuelKey = shared.setSelectedFuel;
+  }
 
   // Search distance in km. The backend accepts 5, 10, 25 or 50 (the Figma chips).
   const [radius, setRadius] = useState(DEFAULT_RADIUS_KM);
