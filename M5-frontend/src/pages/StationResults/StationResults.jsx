@@ -14,12 +14,8 @@ import { DEFAULT_CENTER } from "../../utils/constants";
 function formatClosingTime(time) {
   if (!time) return "";
   const [h, m] = time.split(":").map(Number);
-
-  // Convert the hour into 12-hour format.
-  // The || 12 handles midnight and noon correctly.
   const suffix = h >= 12 ? "pm" : "am";
   const hour12 = h % 12 || 12;
-  // Include minutes only when they are not zero.
   return m
     ? `${hour12}:${String(m).padStart(2, "0")}${suffix}`
     : `${hour12}${suffix}`;
@@ -27,10 +23,7 @@ function formatClosingTime(time) {
 
 // Converts a timestamp into a relative time description
 function timeAgo(date) {
-  // Calculate how many minutes have passed since the given date.
   const mins = Math.floor((Date.now() - new Date(date)) / 60000);
-
-  // Return the appropriate time format depending on how old the update is.
   if (mins < 1) return "just now";
   if (mins < 60) return `${mins}m ago`;
   const hrs = Math.floor(mins / 60);
@@ -39,15 +32,18 @@ function timeAgo(date) {
 }
 
 export default function StationResults() {
-  const [activeFilters, setActiveFilters] = useState([]); //["carwash", "atm"].
-  const [selectedView, setSelectedView] = useState("map"); //Controls whether the map or list view is displayed.
+  const [stations, setStations] = useState([]);
 
+  const [activeFilters, setActiveFilters] = useState([]); //["carwash", "coffee"].
+
+  const [selectedSort, setSelectedSort] = useState("cheapest");
   const [sortOpen, setSortOpen] = useState(false);
+
+  const [selectedView, setSelectedView] = useState("map"); //Controls whether the map or list view is displayed.
   const [searchQuery, setSearchQuery] = useState("");
+
   const [searchError, setSearchError] = useState("");
   const [fetchError, setFetchError] = useState("");
-  const [stations, setStations] = useState([]);
-  const [selectedSort, setSelectedSort] = useState("cheapest");
 
   const {
     searchCenter,
@@ -64,13 +60,10 @@ export default function StationResults() {
 
   // Checks whether the screen width matches the desktop breakpoint.
   const isDesktop = useMediaQuery("(min-width: 1200px)");
-
-  // On desktop, display both the map and station list.
-  // On smaller screens, display only the view selected by the user.
   const showMap = isDesktop || selectedView === "map";
   const showList = isDesktop || selectedView === "list";
 
-  // Filter label, change sort by on mobile to a string that shows the filters selected
+  // Creates an object that translates filter values into user-friendly labels.
   const FILTER_LABELS = {
     carwash: "car wash",
     ev: "EV charging",
@@ -79,7 +72,6 @@ export default function StationResults() {
   };
 
   // Creates a readable description of the active filters.
-  // Intl.ListFormat formats multiple items naturally, using "and" where appropriate.
   const filterNames = activeFilters.map((f) => FILTER_LABELS[f] ?? f);
   const filterText = filterNames.length
     ? ` with ${new Intl.ListFormat("en-NZ", {
@@ -92,6 +84,11 @@ export default function StationResults() {
     stations.length === 1 ? "station" : "stations"
   }${filterText} within ${selectedDistance} km`;
 
+  // Finds the most recent price update across all returned stations.
+  const latestUpdate = stations.length
+    ? new Date(Math.max(...stations.map((s) => new Date(s.pricesUpdatedAt))))
+    : null;
+
   // Adds a filter if it is not already selected.
   // If the filter is already active, removes it from the array.
   function toggleFilter(filter) {
@@ -101,6 +98,7 @@ export default function StationResults() {
         : [...prev, filter];
     });
   }
+
   function isInNewZealand(place) {
     return (
       place.latitude >= -47.5 &&
@@ -110,6 +108,7 @@ export default function StationResults() {
     );
   }
 
+  //Uses the browser's GPS to get the user's current coordinates
   function handleGetLocation() {
     if (!navigator.geolocation) {
       setSearchError("Your browser doesn't support location access.");
@@ -155,15 +154,13 @@ export default function StationResults() {
     );
   }
 
-  // Handles the location search form submission.
+  //Converts a location typed by the user (such as a suburb or town) into geographical coordinates using geocoding.
   async function handleSearch(e) {
     e.preventDefault();
-    // Removes unnecessary spaces before searching.
     const query = searchQuery.trim();
     if (!query) return;
 
     try {
-      // Converts the typed location into geographical coordinates.
       const coords = await geocode(query);
 
       if (!coords) {
@@ -185,18 +182,13 @@ export default function StationResults() {
     setSearchError("");
   }
 
-  // Fetches station results whenever the search location or selected options change.
   useEffect(() => {
-    // Prevents an API request from being made before a location is selected.
     if (!searchCenter) return;
-
-    // Creates a controller to cancel ongoing requests when the search changes.
     const controller = new AbortController();
 
     async function fetchStations() {
       setFetchError("");
       try {
-        // Creates URL query parameters using the current search settings.
         const params = new URLSearchParams({
           latitude: searchCenter.latitude,
           longitude: searchCenter.longitude,
@@ -204,23 +196,17 @@ export default function StationResults() {
           fuel: selectedFuel,
           sort: selectedSort,
         });
-        // Adds selected services to the request only when filters are active.
         if (activeFilters.length)
           params.set("services", activeFilters.join(","));
-
-        // Sends the request to the backend API.
         const result = await fetch(
           `https://z-journey-hub-backend.onrender.com/api/results?${params}`, //`https://z-journey-hub-backend.onrender.com/api/results?${params}`//`http://localhost:5000/api/results?${params}`
           {
             signal: controller.signal,
           },
         );
-        // Checks whether the HTTP response was successful.
         if (!result.ok) throw new Error(result.statusText);
 
         const data = await result.json();
-
-        // Updates the station state with the API results.
         setStations(data.stations ?? []);
       } catch (err) {
         if (err.name === "AbortError") return;
@@ -232,8 +218,6 @@ export default function StationResults() {
 
     fetchStations();
 
-    // Cleanup function: cancels the previous request when dependencies change
-    // or when the component is removed from the page.
     return () => controller.abort();
   }, [
     searchCenter,
@@ -242,11 +226,6 @@ export default function StationResults() {
     selectedSort,
     activeFilters,
   ]);
-
-  // Finds the most recent price update across all returned stations.
-  const latestUpdate = stations.length
-    ? new Date(Math.max(...stations.map((s) => new Date(s.pricesUpdatedAt))))
-    : null;
 
   return (
     <>
