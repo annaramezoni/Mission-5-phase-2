@@ -1,6 +1,6 @@
 // OWNER: Anna – Screen 03 Station results
 
-const Station = require("../models/Station"); // adjust path to match your project
+const Station = require("../models/Station");
 
 const FUEL_FIELDS = {
   z91: "prices.z91",
@@ -8,7 +8,7 @@ const FUEL_FIELDS = {
   diesel: "prices.diesel",
 };
 
-async function getLocation(req, res) {
+async function getFilteredStations(req, res) {
   try {
     const {
       latitude,
@@ -56,13 +56,11 @@ async function getLocation(req, res) {
       // Exclude stations without a price for the selected fuel type.
       { $match: { price: { $ne: null } } },
       {
-        // Sort by distance or price, depending on the user's selection.
         $sort:
           sort === "nearest"
             ? { distanceMeters: 1 }
             : { price: 1, distanceMeters: 1 },
       },
-      // Limit the response to a maximum of 50 stations.
       { $limit: 50 },
     ]);
 
@@ -73,4 +71,4 @@ async function getLocation(req, res) {
   }
 }
 
-module.exports = { getLocation };
+module.exports = { getFilteredStations };

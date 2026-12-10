@@ -1,8 +1,8 @@
 // OWNER: Anna – Screen 03 Station results
 // Mounted at /api/results in server.js
 const router = require("express").Router();
-const { getLocation } = require("../controllers/resultsController");
+const { getFilteredStations } = require("../controllers/resultsController");
 
-router.get("/", getLocation);
+router.get("/", getFilteredStations);
 
 module.exports = router;
