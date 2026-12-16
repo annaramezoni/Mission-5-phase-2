@@ -36,14 +36,6 @@ export default function NavbarBottom({ stationId }) {
           </>
         )}
       </NavLink>
-      {/* // To go to station-details the user need to click on a station located on
-      the station-results page. It doesn't make sense that a button can directly
-      navigate to station-details  */}
-      {/* // Disabled for now */}
-      <span className={styles.disabled} aria-disabled="true">
-        <img alt="Four-tile services icon" src="/icons/nav-services-grey.png" />
-        Services
-      </span>
       <NavLink
         className={({ isActive }) => (isActive ? styles.active : "")}
         to="/journey-hub/compare">

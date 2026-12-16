@@ -32,7 +32,7 @@ export default function NavbarTop() {
         <nav className={styles.desktopNavbar}>
           <NavLink
             className={({ isActive }) => (isActive ? styles.active : "")}
-            to="/journey-hub"
+            to="/"
             end>
             {({ isActive }) => (
               <>
@@ -62,23 +62,6 @@ export default function NavbarTop() {
                   }
                 />
                 Map
-              </>
-            )}
-          </NavLink>
-          <NavLink
-            className={({ isActive }) => (isActive ? styles.active : "")}
-            to="/journey-hub/station-details">
-            {({ isActive }) => (
-              <>
-                <img
-                  alt="Four-tile services icon"
-                  src={
-                    isActive
-                      ? "/icons/nav-services-blue.png"
-                      : "/icons/nav-services-grey.png"
-                  }
-                />
-                Services
               </>
             )}
           </NavLink>
