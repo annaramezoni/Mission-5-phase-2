@@ -148,7 +148,7 @@ Everyone can add stations and change prices. There are two ways.
      "city": "Christchurch",
      "location": { "type": "Point", "coordinates": [172.6, -43.53] },
      "hours": { "open24_7": false, "closesAt": "22:00" },
-     "prices": { "z91": 2.65, "zxPremium": 2.85, "diesel": null },
+     "prices": { "a91": 2.65, "axPremium": 2.85, "diesel": null },
      "services": ["ev"]
    }
    ```
@@ -178,7 +178,7 @@ Rules for the values:
 ### CLI – for a quick price change
 
 ```powershell
-npm run cli price 1 z91 2.59
+npm run cli price 1 a91 2.59
 ```
 
 This changes Atlas straight away, but **not** `stations.json`. The next `npm run seed` puts the file's price back. Good for testing and demos.
@@ -189,12 +189,12 @@ This changes Atlas straight away, but **not** `stations.json`. The next `npm run
 
 | Screen | Owner | Endpoint |
 | --- | --- | --- |
-| Journey Hub | Cajun | `GET /api/hub/nearby?fuel=z91&km=10` |
-| Station results | Anna | `GET /api/results?fuel=z91&km=10&services=carwash` |
+| Journey Hub | Cajun | `GET /api/hub/nearby?fuel=a91&km=10` |
+| Station results | Anna | `GET /api/results?fuel=a91&km=10&services=carwash` |
 | Station details | Shubhada | `GET /api/stations/:id` |
-| Compare prices | Sarita | `GET /api/compare/options?fuel=z91` and `GET /api/compare?ids=a,b&fuel=z91` |
+| Compare prices | Sarita | `GET /api/compare/options?fuel=a91` and `GET /api/compare?ids=a,b&fuel=a91` |
 
-- `fuel`: `z91` | `zxPremium` | `diesel`
+- `fuel`: `a91` | `axPremium` | `diesel`
 - `km`: `5` | `10` | `25` | `50`
 - `services`: comma list of `carwash`, `ev`, `lpg`, `coffee`
 - Price `null` means "Not listed"
@@ -209,8 +209,8 @@ npm run cli help                  # list all commands
 npm run cli list diesel           # all stations, cheapest diesel first
 npm run cli show 1                # full details for Z Station 1
 npm run cli find carwash          # stations with a car wash
-npm run cli near 10 zxPremium     # within 10 km of Christchurch centre
-npm run cli price 1 z91 2.69      # change a price (use null for Not listed)
+npm run cli near 10 axPremium     # within 10 km of Christchurch centre
+npm run cli price 1 a91 2.69      # change a price (use null for Not listed)
 ```
 
 Handy for testing: change a price with the CLI, refresh the app, and the new price shows up.

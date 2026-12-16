@@ -19,8 +19,8 @@ const stationSchema = new mongoose.Schema(
 
     // null = "Not listed" in the design
     prices: {
-      z91: { type: Number, default: null },
-      zxPremium: { type: Number, default: null },
+      a91: { type: Number, default: null },
+      axPremium: { type: Number, default: null },
       diesel: { type: Number, default: null },
     },
     pricesUpdatedAt: { type: Date, default: Date.now },

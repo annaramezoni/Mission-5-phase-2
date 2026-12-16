@@ -3,7 +3,7 @@
 const mongoose = require("mongoose");
 const Station = require("../models/Station");
 
-const FUELS = ["z91", "zxPremium", "diesel"];
+const FUELS = ["a91", "axPremium", "diesel"];
 const CHCH_CENTER = [172.6362, -43.5321]; // [longitude, latitude]
 const RADII_KM = [5, 10, 25, 50]; // the distance chips in Figma
 const DEFAULT_RADIUS_KM = 10; // the chip selected on the Journey Hub design
@@ -39,14 +39,14 @@ function getUserLocation(query) {
 
 const LOCATION_ERROR = "lat and lng must be valid coordinates (lat -90 to 90, lng -180 to 180)";
 
-// GET /api/compare/options?fuel=z91&radius=10
+// GET /api/compare/options?fuel=a91&radius=10
 // The station cards: name, distance and price, nearest first.
 const getCompareOptions = async (req, res) => {
   // 1. Check the fuel
-  const fuel = req.query.fuel || "z91";
+  const fuel = req.query.fuel || "a91";
 
   if (!FUELS.includes(fuel)) {
-    return res.status(400).json({ message: "fuel must be z91, zxPremium or diesel" });
+    return res.status(400).json({ message: "fuel must be a91, axPremium or diesel" });
   }
 
   // 2. Check the distance. Only the four Figma chips are allowed.
@@ -90,14 +90,14 @@ const getCompareOptions = async (req, res) => {
   }
 };
 
-// GET /api/compare?ids=a,b&fuel=z91
+// GET /api/compare?ids=a,b&fuel=a91
 // The side by side table for the ticked stations.
 const compareStations = async (req, res) => {
   // 1. Check the fuel
-  const fuel = req.query.fuel || "z91";
+  const fuel = req.query.fuel || "a91";
 
   if (!FUELS.includes(fuel)) {
-    return res.status(400).json({ message: "fuel must be z91, zxPremium or diesel" });
+    return res.status(400).json({ message: "fuel must be a91, axPremium or diesel" });
   }
 
   // 2. Check the ids: "a,b" becomes ["a", "b"]

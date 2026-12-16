@@ -3,8 +3,8 @@
 const Station = require("../models/Station");
 
 const FUEL_FIELDS = {
-  z91: "prices.z91",
-  zxPremium: "prices.zxPremium",
+  a91: "prices.a91",
+  axPremium: "prices.axPremium",
   diesel: "prices.diesel",
 };
 
@@ -14,7 +14,7 @@ async function getFilteredStations(req, res) {
       latitude,
       longitude,
       distance = "10",
-      fuel = "z91",
+      fuel = "a91",
       services = "",
       sort = "cheapest",
     } = req.query;
@@ -31,7 +31,7 @@ async function getFilteredStations(req, res) {
       return res.status(400).json({ error: "invalid number" });
     }
 
-    const fuelField = FUEL_FIELDS[fuel] ?? FUEL_FIELDS.z91;
+    const fuelField = FUEL_FIELDS[fuel] ?? FUEL_FIELDS.a91;
     const serviceList = services ? services.split(",") : [];
 
     const stations = await Station.aggregate([

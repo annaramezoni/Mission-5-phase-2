@@ -5,14 +5,14 @@ require("dotenv").config();
 const mongoose = require("mongoose");
 const Station = require("./models/Station");
 
-const FUELS = ["z91", "zxPremium", "diesel"];
+const FUELS = ["a91", "axPremium", "diesel"];
 const SERVICES = ["carwash", "ev", "lpg", "coffee"];
 const CHCH_CENTRE = [172.6362, -43.5321]; // [lng, lat]
 
 const HELP = `
 Z Journey Hub CLI
 
-  npm run cli list [fuel]                  All stations, cheapest first (default z91)
+  npm run cli list [fuel]                  All stations, cheapest first (default a91)
   npm run cli show <station>               Full details for one station
   npm run cli find <service>               Stations with a service (${SERVICES.join(", ")})
   npm run cli near <km> [fuel]             Stations within km of Christchurch centre
@@ -25,8 +25,8 @@ Z Journey Hub CLI
 Examples
   npm run cli list diesel
   npm run cli show 4
-  npm run cli price 1 z91 2.69
-  npm run cli near 10 zxPremium
+  npm run cli price 1 a91 2.69
+  npm run cli near 10 axPremium
 `;
 
 const money = (n) => (n == null ? "Not listed" : `$${n.toFixed(2)}`);
@@ -49,7 +49,7 @@ const checkFuel = (fuel) => {
 };
 
 const commands = {
-  async list(fuel = "z91") {
+  async list(fuel = "a91") {
     checkFuel(fuel);
     const stations = await Station.find().lean();
     stations.sort((a, b) => (a.prices[fuel] ?? Infinity) - (b.prices[fuel] ?? Infinity));
@@ -70,8 +70,8 @@ const commands = {
     console.log(`${s.address}, ${s.city} · ${hours(s.hours)}`);
     console.log(`Location: [${s.location.coordinates.join(", ")}]`);
     console.table({
-      Z91: money(s.prices.z91),
-      "ZX Premium": money(s.prices.zxPremium),
+      A91: money(s.prices.a91),
+      "AX Premium": money(s.prices.axPremium),
       Diesel: money(s.prices.diesel),
     });
     console.log(`Services: ${s.services.join(", ") || "none"}`);
@@ -84,10 +84,10 @@ const commands = {
     }
     const stations = await Station.find({ services: service }).lean();
     console.log(`\n${stations.length} station(s) with ${service}\n`);
-    console.table(stations.map((s) => ({ Name: s.name, Z91: money(s.prices.z91), Open: hours(s.hours) })));
+    console.table(stations.map((s) => ({ Name: s.name, A91: money(s.prices.a91), Open: hours(s.hours) })));
   },
 
-  async near(km = "10", fuel = "z91") {
+  async near(km = "10", fuel = "a91") {
     const distance = Number(km);
     if (!Number.isFinite(distance) || distance <= 0) throw new Error("km must be a positive number");
     const f = checkFuel(fuel);
