@@ -8,6 +8,7 @@ import { useMediaQuery } from "../../utils/useMediaQuery";
 import { useState, useEffect } from "react";
 import { Link, useOutletContext } from "react-router";
 import { geocode } from "../../utils/geocode";
+import { API_URL } from "../../utils/api";
 
 // Converts a time from 24-hour format into 12-hour format for display.
 function formatClosingTime(time) {
@@ -181,7 +182,7 @@ export default function StationResults() {
 
         // Sends the request to the backend API.
         const result = await fetch(
-          `https://z-journey-hub-backend.onrender.com/api/results?${params}`, //`https://z-journey-hub-backend.onrender.com/api/results?${params}`//`http://localhost:5000/api/results?${params}`
+          `${API_URL}/api/results?${params}`,
           {
             signal: controller.signal,
           },
@@ -420,10 +421,6 @@ export default function StationResults() {
               />
             </div>
           </div>
-          <Buttons variant="directions" className={styles.directionsButton}>
-            <img src="/icons/directions.png" alt="directions" />
-            Directions
-          </Buttons>
         </div>
 
         {/* ======== SHOW MAP / LIST ======== */}

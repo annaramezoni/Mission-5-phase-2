@@ -69,6 +69,7 @@ export default function StationMap({
   distance,
   showSummary = true,
   showCheapestBadge = true,
+  showDirections = false,
   mapHeight = "240px",
   allowMarkerNavigation = true,
 }) {
@@ -178,10 +179,12 @@ export default function StationMap({
           onClick={onLocate}>
           <img src="/icons/locate-me.png" alt="" />
         </button>
-        <Buttons variant="directions" className={styles.directionsButton}>
-          <img src="/icons/directions.png" alt="directions" />
-          Directions
-        </Buttons>
+        {showDirections && (
+          <Buttons variant="directions" className={styles.directionsButton}>
+            <img src="/icons/directions.png" alt="directions" />
+            Directions
+          </Buttons>
+        )}
       </div>
     </section>
   );

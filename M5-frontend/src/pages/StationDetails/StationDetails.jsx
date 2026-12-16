@@ -12,13 +12,11 @@ import NavbarTop from "../../sharedComponents/NavbarTop";
 import NavbarBottom from "../../sharedComponents/NavbarBottom";
 import Footer from "../../sharedComponents/Footer";
 import StationMap from "../../sharedComponents/StationMap";
+import { API_URL } from "../../utils/api";
 
 import { useNavigate, useParams, useLocation } from "react-router";
 import { useEffect, useState } from "react";
 
-const RENDER_API_URL = "https://z-journey-hub-backend.onrender.com";
-
-const API_URL = import.meta.env.DEV ? "" : RENDER_API_URL;
 
 const services = [
   {
@@ -60,6 +58,7 @@ export default function StationDetails() {
   const distanceKm = location.state?.distanceKm;
 
   const [station, setStation] = useState(null);
+  const [stationError, setStationError] = useState("");
 
   const fuelPrices = station
     ? [
@@ -111,7 +110,16 @@ export default function StationDetails() {
     : [];
 
   useEffect(() => {
-    fetch(`${API_URL}/api/stations/${id}`)
+    const controller = new AbortController();
+    setStationError("");
+    setStation(null);
+
+    if (!id) {
+      setStationError("Station ID is missing.");
+      return;
+    }
+
+    fetch(`${API_URL}/api/stations/${id}`, { signal: controller.signal })
       .then((response) => {
         if (!response.ok) {
           throw new Error(`Station request failed: ${response.status}`);
@@ -123,9 +131,17 @@ export default function StationDetails() {
         setStation(data);
       })
       .catch((error) => {
+        if (error.name === "AbortError") return;
         console.error(error);
+        setStationError("We couldn't load this station. Please try again.");
       });
+
+    return () => controller.abort();
   }, [id]);
+
+  if (stationError) {
+    return <div>{stationError}</div>;
+  }
 
   if (!station) {
     return <div>Loading...</div>;
@@ -319,6 +335,7 @@ export default function StationDetails() {
               latitude: station.location.coordinates[1],
               longitude: station.location.coordinates[0],
             }}
+            showDirections
             userLocation={null}
             distance={5}
             showSummary={false}
