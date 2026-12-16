@@ -1,6 +1,7 @@
 import { NavLink } from "react-router";
 import styles from "./NavbarBottom.module.css";
-export default function NavbarBottom({ stationId }) {
+
+export default function NavbarBottom() {
   return (
     <nav className={styles.navBottom}>
       <NavLink

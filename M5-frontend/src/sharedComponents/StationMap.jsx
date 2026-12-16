@@ -66,6 +66,7 @@ export default function StationMap({
   userLocation,
   searchCenter,
   onLocate,
+  onStationSelect,
   distance,
   showSummary = true,
   showCheapestBadge = true,
@@ -142,12 +143,10 @@ export default function StationMap({
               eventHandlers={
                 allowMarkerNavigation
                   ? {
-                      click: () =>
-                        navigate(`/journey-hub/station-details/${marker.id}`, {
-                          state: {
-                            distanceKm: marker.distanceKm,
-                          },
-                        }),
+                      click: () => {
+                        onStationSelect?.(marker.distanceKm);
+                        navigate(`/journey-hub/station-details/${marker.id}`);
+                      },
                     }
                   : undefined
               }

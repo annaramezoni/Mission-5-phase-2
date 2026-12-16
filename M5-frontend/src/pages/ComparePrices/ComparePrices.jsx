@@ -6,8 +6,10 @@ import Buttons from "../../sharedComponents/Buttons";
 import NavbarTop from "../../sharedComponents/NavbarTop";
 import NavbarBottom from "../../sharedComponents/NavbarBottom";
 import { DEFAULT_CENTER } from "../../utils/constants";
-import { geocode } from "../../utils/geocode";
+import { submitLocationSearch } from "../../utils/geocode";
 import { API_URL } from "../../utils/api";
+import { formatClosingTime } from "../../utils/formatters";
+import { requestNzLocation } from "../../utils/location";
 
 // Backend address.
 // - VITE_API_URL set (e.g. in Vercel): use it
@@ -84,20 +86,11 @@ function formatPrice(price) {
   return "$" + price.toFixed(2);
 }
 
-// "22:00" -> "10pm", "09:00" -> "9am"
-function formatTime(time) {
-  const hour = Number(time.split(":")[0]);
-  if (hour === 0) return "12am";
-  if (hour === 12) return "12pm";
-  if (hour > 12) return hour - 12 + "pm";
-  return hour + "am";
-}
-
 function formatOpenHours(hours) {
   if (hours.open24_7) {
     return "24/7";
   }
-  return "Until " + formatTime(hours.closesAt);
+  return "Until " + formatClosingTime(hours.closesAt, { showMinutes: false });
 }
 
 // Builds the line under the table, e.g.
@@ -145,24 +138,26 @@ export default function ComparePrices() {
   // Backup for when App.jsx does not share them.
   const [ownCenter, setOwnCenter] = useState(DEFAULT_CENTER);
   const [ownLocation, setOwnLocation] = useState(null);
+  const [ownPlaceName, setOwnPlaceName] = useState("");
 
   let searchCenter = ownCenter;
   let setSearchCenter = setOwnCenter;
   let userLocation = ownLocation;
   let setUserLocation = setOwnLocation;
+  let placeName = ownPlaceName;
+  let setPlaceName = setOwnPlaceName;
 
   if (shared) {
     searchCenter = shared.searchCenter;
     setSearchCenter = shared.setSearchCenter;
     userLocation = shared.userLocation;
     setUserLocation = shared.setUserLocation;
+    placeName = shared.placeName;
+    setPlaceName = shared.setPlaceName;
   }
 
   // The suburb or town typed in the search box on this page.
   const [searchQuery, setSearchQuery] = useState("");
-  // The place the last search found, e.g. { name: "Riccarton", latitude, longitude }.
-  // Kept so the note at the top can say "near Riccarton".
-  const [searchedPlace, setSearchedPlace] = useState(null);
 
   // Which place the stations are near, for the note at the top:
   // near the user, near Christchurch (nothing chosen yet, or no location
@@ -171,8 +166,8 @@ export default function ComparePrices() {
   let centerNote = "Showing stations near the place you searched.";
   if (isSamePlace(searchCenter, userLocation)) {
     centerNote = "Showing stations near you.";
-  } else if (isSamePlace(searchCenter, searchedPlace)) {
-    centerNote = `Showing stations near ${searchedPlace.name}.`;
+  } else if (placeName && !isSamePlace(searchCenter, DEFAULT_CENTER)) {
+    centerNote = `Showing stations near ${placeName}.`;
   } else if (isSamePlace(searchCenter, DEFAULT_CENTER)) {
     centerNote = "Showing stations near Christchurch centre.";
   }
@@ -183,85 +178,28 @@ export default function ComparePrices() {
   // Ask the browser where the user is.
   // The browser shows its own "allow location?" popup first.
   function askForLocation() {
-    if (!navigator.geolocation) {
-      setLocationMessage("Your browser cannot share a location.");
-      return;
-    }
-
     setLocationMessage("");
-    navigator.geolocation.getCurrentPosition(
-      // Allowed: save the position as both the user's location and the
-      // search centre, the same as Journey Hub does.
-      // The useEffects below then fetch again.
-      (position) => {
-        const here = {
-          latitude: position.coords.latitude,
-          longitude: position.coords.longitude,
-        };
 
-        // Outside New Zealand (e.g. Melbourne): no A stations there,
-        // so search around Christchurch centre instead.
-        if (!isInNewZealand(here)) {
-          setSearchCenter(DEFAULT_CENTER);
-          setLocationMessage(
-            "Your location looks like it is outside New Zealand, so we are showing stations near Christchurch centre.",
-          );
-          return;
-        }
-
+    requestNzLocation({
+      onSuccess: (here, warning) => {
         setUserLocation(here);
         setSearchCenter(here);
-
-        // A rough guess (e.g. 20000 m): use it, but warn the user.
-        if (position.coords.accuracy > ROUGH_ACCURACY_M) {
-          setLocationMessage(
-            "Your location may not be exact. If these stations look wrong, search a suburb or town instead.",
-          );
-        }
+        setLocationMessage(warning);
       },
-      // Blocked or failed: search around Christchurch centre instead.
-      () => {
-        setSearchCenter(DEFAULT_CENTER);
-        setLocationMessage(
-          "We could not get your location, so we are showing stations near Christchurch centre.",
-        );
-      },
-      // maximumAge 0: always ask for a fresh position, never an old saved one.
-      { timeout: 10000, maximumAge: 0 },
-    );
+      onError: setLocationMessage,
+    });
   }
 
   // Search by suburb or town, for users who prefer not to share a location.
   // Example: "Riccarton" -> geocode() asks OpenStreetMap ->
   // { latitude: -43.53, longitude: 172.59 } -> new search centre.
   // The useEffects below then fetch the stations near it.
-  async function searchPlace(event) {
-    // Stop the form reloading the page.
-    event.preventDefault();
-
-    const query = searchQuery.trim();
-    if (query === "") {
-      setLocationMessage("Type a suburb or town first.");
-      return;
-    }
-
-    setLocationMessage("");
-    try {
-      const place = await geocode(query);
-
-      if (!place) {
-        setLocationMessage(
-          `We couldn't find "${query}". Check the spelling and try again.`,
-        );
-        return;
-      }
-
-      setSearchedPlace({ name: query, ...place });
-      setSearchCenter(place);
-    } catch (error) {
-      setLocationMessage("Search failed. Please try again.");
-      console.error(error);
-    }
+  function searchPlace(event) {
+    return submitLocationSearch(event, searchQuery, {
+      setSearchCenter,
+      setSearchMessage: setLocationMessage,
+      onSearchSuccess: (query) => setPlaceName(query),
+    });
   }
 
   const [fuelKey, setFuelKey] = useState("a91");

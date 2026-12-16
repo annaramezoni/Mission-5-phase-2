@@ -13,10 +13,10 @@ import NavbarBottom from "../../sharedComponents/NavbarBottom";
 import Footer from "../../sharedComponents/Footer";
 import StationMap from "../../sharedComponents/StationMap";
 import { API_URL } from "../../utils/api";
+import { formatTimeAgo } from "../../utils/formatters";
 
-import { useNavigate, useParams, useLocation } from "react-router";
+import { useNavigate, useParams, useOutletContext } from "react-router";
 import { useEffect, useState } from "react";
-
 
 const services = [
   {
@@ -37,25 +37,10 @@ const services = [
   },
 ];
 
-const getTimeAgo = (dateString) => {
-  const updated = new Date(dateString);
-  const now = new Date();
-
-  const diffHours = Math.floor((now - updated) / (1000 * 60 * 60));
-
-  if (diffHours < 1) {
-    return "less than 1h ago";
-  }
-
-  return `${diffHours}h ago`;
-};
-
 export default function StationDetails() {
   const navigate = useNavigate();
   const { id } = useParams();
-
-  const location = useLocation();
-  const distanceKm = location.state?.distanceKm;
+  const { selectedStationDistance: distanceKm } = useOutletContext();
 
   const [station, setStation] = useState(null);
   const [stationError, setStationError] = useState("");
@@ -163,8 +148,7 @@ export default function StationDetails() {
           <button
             type="button"
             className={styles.breadcrumbLink}
-            onClick={() => navigate("/journey-hub/stations")}
-          >
+            onClick={() => navigate("/journey-hub/stations")}>
             Journey Hub
           </button>
 
@@ -172,8 +156,7 @@ export default function StationDetails() {
 
           <span
             className={styles.breadcrumbCurrent}
-            onClick={() => navigate("/journey-hub/stations")}
-          >
+            onClick={() => navigate("/journey-hub/stations")}>
             {station.name}
           </span>
         </div>
@@ -187,8 +170,7 @@ export default function StationDetails() {
           <button
             type="button"
             className={styles.backToResults}
-            onClick={() => navigate("/journey-hub/stations")}
-          >
+            onClick={() => navigate("/journey-hub/stations")}>
             <span className={styles.backArrow}>‹</span>
 
             <span className={styles.backText}>Back to results</span>
@@ -222,8 +204,7 @@ export default function StationDetails() {
             <Buttons
               variant="secondary"
               className={styles.actionButton}
-              onClick={() => navigate("/journey-hub/compare")}
-            >
+              onClick={() => navigate("/journey-hub/compare")}>
               <span className={styles.buttonContent}>
                 <img
                   src={compareIcon}
@@ -244,8 +225,7 @@ export default function StationDetails() {
                   )}`,
                   "_blank",
                 )
-              }
-            >
+              }>
               <span className={styles.buttonContent}>
                 <img
                   src={directionsIcon}
@@ -277,7 +257,7 @@ export default function StationDetails() {
 
           <div className={styles.priceFooter}>
             <span className={styles.updatedText}>
-              Updated {getTimeAgo(station.pricesUpdatedAt)}
+              Updated {formatTimeAgo(station.pricesUpdatedAt)}
             </span>
 
             <button className={styles.reportButton}>
@@ -302,8 +282,7 @@ export default function StationDetails() {
                 key={service.label}
                 type="button"
                 className={styles.serviceChip}
-                onClick={() => navigate("/journey-hub/stations")}
-              >
+                onClick={() => navigate("/journey-hub/stations")}>
                 <div className={styles.serviceIconWrapper}>
                   <img
                     src={service.icon}
@@ -346,7 +325,7 @@ export default function StationDetails() {
         </div>
       </div>
       <Footer />
-      <NavbarBottom stationId={id} />
+      <NavbarBottom />
     </>
   );
 }

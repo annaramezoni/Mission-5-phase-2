@@ -7,36 +7,10 @@ import StationMap from "../../sharedComponents/StationMap";
 import { useMediaQuery } from "../../utils/useMediaQuery";
 import { useState, useEffect } from "react";
 import { Link, useOutletContext } from "react-router";
-import { geocode } from "../../utils/geocode";
+import { submitLocationSearch } from "../../utils/geocode";
 import { API_URL } from "../../utils/api";
-
-// Converts a time from 24-hour format into 12-hour format for display.
-function formatClosingTime(time) {
-  if (!time) return "";
-  const [h, m] = time.split(":").map(Number);
-
-  // Convert the hour into 12-hour format.
-  // The || 12 handles midnight and noon correctly.
-  const suffix = h >= 12 ? "pm" : "am";
-  const hour12 = h % 12 || 12;
-  // Include minutes only when they are not zero.
-  return m
-    ? `${hour12}:${String(m).padStart(2, "0")}${suffix}`
-    : `${hour12}${suffix}`;
-}
-
-// Converts a timestamp into a relative time description
-function timeAgo(date) {
-  // Calculate how many minutes have passed since the given date.
-  const mins = Math.floor((Date.now() - new Date(date)) / 60000);
-
-  // Return the appropriate time format depending on how old the update is.
-  if (mins < 1) return "just now";
-  if (mins < 60) return `${mins}m ago`;
-  const hrs = Math.floor(mins / 60);
-  if (hrs < 24) return `${hrs}h ago`;
-  return `${Math.floor(hrs / 24)}d ago`;
-}
+import { formatClosingTime, formatTimeAgo } from "../../utils/formatters";
+import { requestNzLocation } from "../../utils/location";
 
 export default function StationResults() {
   const [activeFilters, setActiveFilters] = useState([]); //["carwash", "atm"].
@@ -56,9 +30,9 @@ export default function StationResults() {
     setUserLocation,
     selectedDistance,
     setSelectedDistance,
+    setSelectedStationDistance,
     selectedFuel,
     setSelectedFuel,
-    placeName,
     setPlaceName,
   } = useOutletContext();
 
@@ -104,52 +78,23 @@ export default function StationResults() {
 
   //// Checks whether the browser supports geolocation before requesting the user's location.
   function handleGetLocation() {
-    if (!navigator.geolocation) {
-      setSearchError("Your browser doesn't support location access.");
-      return;
-    }
-
-    // Requests permission to access the device's current coordinates.
-    navigator.geolocation.getCurrentPosition(
-      (position) => {
-        const { latitude, longitude } = position.coords;
-        // Updates the user's location and the centre used for station searches.
-        setUserLocation({ latitude, longitude });
-        setSearchCenter({ latitude, longitude });
+    requestNzLocation({
+      onSuccess: (here, warning) => {
+        setUserLocation(here);
+        setSearchCenter(here);
         setPlaceName("Your location");
-        setSearchError("");
+        setSearchError(warning);
       },
-      () => {
-        setSearchError(
-          "We couldn't access your location. Try entering it above.",
-        );
-      },
-      { timeout: 10000 },
-    );
+      onError: setSearchError,
+    });
   }
   // Handles the location search form submission.
-  async function handleSearch(e) {
-    e.preventDefault();
-    // Removes unnecessary spaces before searching.
-    const query = searchQuery.trim();
-    if (!query) return;
-
-    try {
-      // Converts the typed location into geographical coordinates.
-      const coords = await geocode(query);
-
-      if (!coords) {
-        setSearchError(`Location not found. Please try another search.`);
-        return;
-      }
-
-      setSearchError("");
-      setSearchCenter(coords);
-      setPlaceName(query);
-    } catch (err) {
-      console.error("Error searching for location:", err);
-      setSearchError("Something went wrong. Please try again.");
-    }
+  function handleSearch(event) {
+    return submitLocationSearch(event, searchQuery, {
+      setSearchCenter,
+      setSearchMessage: setSearchError,
+      onSearchSuccess: (query) => setPlaceName(query),
+    });
   }
 
   function handleClearSearch() {
@@ -181,12 +126,9 @@ export default function StationResults() {
           params.set("services", activeFilters.join(","));
 
         // Sends the request to the backend API.
-        const result = await fetch(
-          `${API_URL}/api/results?${params}`,
-          {
-            signal: controller.signal,
-          },
-        );
+        const result = await fetch(`${API_URL}/api/results?${params}`, {
+          signal: controller.signal,
+        });
         // Checks whether the HTTP response was successful.
         if (!result.ok) throw new Error(result.statusText);
 
@@ -434,7 +376,9 @@ export default function StationResults() {
                   <li key={station._id}>
                     <Link
                       to={`/journey-hub/station-details/${station._id}`}
-                      state={{ distanceKm: station.distanceKm }}
+                      onClick={() =>
+                        setSelectedStationDistance(station.distanceKm)
+                      }
                       className={styles.stationLink}>
                       <div>
                         <h2>{station.name}</h2>
@@ -458,7 +402,8 @@ export default function StationResults() {
               </ul>
               {latestUpdate && (
                 <p className={styles.priceUpdated}>
-                  Prices updated {timeAgo(latestUpdate)}
+                  Prices updated{" "}
+                  {formatTimeAgo(latestUpdate, { showMinutes: true })}
                 </p>
               )}
               {!isDesktop && (
@@ -485,6 +430,7 @@ export default function StationResults() {
                 searchCenter={searchCenter}
                 onLocate={handleGetLocation}
                 distance={selectedDistance}
+                onStationSelect={setSelectedStationDistance}
               />
               {/* On desktop I already have the text above the list, so I don't need it anymore */}
               <p className={styles.mapSummary}>{stationCountText}</p>
