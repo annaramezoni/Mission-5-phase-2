@@ -8,9 +8,9 @@ secondary           -> Clear Filters Button
 outline             -> Use My Location Instead Button
 directions          -> Directions Button
 location            -> Use My Location Button
-arrow               -> Find Your Closest Z Button
+arrow               -> Find Your Closest A Button
 
-fuelChip            -> ZX Premium / Diesel
+fuelChip            -> AX Premium / Diesel
 distanceChip        -> 5km / 10km / 25km / 50km
 filterChip          -> Filters (1)
 activeFilterChip    -> Car Wash Filter
@@ -33,8 +33,7 @@ function Buttons({
       onClick={onClick}
       disabled={disabled}
       aria-pressed={active}
-      className={`${styles.button} ${styles[variant] || ""} ${activeClass} ${className}`}
-    >
+      className={`${styles.button} ${styles[variant] || ""} ${activeClass} ${className}`}>
       {children}
     </button>
   );

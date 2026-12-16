@@ -1,210 +1,218 @@
 /* Page-wide variables */
 
 .pageWide {
-    /* Colours repeated throughout the file */
-    --button-bg: #EAE9F1;
+  /* Colours repeated throughout the file */
+  --button-bg: #eae9f1;
 
-    /* Shared sizing - the clamp() values from step 1, now in one place */
-    --section-padding: clamp(20px, 5vw, 64px);
-    --section-heading-size: clamp(24px, 2.5vw, 32px);
+  /* Shared sizing - the clamp() values from step 1, now in one place */
+  --section-padding: clamp(20px, 5vw, 64px);
+  --section-heading-size: clamp(24px, 2.5vw, 32px);
 
-    /* Values that jump at the desktop breakpoint */
-    --action-button-height: 80px;
-    --services-button-height: 51px;
-    --hero-subheader-width: 40%;
-    --search-max-width: 100%;
-    
-    /* Grid variables */
-    --action-columns: 1;
-    --services-columns: 2;
+  /* Values that jump at the desktop breakpoint */
+  --action-button-height: 80px;
+  --services-button-height: 51px;
+  --hero-subheader-width: 40%;
+  --search-max-width: 100%;
+
+  /* Grid variables */
+  --action-columns: 1;
+  --services-columns: 2;
 }
 
 @media (min-width: 1200px) {
-    .pageWide {
-        --action-button-height: 100px;
-        --services-button-height: 64px;
-        --hero-subheader-width: 70%;
-        --search-max-width: 480px;
-        --action-columns: 2;
-        --services-columns: 4;
-    }
+  .pageWide {
+    --action-button-height: 100px;
+    --services-button-height: 64px;
+    --hero-subheader-width: 70%;
+    --search-max-width: 480px;
+    --action-columns: 2;
+    --services-columns: 4;
+  }
 
-    .heroBanner {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        align-items: center;
-        gap: 2rem;
-        height: auto;
-        min-height: 400px;
-        background-image: linear-gradient(135deg, #1E196A, #4a3fb5);
-    }
+  .heroBanner {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 2rem;
+    height: auto;
+    min-height: 400px;
+    background-image: linear-gradient(135deg, #1e196a, #4a3fb5);
+  }
 
-    .heroImage {
-        display: block;
-        width: 100%;
-        height: 100%;
-        max-height: 400px;
-        object-fit: cover;
-        border-radius: 24px;
-    }
+  .heroImage {
+    display: block;
+    width: 100%;
+    height: 100%;
+    max-height: 400px;
+    object-fit: cover;
+    border-radius: 24px;
+  }
 }
 
 /* Hero Section */
 
 .heroBanner {
-    width: 100%;
-    height: clamp(300px, 35vw, 450px);
-    padding: var(--section-padding);
-    background-image: url("../../assets/journeyhubheadermobile.jpg");
-    background-size: cover;
-    letter-spacing: 0.02em;
-    color: white;
+  width: 100%;
+  height: clamp(300px, 35vw, 450px);
+  padding: var(--section-padding);
+  background-image: url("../../assets/journeyhubheadermobile.jpg");
+  background-size: cover;
+  letter-spacing: 0.02em;
+  color: white;
 }
 
 .heroContent {
-    display: flex;
-    flex-direction: column;
+  display: flex;
+  flex-direction: column;
 }
 
 .heroImage {
-    display: none; /* hides the image in mobile view - appears at desktop breakpoint */
+  display: none; /* hides the image in mobile view - appears at desktop breakpoint */
 }
 
 .heroHeader {
-     font-size: clamp(30px, 4vw, 48px);
+  font-size: clamp(30px, 4vw, 48px);
 }
 
 .heroSubHeader {
-    width: var(--hero-subheader-width);
-    margin: 7% 0;
-    font-size: clamp(16px, 1.5vw, 20px);
+  width: var(--hero-subheader-width);
+  margin: 7% 0;
+  font-size: clamp(16px, 1.5vw, 20px);
 }
 
 .locationButton {
-    width: 180px;
-    height: 40px;
-    margin-bottom: 4%;
-    border-radius: 40px;
-    text-decoration: none;
-    border: none;
-    background-color: var(--orange);
-    color: white;
-    font-size: 16px;
-    font-weight: 600;
-    letter-spacing: 0.5px;
+  width: 180px;
+  height: 40px;
+  margin-bottom: 4%;
+  border-radius: 40px;
+  text-decoration: none;
+  border: none;
+  background-color: var(--orange);
+  color: white;
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
 }
 
 .locationSearch {
-    max-width: var(--search-max-width);
-    height: 40px;
-    padding-left: 50px;
-    border-radius: 40px;
-    border: solid 2px var(--text-grey);
-    font-size: 14px;
-    background-image: url("/icons/search.png");
-    background-position: 10px;
-    background-repeat: no-repeat;
+  max-width: var(--search-max-width);
+  height: 40px;
+  padding-left: 50px;
+  border-radius: 40px;
+  border: solid 2px var(--text-grey);
+  font-size: 14px;
+  background-image: url("/icons/search.png");
+  background-position: 10px;
+  background-repeat: no-repeat;
 }
 
-/* Action Section - Contains 'Find a Z station' and 'Compare fuel prices' buttons */
+/* Action Section - Contains 'Find a A station' and 'Compare fuel prices' buttons */
 
 .actionSection {
-    width: 100%;
-    padding: var(--section-padding);
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
+  width: 100%;
+  padding: var(--section-padding);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
 }
 
 .actionHeader {
-    font-size: var(--section-heading-size);
-    margin-bottom: 10px;
+  font-size: var(--section-heading-size);
+  margin-bottom: 10px;
 }
 
 .actionGrid {
-    display: grid;
-    grid-template-columns: repeat(var(--action-columns), 1fr);
-    gap: 16px;
+  display: grid;
+  grid-template-columns: repeat(var(--action-columns), 1fr);
+  gap: 16px;
 }
 
 .actionButton {
-    height: var(--action-button-height);
-    padding: 0 15%;
-    text-decoration: none;
-    border: solid 2px var(--navy);
-    border-radius: 30px;
-    background-color: var(--button-bg);
-    text-align: left;
+  height: var(--action-button-height);
+  padding: 0 15%;
+  text-decoration: none;
+  border: solid 2px var(--navy);
+  border-radius: 30px;
+  background-color: var(--button-bg);
+  text-align: left;
 
-    /* shared icon settings */
-    background-repeat: no-repeat;
-    background-position: 15px center;
+  /* shared icon settings */
+  background-repeat: no-repeat;
+  background-position: 15px center;
 }
 
 .actionButton > h2 {
-    font-size: clamp(16px, 1.5vw, 20px);
-    margin-bottom: 5px;
+  font-size: clamp(16px, 1.5vw, 20px);
+  margin-bottom: 5px;
 }
 
 .actionButton > p {
-    font-size: clamp(14px, 1.25vw, 16px);
-    color: var(--secondary-text-color);
+  font-size: clamp(14px, 1.25vw, 16px);
+  color: var(--secondary-text-color);
 }
 
-.findZStation  { background-image: url("/icons/pin.png"); }
-.comparePrices { background-image: url("/icons/price.png"); }
+.findAStation {
+  background-image: url("/icons/pin.png");
+}
+.comparePrices {
+  background-image: url("/icons/price.png");
+}
 
 /* Services Section - Contains 'Car Wash', 'EV Charging, 'LPG Swap', and 'Coffee' buttons */
 
 .stationServices {
-    width: 100%;
-    padding: 0 var(--section-padding);
-    display: flex;
-    flex-direction: column;
+  width: 100%;
+  padding: 0 var(--section-padding);
+  display: flex;
+  flex-direction: column;
 }
 
 .stationServices p {
-    margin-bottom: 10px;
-    color: #353535;
+  margin-bottom: 10px;
+  color: #353535;
 }
 
 .servicesHeader {
-    font-size: var(--section-heading-size);
-    color: var(--navy);
-    margin-bottom: 20px;
+  font-size: var(--section-heading-size);
+  color: var(--navy);
+  margin-bottom: 20px;
 }
 
 .servicesGrid {
-    display: grid;
-    grid-template-columns: repeat(var(--services-columns), 1fr);
-    gap: 20px 2%;
+  display: grid;
+  grid-template-columns: repeat(var(--services-columns), 1fr);
+  gap: 20px 2%;
 }
 
 .servicesButton {
-    height: var(--services-button-height);
-    padding-left: 10px;
-    text-decoration: none;
-    border: solid 2px var(--navy);
-    border-radius: 24px;
-    background-color: var(--button-bg);
-    text-align: center;
-    font-size: 10px;
-    color: var(--navy);
+  height: var(--services-button-height);
+  padding-left: 10px;
+  text-decoration: none;
+  border: solid 2px var(--navy);
+  border-radius: 24px;
+  background-color: var(--button-bg);
+  text-align: center;
+  font-size: 10px;
+  color: var(--navy);
 
-    /* shared icon settings */
-    background-repeat: no-repeat;
-    background-position: 10px center;
+  /* shared icon settings */
+  background-repeat: no-repeat;
+  background-position: 10px center;
 }
 
 /* Icon classes must stay below .servicesButton so their overrides win */
 
-.carWash { background-image: url("/icons/carwash.png"); }
-.lpgSwap { background-image: url("/icons/lpg.png"); }
+.carWash {
+  background-image: url("/icons/carwash.png");
+}
+.lpgSwap {
+  background-image: url("/icons/lpg.png");
+}
 .evCharging {
-    padding-left: 15px;
-    background-image: url("/icons/ev.png");
+  padding-left: 15px;
+  background-image: url("/icons/ev.png");
 }
 .coffee {
-    background-position: 15px center;
-    background-image: url("/icons/coffee.png");
+  background-position: 15px center;
+  background-image: url("/icons/coffee.png");
 }

@@ -1,7 +1,7 @@
 import styles from "./Footer.module.css";
 
 // The four dropdown headings at the top of the footer.
-const menus = ["Z App", "For businesses", "About Z", "Rewards and promotions"];
+const menus = ["A App", "For businesses", "About A", "Rewards and promotions"];
 
 // Social media icons (orange circles in public/icons).
 const socials = [
@@ -12,7 +12,7 @@ const socials = [
 ];
 
 // Small links near the bottom. They open our own project pages
-// (plain HTML files in M5-frontend/public), not Z's real policies.
+// (plain HTML files in M5-frontend/public), not A's real policies.
 const legalLinks = [
   { label: "Privacy", href: "/privacy.html" },
   { label: "Terms of use", href: "/terms.html" },
@@ -32,7 +32,11 @@ export default function Footer() {
             <details key={menu} className={styles.menu}>
               <summary className={styles.menuTitle}>
                 {menu}
-                <img src="/icons/chevron.png" alt="" className={styles.chevron} />
+                <img
+                  src="/icons/chevron.png"
+                  alt=""
+                  className={styles.chevron}
+                />
               </summary>
             </details>
           ))}
@@ -53,13 +57,21 @@ export default function Footer() {
           </div>
 
           {/* 3. App store badges */}
-          <h2 className={styles.appTitle}>Get the Z App</h2>
+          <h2 className={styles.appTitle}>Get the A App</h2>
           <div className={styles.appBadges}>
             <a href="#">
-              <img src="/icons/Google-Play.png" alt="Get it on Google Play" className={styles.badge} />
+              <img
+                src="/icons/Google-Play.png"
+                alt="Get it on Google Play"
+                className={styles.badge}
+              />
             </a>
             <a href="#">
-              <img src="/icons/App-Store.png" alt="Download on the App Store" className={styles.badge} />
+              <img
+                src="/icons/App-Store.png"
+                alt="Download on the App Store"
+                className={styles.badge}
+              />
             </a>
           </div>
         </div>
@@ -77,13 +89,12 @@ export default function Footer() {
 
         {/* Wrapped in one div so both lines share the "copy" grid area on desktop. */}
         <div className={styles.copyright}>
-          {/* Disclaimer instead of Z's copyright line (agreed in the UX response).
-              We have not got Z's permission yet, so we say plainly what this is. */}
+          {/* Disclaimer for the student project. The A name, logo and images are
+    original/placeholder assets, so we say plainly what this is. */}
           <p>
-            Student concept project made for Mission Ready. Not affiliated
-            with or endorsed by Z Energy Limited. The Z name, logo and images
-            belong to Z Energy and are used for a classroom presentation only.
-            Prices shown are example data.
+            Student concept project made for Mission Ready. This is a fictional
+            brand and is not affiliated with or endorsed by any fuel company.
+            Station locations and prices shown are example data.
           </p>
           {/* Our station locations and addresses come from OpenStreetMap.
               Its licence (ODbL) says we must credit it like this. */}
@@ -93,8 +104,7 @@ export default function Footer() {
               href="https://www.openstreetmap.org/copyright"
               target="_blank"
               rel="noreferrer"
-              className={styles.legalLink}
-            >
+              className={styles.legalLink}>
               OpenStreetMap contributors
             </a>
           </p>

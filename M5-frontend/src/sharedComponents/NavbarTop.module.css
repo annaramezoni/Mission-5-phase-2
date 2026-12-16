@@ -37,7 +37,7 @@
 }
 
 .journeyHubList li,
-.moreFromZList li {
+.moreFromAList li {
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -62,7 +62,7 @@
   cursor: pointer;
 }
 
-.moreFromZList h2 {
+.moreFromAList h2 {
   color: var(--text-grey-color);
   font-size: 1.125rem;
 }
@@ -88,20 +88,13 @@
     gap: 50px;
   }
 
-  .desktopNavbar a,
-  .desktopNavbar .disabled {
+  .desktopNavbar a {
     display: flex;
     justify-content: center;
     align-items: center;
     text-decoration: none;
     color: var(--navbar-inective-color);
     gap: 8px;
-  }
-
-  .desktopNavbar .disabled {
-    cursor: default;
-    user-select: none;
-    pointer-events: none;
   }
 
   .desktopNavbar img {

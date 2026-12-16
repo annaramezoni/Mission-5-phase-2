@@ -9,7 +9,7 @@ function App() {
 
   // Shared search filters
   const [selectedDistance, setSelectedDistance] = useState("10");
-  const [selectedFuel, setSelectedFuel] = useState("z91");
+  const [selectedFuel, setSelectedFuel] = useState("a91");
   const [placeName, setPlaceName] = useState("");
   return (
     <>

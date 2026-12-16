@@ -17,10 +17,10 @@ const API_URL =
   import.meta.env.VITE_API_URL || (import.meta.env.PROD ? RENDER_API_URL : "");
 
 // The three fuel types. "key" matches the price names in the backend
-// Station model (prices.z91, prices.zxPremium, prices.diesel).
+// Station model (prices.a91, prices.axPremium, prices.diesel).
 const fuels = [
-  { key: "z91", label: "Z91" },
-  { key: "zxPremium", label: "ZX Premium" },
+  { key: "a91", label: "A91" },
+  { key: "axPremium", label: "AX Premium" },
   { key: "diesel", label: "Diesel" },
 ];
 
@@ -74,8 +74,7 @@ function isSamePlace(placeA, placeB) {
     return false;
   }
   return (
-    placeA.latitude === placeB.latitude &&
-    placeA.longitude === placeB.longitude
+    placeA.latitude === placeB.latitude && placeA.longitude === placeB.longitude
   );
 }
 
@@ -104,7 +103,7 @@ function formatOpenHours(hours) {
 }
 
 // Builds the line under the table, e.g.
-// "Z Rotorua Central is the cheapest: 3c less per litre than Z Fairy Springs".
+// "A Rotorua Central is the cheapest: 3c less per litre than A Fairy Springs".
 // Returns "" when there is nothing useful to say.
 function getCheapestMessage(compared) {
   // 1. Find the cheapest and the dearest station. Skip "Not listed" (null).
@@ -202,7 +201,7 @@ export default function ComparePrices() {
           longitude: position.coords.longitude,
         };
 
-        // Outside New Zealand (e.g. Melbourne): no Z stations there,
+        // Outside New Zealand (e.g. Melbourne): no A stations there,
         // so search around Christchurch centre instead.
         if (!isInNewZealand(here)) {
           setSearchCenter(DEFAULT_CENTER);
@@ -267,7 +266,7 @@ export default function ComparePrices() {
     }
   }
 
-  const [fuelKey, setFuelKey] = useState("z91");
+  const [fuelKey, setFuelKey] = useState("a91");
 
   // Search distance in km. The backend accepts 5, 10, 25 or 50 (the Figma chips).
   const [radius, setRadius] = useState(DEFAULT_RADIUS_KM);
@@ -385,250 +384,245 @@ export default function ComparePrices() {
 
   return (
     <>
-    {/* Shared navbars: this route is not inside JourneyHub's <Outlet />,
+      {/* Shared navbars: this route is not inside JourneyHub's <Outlet />,
         so the page adds them itself. */}
-    <NavbarTop />
-    <main className={styles.page}>
-      {/* 1. Breadcrumb: back to Journey Hub */}
-      <nav className={styles.breadcrumb} aria-label="Breadcrumb">
-        <Link to="/journey-hub" className={styles.breadcrumbBack}>
-          <img src="/icons/chevron.png" alt="" className={styles.backArrow} />
-          Journey Hub
-        </Link>
-        <span aria-hidden="true">/</span>
-        <span className={styles.breadcrumbCurrent} aria-current="page">
-          Compare fuel prices
-        </span>
-      </nav>
+      <NavbarTop />
+      <main className={styles.page}>
+        {/* 1. Breadcrumb: back to Journey Hub */}
+        <nav className={styles.breadcrumb} aria-label="Breadcrumb">
+          <Link to="/journey-hub" className={styles.breadcrumbBack}>
+            <img src="/icons/chevron.png" alt="" className={styles.backArrow} />
+            Journey Hub
+          </Link>
+          <span aria-hidden="true">/</span>
+          <span className={styles.breadcrumbCurrent} aria-current="page">
+            Compare fuel prices
+          </span>
+        </nav>
 
-      {/* 2. Heading */}
-      <h1 className={styles.title}>Compare fuel prices</h1>
-      <p className={styles.subtitle}>
-        Pick up to {MAX_STATIONS} stations to compare.
-      </p>
+        {/* 2. Heading */}
+        <h1 className={styles.title}>Compare fuel prices</h1>
+        <p className={styles.subtitle}>
+          Pick up to {MAX_STATIONS} stations to compare.
+        </p>
 
-      {/* Say which area the stations are from. The "Use my location" button
+        {/* Say which area the stations are from. The "Use my location" button
           always stays, so the user can ask again if they have moved
           or the first position was wrong. */}
-      <div>
-        <p className={styles.locationNote} role="status">
-          {centerNote}
-        </p>
-        <Buttons variant="location" onClick={askForLocation}>
-          Use my location
-        </Buttons>
-        {/* Says what really happens to the location: it goes to our
+        <div>
+          <p className={styles.locationNote} role="status">
+            {centerNote}
+          </p>
+          <Buttons variant="location" onClick={askForLocation}>
+            Use my location
+          </Buttons>
+          {/* Says what really happens to the location: it goes to our
             backend only to find stations, nothing saves it, and it is gone
             when the page closes. */}
-        <p className={styles.locationHelp}>
-          We only use your location to find nearby Z stations. We don't save
-          it, and it's cleared when you close the page. Prefer not to share?
-          Search a suburb or town instead.
-        </p>
+          <p className={styles.locationHelp}>
+            We only use your location to find nearby A stations. We don't save
+            it, and it's cleared when you close the page. Prefer not to share?
+            Search a suburb or town instead.
+          </p>
 
-        {/* Search by suburb or town. Pressing Enter also submits the form. */}
-        <form className={styles.searchForm} onSubmit={searchPlace}>
-          <label htmlFor="place-search" className={styles.visuallyHidden}>
-            Suburb or town
-          </label>
-          <input
-            id="place-search"
-            type="search"
-            className={styles.searchInput}
-            placeholder="Suburb or town, e.g. Riccarton"
-            value={searchQuery}
-            onChange={(event) => setSearchQuery(event.target.value)}
-          />
-          <Buttons
-            type="submit"
-            variant="primary"
-            className={styles.sharedButton}
-          >
-            Search
-          </Buttons>
-        </form>
-        {locationMessage && (
-          <p className={styles.locationNote} role="alert">
-            {locationMessage}
+          {/* Search by suburb or town. Pressing Enter also submits the form. */}
+          <form className={styles.searchForm} onSubmit={searchPlace}>
+            <label htmlFor="place-search" className={styles.visuallyHidden}>
+              Suburb or town
+            </label>
+            <input
+              id="place-search"
+              type="search"
+              className={styles.searchInput}
+              placeholder="Suburb or town, e.g. Riccarton"
+              value={searchQuery}
+              onChange={(event) => setSearchQuery(event.target.value)}
+            />
+            <Buttons
+              type="submit"
+              variant="primary"
+              className={styles.sharedButton}>
+              Search
+            </Buttons>
+          </form>
+          {locationMessage && (
+            <p className={styles.locationNote} role="alert">
+              {locationMessage}
+            </p>
+          )}
+        </div>
+
+        {/* 3. Fuel type chips */}
+        <div className={styles.fuelChips} role="group" aria-label="Fuel type">
+          {fuels.map((fuel) => (
+            // Shared chip from Buttons.jsx. "active" makes it navy and sets aria-pressed.
+            <Buttons
+              key={fuel.key}
+              variant="fuelChip"
+              active={fuel.key === fuelKey}
+              className={styles.sharedButton}
+              onClick={() => setFuelKey(fuel.key)}>
+              {fuel.label}
+            </Buttons>
+          ))}
+        </div>
+
+        {/* Loading and error messages */}
+        {loading && <p className={styles.emptyMessage}>Loading stations…</p>}
+        {errorMessage && (
+          <p className={styles.errorMessage} role="alert">
+            {errorMessage}
           </p>
         )}
-      </div>
 
-      {/* 3. Fuel type chips */}
-      <div className={styles.fuelChips} role="group" aria-label="Fuel type">
-        {fuels.map((fuel) => (
-          // Shared chip from Buttons.jsx. "active" makes it navy and sets aria-pressed.
-          <Buttons
-            key={fuel.key}
-            variant="fuelChip"
-            active={fuel.key === fuelKey}
-            className={styles.sharedButton}
-            onClick={() => setFuelKey(fuel.key)}
-          >
-            {fuel.label}
-          </Buttons>
-        ))}
-      </div>
+        {/* No station inside the search distance */}
+        {!loading && !errorMessage && stations.length === 0 && (
+          <div className={styles.emptyMessage} role="status">
+            <p>No stations match within {radius} km.</p>
+            {nextRadius && (
+              // "primary" is the shared "Search 25 km" button in Buttons.jsx.
+              <Buttons
+                variant="primary"
+                className={styles.sharedButton}
+                onClick={() => setRadius(nextRadius)}>
+                Search {nextRadius} km
+              </Buttons>
+            )}
+            {!nextRadius && <p>{MAX_RADIUS_KM} km is the widest search.</p>}
+          </div>
+        )}
 
-      {/* Loading and error messages */}
-      {loading && <p className={styles.emptyMessage}>Loading stations…</p>}
-      {errorMessage && (
-        <p className={styles.errorMessage} role="alert">
-          {errorMessage}
-        </p>
-      )}
-
-      {/* No station inside the search distance */}
-      {!loading && !errorMessage && stations.length === 0 && (
-        <div className={styles.emptyMessage} role="status">
-          <p>No stations match within {radius} km.</p>
-          {nextRadius && (
-            // "primary" is the shared "Search 25 km" button in Buttons.jsx.
-            <Buttons
-              variant="primary"
-              className={styles.sharedButton}
-              onClick={() => setRadius(nextRadius)}
-            >
-              Search {nextRadius} km
-            </Buttons>
-          )}
-          {!nextRadius && <p>{MAX_RADIUS_KM} km is the widest search.</p>}
-        </div>
-      )}
-
-      {/* Cards and table are wrapped in .columns.
+        {/* Cards and table are wrapped in .columns.
           Phone: one under the other. Desktop: side by side. */}
-      <div className={styles.columns}>
-        {/* 4. Station cards. The whole card is a <label>,
+        <div className={styles.columns}>
+          {/* 4. Station cards. The whole card is a <label>,
             so tapping anywhere on it ticks the checkbox. */}
-        <div className={styles.stationList}>
-          {visibleStations.map((station) => {
-            const isSelected = selectedIds.includes(station._id);
-            const isFull = !isSelected && selectedIds.length >= MAX_STATIONS;
+          <div className={styles.stationList}>
+            {visibleStations.map((station) => {
+              const isSelected = selectedIds.includes(station._id);
+              const isFull = !isSelected && selectedIds.length >= MAX_STATIONS;
 
-            return (
-              <label
-                key={station._id}
-                className={
-                  isSelected
-                    ? `${styles.stationCard} ${styles.stationCardSelected}`
-                    : styles.stationCard
-                }
-              >
-                <input
-                  type="checkbox"
-                  className={styles.checkbox}
-                  checked={isSelected}
-                  disabled={isFull}
-                  onChange={() => toggleStation(station._id)}
-                />
-                <span className={styles.stationInfo}>
-                  <span className={styles.stationName}>{station.name}</span>
-                  <span className={styles.stationDistance}>
-                    {station.distanceKm} km
+              return (
+                <label
+                  key={station._id}
+                  className={
+                    isSelected
+                      ? `${styles.stationCard} ${styles.stationCardSelected}`
+                      : styles.stationCard
+                  }>
+                  <input
+                    type="checkbox"
+                    className={styles.checkbox}
+                    checked={isSelected}
+                    disabled={isFull}
+                    onChange={() => toggleStation(station._id)}
+                  />
+                  <span className={styles.stationInfo}>
+                    <span className={styles.stationName}>{station.name}</span>
+                    <span className={styles.stationDistance}>
+                      {station.distanceKm} km
+                    </span>
                   </span>
-                </span>
-                <span className={styles.stationPrice}>
-                  {formatPrice(station.price)}
-                </span>
-              </label>
-            );
-          })}
+                  <span className={styles.stationPrice}>
+                    {formatPrice(station.price)}
+                  </span>
+                </label>
+              );
+            })}
 
-          {/* More stations nearby: the user can add 4 more cards at a time */}
-          {hiddenCount > 0 && (
-            <Buttons
-              variant="outline"
-              className={styles.sharedButton}
-              onClick={() => setVisibleCount(visibleCount + VISIBLE_STEP)}
-            >
-              Show more stations ({hiddenCount})
-            </Buttons>
-          )}
-        </div>
+            {/* More stations nearby: the user can add 4 more cards at a time */}
+            {hiddenCount > 0 && (
+              <Buttons
+                variant="outline"
+                className={styles.sharedButton}
+                onClick={() => setVisibleCount(visibleCount + VISIBLE_STEP)}>
+                Show more stations ({hiddenCount})
+              </Buttons>
+            )}
+          </div>
 
-        {/* 5. Side by side table of the ticked stations */}
-        <section className={styles.comparePanel}>
-          <h2 className={styles.sectionTitle}>Side by side</h2>
+          {/* 5. Side by side table of the ticked stations */}
+          <section className={styles.comparePanel}>
+            <h2 className={styles.sectionTitle}>Side by side</h2>
 
-          {selectedIds.length < 2 ? (
-            <p className={styles.emptyMessage}>
-              Tick at least 2 stations to see them side by side.
-            </p>
-          ) : (
-            <div className={styles.tableCard}>
-              <table className={styles.table}>
-                <thead>
-                  <tr>
-                    <td></td>
-                    {/* Real station names, so each column matches a card.
+            {selectedIds.length < 2 ? (
+              <p className={styles.emptyMessage}>
+                Tick at least 2 stations to see them side by side.
+              </p>
+            ) : (
+              <div className={styles.tableCard}>
+                <table className={styles.table}>
+                  <thead>
+                    <tr>
+                      <td></td>
+                      {/* Real station names, so each column matches a card.
                         (Figma shows "Station 1" because its cards are
-                        placeholders called "Z Station 1".) */}
-                    {compared.map((station) => (
-                      <th key={station._id} scope="col">
-                        {station.name}
-                      </th>
-                    ))}
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <th scope="row">{currentFuel.label}</th>
-                    {compared.map((station) => (
-                      <td key={station._id}>
-                        {formatPrice(station.price)}
-                      </td>
-                    ))}
-                  </tr>
-                  <tr>
-                    <th scope="row">Distance</th>
-                    {compared.map((station) => (
-                      <td key={station._id}>{station.distanceKm} km</td>
-                    ))}
-                  </tr>
-                  <tr>
-                    <th scope="row">Open</th>
-                    {compared.map((station) => (
-                      <td key={station._id}>{formatOpenHours(station.hours)}</td>
-                    ))}
-                  </tr>
-                  <tr>
-                    <th scope="row">Car wash</th>
-                    {compared.map((station) => (
-                      <td key={station._id}>
-                        {station.carWash ? "Yes" : "No"}
-                      </td>
-                    ))}
-                  </tr>
-                  <tr>
-                    <th scope="row">EV charging</th>
-                    {compared.map((station) => (
-                      <td key={station._id}>
-                        {station.evCharging ? "Yes" : "No"}
-                      </td>
-                    ))}
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-          )}
+                        placeholders called "A Station 1".) */}
+                      {compared.map((station) => (
+                        <th key={station._id} scope="col">
+                          {station.name}
+                        </th>
+                      ))}
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <th scope="row">{currentFuel.label}</th>
+                      {compared.map((station) => (
+                        <td key={station._id}>{formatPrice(station.price)}</td>
+                      ))}
+                    </tr>
+                    <tr>
+                      <th scope="row">Distance</th>
+                      {compared.map((station) => (
+                        <td key={station._id}>{station.distanceKm} km</td>
+                      ))}
+                    </tr>
+                    <tr>
+                      <th scope="row">Open</th>
+                      {compared.map((station) => (
+                        <td key={station._id}>
+                          {formatOpenHours(station.hours)}
+                        </td>
+                      ))}
+                    </tr>
+                    <tr>
+                      <th scope="row">Car wash</th>
+                      {compared.map((station) => (
+                        <td key={station._id}>
+                          {station.carWash ? "Yes" : "No"}
+                        </td>
+                      ))}
+                    </tr>
+                    <tr>
+                      <th scope="row">EV charging</th>
+                      {compared.map((station) => (
+                        <td key={station._id}>
+                          {station.evCharging ? "Yes" : "No"}
+                        </td>
+                      ))}
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            )}
 
-          {/* 6. Which station is cheapest */}
-          {selectedIds.length >= 2 && cheapestMessage && (
-            <p className={styles.cheapest}>
-              <span aria-hidden="true">✓</span> {cheapestMessage}
-            </p>
-          )}
-        </section>
-      </div>
-    </main>
-    {/* Footer sits outside .page, so the page's side padding does not
+            {/* 6. Which station is cheapest */}
+            {selectedIds.length >= 2 && cheapestMessage && (
+              <p className={styles.cheapest}>
+                <span aria-hidden="true">✓</span> {cheapestMessage}
+              </p>
+            )}
+          </section>
+        </div>
+      </main>
+      {/* Footer sits outside .page, so the page's side padding does not
         make it narrower than on other pages. The wrapper leaves room for
         NavbarBottom, which is fixed to the bottom of the screen. */}
-    <div className={styles.footerArea}>
-      <Footer />
-    </div>
-    <NavbarBottom />
+      <div className={styles.footerArea}>
+        <Footer />
+      </div>
+      <NavbarBottom />
     </>
   );
 }

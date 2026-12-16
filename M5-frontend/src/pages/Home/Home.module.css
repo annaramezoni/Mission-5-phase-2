@@ -232,7 +232,7 @@
 }
 
 /* ---------- Desktop: 768px wide and up ---------- */
-/* Matches the Figma frame "Desktop 1 – Entry (Z Home)".
+/* Matches the Figma frame "Desktop 1 – Entry (A Home)".
    768px and 1200px come from the team's design-tokens.css.
    Phones never run these rules, so the mobile layout above stays the same. */
 
@@ -277,7 +277,9 @@
   .headerChevron {
     width: 10px;
     height: auto;
-    transform: rotate(90deg); /* chevron.png points right, Figma shows it pointing down */
+    transform: rotate(
+      90deg
+    ); /* chevron.png points right, Figma shows it pointing down */
   }
 
   .menuButton {

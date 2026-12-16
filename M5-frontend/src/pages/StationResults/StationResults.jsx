@@ -8,14 +8,17 @@ import { useMediaQuery } from "../../utils/useMediaQuery";
 import { useState, useEffect } from "react";
 import { Link, useOutletContext } from "react-router";
 import { geocode } from "../../utils/geocode";
-import { DEFAULT_CENTER } from "../../utils/constants";
 
 // Converts a time from 24-hour format into 12-hour format for display.
 function formatClosingTime(time) {
   if (!time) return "";
   const [h, m] = time.split(":").map(Number);
+
+  // Convert the hour into 12-hour format.
+  // The || 12 handles midnight and noon correctly.
   const suffix = h >= 12 ? "pm" : "am";
   const hour12 = h % 12 || 12;
+  // Include minutes only when they are not zero.
   return m
     ? `${hour12}:${String(m).padStart(2, "0")}${suffix}`
     : `${hour12}${suffix}`;
@@ -23,7 +26,10 @@ function formatClosingTime(time) {
 
 // Converts a timestamp into a relative time description
 function timeAgo(date) {
+  // Calculate how many minutes have passed since the given date.
   const mins = Math.floor((Date.now() - new Date(date)) / 60000);
+
+  // Return the appropriate time format depending on how old the update is.
   if (mins < 1) return "just now";
   if (mins < 60) return `${mins}m ago`;
   const hrs = Math.floor(mins / 60);
@@ -32,18 +38,15 @@ function timeAgo(date) {
 }
 
 export default function StationResults() {
-  const [stations, setStations] = useState([]);
-
-  const [activeFilters, setActiveFilters] = useState([]); //["carwash", "coffee"].
-
-  const [selectedSort, setSelectedSort] = useState("cheapest");
-  const [sortOpen, setSortOpen] = useState(false);
-
+  const [activeFilters, setActiveFilters] = useState([]); //["carwash", "atm"].
   const [selectedView, setSelectedView] = useState("map"); //Controls whether the map or list view is displayed.
-  const [searchQuery, setSearchQuery] = useState("");
 
+  const [sortOpen, setSortOpen] = useState(false);
+  const [searchQuery, setSearchQuery] = useState("");
   const [searchError, setSearchError] = useState("");
   const [fetchError, setFetchError] = useState("");
+  const [stations, setStations] = useState([]);
+  const [selectedSort, setSelectedSort] = useState("cheapest");
 
   const {
     searchCenter,
@@ -60,10 +63,13 @@ export default function StationResults() {
 
   // Checks whether the screen width matches the desktop breakpoint.
   const isDesktop = useMediaQuery("(min-width: 1200px)");
+
+  // On desktop, display both the map and station list.
+  // On smaller screens, display only the view selected by the user.
   const showMap = isDesktop || selectedView === "map";
   const showList = isDesktop || selectedView === "list";
 
-  // Creates an object that translates filter values into user-friendly labels.
+  // Filter label, change sort by on mobile to a string that shows the filters selected
   const FILTER_LABELS = {
     carwash: "car wash",
     ev: "EV charging",
@@ -72,6 +78,7 @@ export default function StationResults() {
   };
 
   // Creates a readable description of the active filters.
+  // Intl.ListFormat formats multiple items naturally, using "and" where appropriate.
   const filterNames = activeFilters.map((f) => FILTER_LABELS[f] ?? f);
   const filterText = filterNames.length
     ? ` with ${new Intl.ListFormat("en-NZ", {
@@ -84,11 +91,6 @@ export default function StationResults() {
     stations.length === 1 ? "station" : "stations"
   }${filterText} within ${selectedDistance} km`;
 
-  // Finds the most recent price update across all returned stations.
-  const latestUpdate = stations.length
-    ? new Date(Math.max(...stations.map((s) => new Date(s.pricesUpdatedAt))))
-    : null;
-
   // Adds a filter if it is not already selected.
   // If the filter is already active, removes it from the array.
   function toggleFilter(filter) {
@@ -99,68 +101,40 @@ export default function StationResults() {
     });
   }
 
-  function isInNewZealand(place) {
-    return (
-      place.latitude >= -47.5 &&
-      place.latitude <= -34 &&
-      place.longitude >= 166 &&
-      place.longitude <= 178.6
-    );
-  }
-
-  //Uses the browser's GPS to get the user's current coordinates
+  //// Checks whether the browser supports geolocation before requesting the user's location.
   function handleGetLocation() {
     if (!navigator.geolocation) {
       setSearchError("Your browser doesn't support location access.");
       return;
     }
 
-    setSearchError("");
-
+    // Requests permission to access the device's current coordinates.
     navigator.geolocation.getCurrentPosition(
       (position) => {
-        const here = {
-          latitude: position.coords.latitude,
-          longitude: position.coords.longitude,
-        };
-
-        if (!isInNewZealand(here)) {
-          setSearchCenter(DEFAULT_CENTER);
-          setSearchError(
-            "Your location appears to be outside New Zealand. Showing stations near Christchurch.",
-          );
-          return;
-        }
-
-        setUserLocation(here);
-        setSearchCenter(here);
+        const { latitude, longitude } = position.coords;
+        // Updates the user's location and the centre used for station searches.
+        setUserLocation({ latitude, longitude });
+        setSearchCenter({ latitude, longitude });
         setPlaceName("Your location");
-
-        if (position.coords.accuracy > 5000) {
-          setSearchError(
-            "Your location may not be exact. Try searching for a suburb or town instead.",
-          );
-        }
+        setSearchError("");
       },
-      (error) => {
+      () => {
         setSearchError(
-          error.code === error.PERMISSION_DENIED
-            ? "Location access is blocked. Enable it in your browser's site settings, or search a suburb or town."
-            : "We couldn't access your location. Try searching a suburb or town instead.",
+          "We couldn't access your location. Try entering it above.",
         );
-        if (!searchCenter) setSearchCenter(DEFAULT_CENTER);
       },
-      { timeout: 10000, maximumAge: 0 },
+      { timeout: 10000 },
     );
   }
-
-  //Converts a location typed by the user (such as a suburb or town) into geographical coordinates using geocoding.
+  // Handles the location search form submission.
   async function handleSearch(e) {
     e.preventDefault();
+    // Removes unnecessary spaces before searching.
     const query = searchQuery.trim();
     if (!query) return;
 
     try {
+      // Converts the typed location into geographical coordinates.
       const coords = await geocode(query);
 
       if (!coords) {
@@ -182,13 +156,18 @@ export default function StationResults() {
     setSearchError("");
   }
 
+  // Fetches station results whenever the search location or selected options change.
   useEffect(() => {
+    // Prevents an API request from being made before a location is selected.
     if (!searchCenter) return;
+
+    // Creates a controller to cancel ongoing requests when the search changes.
     const controller = new AbortController();
 
     async function fetchStations() {
       setFetchError("");
       try {
+        // Creates URL query parameters using the current search settings.
         const params = new URLSearchParams({
           latitude: searchCenter.latitude,
           longitude: searchCenter.longitude,
@@ -196,17 +175,23 @@ export default function StationResults() {
           fuel: selectedFuel,
           sort: selectedSort,
         });
+        // Adds selected services to the request only when filters are active.
         if (activeFilters.length)
           params.set("services", activeFilters.join(","));
+
+        // Sends the request to the backend API.
         const result = await fetch(
           `https://z-journey-hub-backend.onrender.com/api/results?${params}`, //`https://z-journey-hub-backend.onrender.com/api/results?${params}`//`http://localhost:5000/api/results?${params}`
           {
             signal: controller.signal,
           },
         );
+        // Checks whether the HTTP response was successful.
         if (!result.ok) throw new Error(result.statusText);
 
         const data = await result.json();
+
+        // Updates the station state with the API results.
         setStations(data.stations ?? []);
       } catch (err) {
         if (err.name === "AbortError") return;
@@ -218,6 +203,8 @@ export default function StationResults() {
 
     fetchStations();
 
+    // Cleanup function: cancels the previous request when dependencies change
+    // or when the component is removed from the page.
     return () => controller.abort();
   }, [
     searchCenter,
@@ -226,6 +213,11 @@ export default function StationResults() {
     selectedSort,
     activeFilters,
   ]);
+
+  // Finds the most recent price update across all returned stations.
+  const latestUpdate = stations.length
+    ? new Date(Math.max(...stations.map((s) => new Date(s.pricesUpdatedAt))))
+    : null;
 
   return (
     <>
@@ -271,20 +263,21 @@ export default function StationResults() {
         </form>
         {searchError && <p role="alert">{searchError}</p>}
         {fetchError && <p role="alert">{fetchError}</p>}
+
         {/* ======== FILTER BUTTONS ======== */}
         <div className={styles.buttons}>
           <div className={styles.radioButtons}>
             <Buttons
-              variant={selectedFuel === "z91" ? "activeFilterChip" : "fuelChip"}
-              onClick={() => setSelectedFuel("z91")}>
-              Z91
+              variant={selectedFuel === "a91" ? "activeFilterChip" : "fuelChip"}
+              onClick={() => setSelectedFuel("a91")}>
+              A91
             </Buttons>
             <Buttons
               variant={
-                selectedFuel === "zxPremium" ? "activeFilterChip" : "fuelChip"
+                selectedFuel === "axPremium" ? "activeFilterChip" : "fuelChip"
               }
-              onClick={() => setSelectedFuel("zxPremium")}>
-              ZX Premium
+              onClick={() => setSelectedFuel("axPremium")}>
+              AX Premium
             </Buttons>
             <Buttons
               variant={
@@ -377,16 +370,8 @@ export default function StationResults() {
             </Buttons>
           </div>
         </div>
+
         {/* ======== MAP/LIST BUTTONS======== */}
-        <br></br>
-        <p style={{ textAlign: "right", fontSize: "0.8rem" }}>
-          Your location is only used to find stations near you. We don't save
-          it.
-        </p>{" "}
-        <br></br>
-        <p style={{ textAlign: "right", fontSize: "0.8rem" }}>
-          These are not real prices, example only!
-        </p>
         <div
           className={styles.viewToggle}
           role="group"
@@ -402,6 +387,7 @@ export default function StationResults() {
             List
           </button>
         </div>
+
         {/* ======== SORT BY / DIRECTIONS ======== */}
         <div className={styles.sortDirections}>
           <div className={styles.sortControl}>
@@ -439,6 +425,7 @@ export default function StationResults() {
             Directions
           </Buttons>
         </div>
+
         {/* ======== SHOW MAP / LIST ======== */}
         <div className={styles.results}>
           {showList && (

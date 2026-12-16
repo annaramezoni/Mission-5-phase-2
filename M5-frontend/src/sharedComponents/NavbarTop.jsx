@@ -17,7 +17,7 @@ export default function NavbarTop() {
     <>
       <div className={styles.navbar}>
         <div className={styles.header}>
-          <img src="/Z-mark.png" alt="Z station logo" />
+          <img className={styles.logo} src="/A-mark.png" alt="A station logo" />
         </div>
         {/* mobile screen */}
         <div className={styles.searchAndMenu}>
@@ -65,17 +65,23 @@ export default function NavbarTop() {
               </>
             )}
           </NavLink>
-          {/* // To go to station-details the user need to click on a station located on
-                the station-results page. It doesn't make sense that a button can directly
-                navigate to station-details  */}
-          {/* // Disabled for now */}
-          <span className={styles.disabled} aria-disabled="true">
-            <img
-              alt="Four-tile services icon"
-              src="/icons/nav-services-grey.png"
-            />
-            Services
-          </span>
+          <NavLink
+            className={({ isActive }) => (isActive ? styles.active : "")}
+            to="/journey-hub/station-details">
+            {({ isActive }) => (
+              <>
+                <img
+                  alt="Four-tile services icon"
+                  src={
+                    isActive
+                      ? "/icons/nav-services-blue.png"
+                      : "/icons/nav-services-grey.png"
+                  }
+                />
+                Services
+              </>
+            )}
+          </NavLink>
           <NavLink
             className={({ isActive }) => (isActive ? styles.active : "")}
             to="/journey-hub/compare">
@@ -113,12 +119,12 @@ export default function NavbarTop() {
             </li>
             <li>
               <div>
-                <h2>Find a Z station</h2>
+                <h2>Find a A station</h2>
                 <p>Map and list of stations</p>
               </div>
               <Link
                 to="/journey-hub/stations"
-                aria-label="Find a Z station"
+                aria-label="Find a A station"
                 onClick={closeMenu}>
                 <img src="/icons/chevron.png" alt="arrow shaped icon" />
               </Link>
@@ -136,8 +142,8 @@ export default function NavbarTop() {
               </Link>
             </li>
           </ul>
-          <h3>MORE FROM Z</h3>
-          <ul className={styles.moreFromZList}>
+          <h3>MORE FROM A</h3>
+          <ul className={styles.moreFromAList}>
             <li>
               <div>
                 <h2>At the station</h2>
@@ -156,7 +162,7 @@ export default function NavbarTop() {
             </li>
             <li>
               <div>
-                <h2>Z App</h2>
+                <h2>A App</h2>
               </div>
               <div>
                 <img src="/icons/chevron-grey.png"></img>
@@ -172,7 +178,7 @@ export default function NavbarTop() {
             </li>
             <li>
               <div>
-                <h2>About Z</h2>
+                <h2>About A</h2>
               </div>
               <div>
                 <img src="/icons/chevron-grey.png"></img>

@@ -64,17 +64,17 @@ export default function StationDetails() {
   const fuelPrices = station
     ? [
         {
-          fuel: "Z91",
+          fuel: "A91",
           price:
-            station.prices?.z91 != null
-              ? `$${station.prices.z91.toFixed(2)}`
+            station.prices?.a91 != null
+              ? `$${station.prices.a91.toFixed(2)}`
               : "Not available",
         },
         {
-          fuel: "ZX Premium",
+          fuel: "AX Premium",
           price:
-            station.prices?.zxPremium != null
-              ? `$${station.prices.zxPremium.toFixed(2)}`
+            station.prices?.axPremium != null
+              ? `$${station.prices.axPremium.toFixed(2)}`
               : "Not available",
         },
         {
@@ -147,7 +147,7 @@ export default function StationDetails() {
           <button
             type="button"
             className={styles.breadcrumbLink}
-            onClick={() => navigate("/journey-hub")}
+            onClick={() => navigate("/journey-hub/stations")}
           >
             Journey Hub
           </button>
@@ -312,7 +312,7 @@ export default function StationDetails() {
               {
                 ...station,
                 _id: station._id || station.id,
-                price: station.prices.z91,
+                price: station.prices.a91,
               },
             ]}
             searchCenter={{
