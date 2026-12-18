@@ -178,7 +178,7 @@ export default function StationResults() {
           </span>
 
           <span className={styles.breadcrumbCurrent} aria-current="page">
-            Find a Z station
+            Find a A station
           </span>
         </nav>
         {/* ======== SEARCHINPUT ======== */}
